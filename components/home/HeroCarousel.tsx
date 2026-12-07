@@ -35,7 +35,7 @@ function TileInner({ tile, hidden }: { tile: HeroTile; hidden?: boolean }) {
   }
   if (tile.kind === "logo") {
     return (
-      <div className={cn(TILE, "flex items-center justify-center bg-white p-5")}>
+      <div className={cn(TILE, "flex items-center justify-center bg-ink p-5 ring-1 ring-sun/25")}>
         <Image src="/images/logo-est-2024.webp" alt={hidden ? "" : "Paw N Scoop logo, established 2024"} width={800} height={812} sizes="270px" className="h-auto w-full" draggable={false} />
       </div>
     );
