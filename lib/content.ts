@@ -261,7 +261,7 @@ export const services: Service[] = [
     name: "Lawn Care",
     summary: "Lawn mowing, grass edging and trimming to keep your lawn neat and healthy-looking.",
     icon: "scissors",
-    image: { src: "/images/lawn-after-card-hd.webp", alt: "Freshly mowed side-yard lawn in El Paso after Paw N Scoop lawn care" },
+    image: { src: "/images/lawn-card.webp", alt: "Freshly mowed side-yard lawn in El Paso after Paw N Scoop lawn care" },
     seo: {
       title: "Lawn Care & Lawn Mowing in El Paso, TX",
       description:
