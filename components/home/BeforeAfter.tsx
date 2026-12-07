@@ -15,7 +15,25 @@ import { cn } from "@/lib/utils";
  * Before/after comparison slider. A transparent native range input covers the image, so
  * dragging (mouse or touch), clicking and arrow keys all work and it's screen-reader friendly.
  */
-export function BeforeAfterSlider({ item, hint = true }: { item: Transformation; hint?: boolean }) {
+type SliderItem = Extract<Transformation, { before: unknown }>;
+type CompositeItem = Extract<Transformation, { composite: unknown }>;
+
+/** A ready-made side-by-side before/after image (labels already in the photo). */
+function CompositeCard({ item }: { item: CompositeItem }) {
+  return (
+    <figure className="flex flex-col gap-3">
+      <div className="border-hard relative aspect-square w-full overflow-hidden rounded-[2rem] bg-white shadow-hard-lg">
+        <Image src={item.composite.src} alt={item.composite.alt} fill sizes="(min-width: 1024px) 32vw, (min-width: 640px) 46vw, 92vw" className="object-cover" />
+      </div>
+      <figcaption className="flex items-center justify-between gap-3 text-sm">
+        <span className="font-semibold">{item.title}</span>
+        <span className="rounded-full bg-sun px-2.5 py-0.5 text-xs font-bold text-ink">{item.category}</span>
+      </figcaption>
+    </figure>
+  );
+}
+
+export function BeforeAfterSlider({ item, hint = true }: { item: SliderItem; hint?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.6 });
   const reduce = useReducedMotion();
@@ -116,7 +134,7 @@ export function BeforeAfter({ category, title = ["See the", "Paw N Scoop differe
               id="ba-title"
               eyebrow="Before & after"
               title={title}
-              sub="Real yards we've cleaned in El Paso. Drag the slider to compare."
+              sub="Real El Paso yards, before and after Paw N Scoop."
             />
             {categories.length > 1 && (
               <div className="flex flex-wrap gap-2" role="group" aria-label="Filter transformations by service">
@@ -152,11 +170,11 @@ export function BeforeAfter({ category, title = ["See the", "Paw N Scoop differe
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              className={cn(single ? "mx-auto w-full max-w-xl" : "grid gap-6 sm:grid-cols-2 lg:col-span-full lg:grid-cols-3")}
+              className={cn(single ? "mx-auto w-full max-w-xl" : "grid items-start gap-6 sm:grid-cols-2 lg:col-span-full lg:grid-cols-3")}
             >
-              {shown.map((t) => (
-                <BeforeAfterSlider key={t.title} item={t} hint={single} />
-              ))}
+              {shown.map((t) =>
+                "composite" in t ? <CompositeCard key={t.title} item={t} /> : <BeforeAfterSlider key={t.title} item={t} hint={single} />,
+              )}
             </motion.div>
           </AnimatePresence>
         </div>

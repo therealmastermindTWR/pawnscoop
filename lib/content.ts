@@ -106,14 +106,16 @@ export const hero = {
 export type HeroTile =
   | { kind: "photo"; src: string; alt: string; tag?: "Before" | "After" }
   | { kind: "mascot" }
+  | { kind: "logo" }
   | { kind: "reviews" }
   | { kind: "service"; slug: ServiceSlug };
 
 export const heroTiles: HeroTile[] = [
-  { kind: "photo", src: "/images/after.jpg", alt: "Clean gravel backyard after a Paw N Scoop pet waste cleanup in El Paso", tag: "After" },
-  { kind: "mascot" },
+  { kind: "photo", src: "/images/crew.webp", alt: "Paw N Scoop crew member on the job with a scooper, greeted by two friendly dogs" },
+  { kind: "service", slug: "poop-scooping" },
+  { kind: "logo" },
   { kind: "service", slug: "artificial-turf-cleaning" },
-  { kind: "photo", src: "/images/before.jpg", alt: "The same backyard before the cleanup, covered in dog waste", tag: "Before" },
+  { kind: "mascot" },
   { kind: "reviews" },
   { kind: "service", slug: "lawn-care" },
   { kind: "service", slug: "yard-cleanup" },
@@ -158,7 +160,7 @@ export const services: Service[] = [
     name: "Dog Poop Scooping",
     summary: "Weekly, bi-weekly, monthly and one-time pet waste removal for El Paso homes.",
     icon: "shovel",
-    image: { src: "/images/after.jpg", alt: "Gravel backyard in El Paso after a Paw N Scoop pet waste cleanup" },
+    image: { src: "/images/crew.webp", alt: "Paw N Scoop crew member scooping a yard, with two friendly dogs saying hello" },
     seo: {
       title: "Poop Scooping & Dog Poop Removal in El Paso, TX",
       description:
@@ -211,6 +213,7 @@ export const services: Service[] = [
     name: "Artificial Turf Cleaning",
     summary: "Deep brushing, pet residue removal, sanitizing and deodorizing for artificial grass.",
     icon: "sprout",
+    image: { src: "/images/turf-after-card.webp", alt: "Freshly cleaned artificial turf in an El Paso backyard" },
     seo: {
       title: "Artificial Turf & Grass Cleaning in El Paso, TX",
       description:
@@ -303,6 +306,7 @@ export const services: Service[] = [
     name: "Yard Cleanups",
     summary: "Backyard cleanups: leaves, debris, weeds, shrub trimming and light branch removal.",
     icon: "leaf",
+    image: { src: "/images/yard-after-card.webp", alt: "Gravel parkway strip after a Paw N Scoop yard cleanup" },
     seo: {
       title: "Yard & Backyard Cleanup Services in El Paso, TX",
       description:
@@ -453,12 +457,12 @@ export const features = [
 
 export type TransformationCategory = "Pet Waste Removal" | "Artificial Turf Cleaning" | "Lawn Care" | "Yard Cleanups" | "Outdoor Deodorizing";
 
-export type Transformation = {
-  category: TransformationCategory;
-  title: string;
-  before: { src: string; alt: string };
-  after: { src: string; alt: string };
-};
+type TransformationBase = { category: TransformationCategory; title: string };
+
+/** Either two separate photos (shown as a drag slider) or one ready-made side-by-side image. */
+export type Transformation =
+  | (TransformationBase & { before: { src: string; alt: string }; after: { src: string; alt: string } })
+  | (TransformationBase & { composite: { src: string; alt: string } });
 
 /**
  * Genuine Paw N Scoop work photos only. Categories with no photos are hidden automatically.
@@ -471,8 +475,23 @@ export const transformations: Transformation[] = [
     before: { src: "/images/before.jpg", alt: "Before: El Paso gravel backyard covered in dog waste" },
     after: { src: "/images/after.jpg", alt: "After: the same gravel backyard, completely cleaned up by Paw N Scoop" },
   },
-  // { category: "Artificial Turf Cleaning", title: "...", before: {...}, after: {...} },
-  // { category: "Lawn Care", ... }, { category: "Yard Cleanups", ... }, { category: "Outdoor Deodorizing", ... }
+  {
+    category: "Artificial Turf Cleaning",
+    title: "Backyard artificial turf cleaning",
+    composite: {
+      src: "/images/turf-before-after.webp",
+      alt: "Before and after: artificial turf in an El Paso backyard, covered in debris before and clean after Paw N Scoop's turf cleaning",
+    },
+  },
+  {
+    category: "Yard Cleanups",
+    title: "Gravel parkway strip cleanup",
+    composite: {
+      src: "/images/yard-before-after.webp",
+      alt: "Before and after: weedy gravel parkway strip with litter, then cleared of weeds and debris by Paw N Scoop",
+    },
+  },
+  // { category: "Lawn Care", ... }, { category: "Outdoor Deodorizing", ... }
 ];
 
 /* ---------------------------------------------------------------------------

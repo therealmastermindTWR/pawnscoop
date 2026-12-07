@@ -9,7 +9,7 @@ import { PageHero } from "@/components/pages/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { about, transformations } from "@/lib/content";
+import { about } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "About Us: Locally Owned Yard Care in El Paso, TX",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
 };
 
-const photo = transformations[0]?.after;
+const photo = { src: "/images/crew.webp", alt: "Paw N Scoop crew member on the job in an El Paso yard, greeted by two friendly dogs" };
 
 export default function AboutPage() {
   return (

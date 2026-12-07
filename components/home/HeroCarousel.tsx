@@ -33,6 +33,13 @@ function TileInner({ tile, hidden }: { tile: HeroTile; hidden?: boolean }) {
       </div>
     );
   }
+  if (tile.kind === "logo") {
+    return (
+      <div className={cn(TILE, "flex items-center justify-center bg-white p-6")}>
+        <Image src="/logo.webp" alt={hidden ? "" : "Paw N Scoop logo"} width={1251} height={1100} sizes="270px" className="h-auto w-full" draggable={false} />
+      </div>
+    );
+  }
   if (tile.kind === "reviews") {
     return (
       <a href={site.googleProfileUrl} target="_blank" rel="noopener noreferrer" tabIndex={tab} className={cn(TILE, "flex flex-col justify-between bg-white p-6 text-ink")}>

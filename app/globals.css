@@ -219,6 +219,14 @@ html.has-custom-cursor :is(input, textarea, select, [contenteditable]) { cursor:
 @keyframes mascot-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3%); } }
 @keyframes mascot-confetti { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-8px) rotate(25deg); } }
 
+/* Hovering jitter for the scroll fly-by */
+.fly-buzz { animation: fly-buzz 0.24s ease-in-out infinite alternate; }
+@keyframes fly-buzz {
+  0% { transform: translate(0, 0) rotate(-1.5deg); }
+  50% { transform: translate(1px, -2px) rotate(0.5deg); }
+  100% { transform: translate(-1px, 1px) rotate(1.5deg); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

@@ -1,4 +1,5 @@
 import { BadgeCheck, Camera, MapPin, Star } from "lucide-react";
+import { FlyBy } from "@/components/home/FlyBy";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { site, stats } from "@/lib/content";
@@ -12,7 +13,8 @@ export function TrustBar() {
     { icon: Camera, title: "Gate security", body: "Photo after every visit" },
   ];
   return (
-    <Section theme="white" aria-label="Why El Paso trusts Paw N Scoop" className="py-12 md:py-16">
+    <Section theme="white" aria-label="Why El Paso trusts Paw N Scoop" className="pb-12 pt-2 md:pb-16 md:pt-4">
+      <FlyBy />
       <ul className="container-x grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
         {items.map(({ icon: Icon, title, body, href }, i) => {
           const inner = (
