@@ -48,7 +48,7 @@ export default function ServicesPage() {
           </h2>
           <p className="text-muted mb-12 max-w-2xl text-lg md:text-xl">
             Need more than one? Select as many services as you like in a single quote request. Managing an apartment community, HOA or business?{" "}
-            <Link href="/commercial" className="font-bold text-ink underline decoration-tangerine decoration-2 underline-offset-4">
+            <Link href="/commercial" className="font-bold text-sun underline decoration-tangerine decoration-2 underline-offset-4">
               See commercial services
             </Link>
             .

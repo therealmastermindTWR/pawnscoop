@@ -18,8 +18,8 @@ const UPDATED = "October 10, 2026";
 export default function PrivacyPage() {
   return (
     <Section theme="white" aria-labelledby="privacy-title" className="py-16 md:py-24">
-      <article className="container-x max-w-3xl text-charcoal [&_h2]:mt-10 [&_h2]:mb-3 [&_h2]:text-2xl [&_h2]:font-extrabold [&_h2]:text-ink [&_a]:font-semibold [&_a]:text-ink [&_a]:underline [&_p]:mb-4 [&_ul]:mb-4 [&_ul]:list-disc [&_ul]:pl-6 [&_li]:mb-1">
-        <h1 id="privacy-title" className="text-5xl font-extrabold text-ink md:text-6xl">
+      <article className="container-x max-w-3xl text-white/80 [&_h2]:mt-10 [&_h2]:mb-3 [&_h2]:text-2xl [&_h2]:font-extrabold [&_h2]:text-white [&_a]:font-semibold [&_a]:text-sun [&_a]:underline [&_p]:mb-4 [&_ul]:mb-4 [&_ul]:list-disc [&_ul]:pl-6 [&_li]:mb-1">
+        <h1 id="privacy-title" className="text-5xl font-extrabold text-white md:text-6xl">
           Privacy Policy
         </h1>
         <p className="mt-4 text-sm">Last updated: {UPDATED}</p>

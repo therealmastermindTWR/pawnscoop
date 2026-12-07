@@ -1,8 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowRight, Building2, MapPin, Phone, Play } from "lucide-react";
-import Link from "next/link";
+import { MapPin, Phone, Play } from "lucide-react";
 import { useState } from "react";
 import { useIntro } from "@/components/providers/IntroProvider";
 import { QuoteButton } from "@/components/ui/QuoteButton";
@@ -90,16 +89,6 @@ export function Hero() {
         </motion.p>
 
         <motion.div {...show(0.68)} className="mt-6 flex flex-col items-center gap-4">
-          <Link
-            href="/commercial"
-            className="group inline-flex items-center gap-2.5 rounded-xl border border-white/20 bg-white/[0.04] px-4 py-2.5 text-sm font-semibold text-white/85 transition-colors hover:border-sun/60"
-          >
-            <Building2 className="size-4 text-sun" aria-hidden />
-            Looking for commercial services?
-            <span className="inline-flex items-center gap-1 text-sun">
-              Click here <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
-            </span>
-          </Link>
 
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
             <a href={site.googleProfileUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm font-semibold text-white/80 hover:text-white">

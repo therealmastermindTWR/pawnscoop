@@ -22,10 +22,10 @@ type AsButton = Common & { href?: undefined } & Omit<ButtonHTMLAttributes<HTMLBu
 export type ButtonProps = AsLink | AsButton;
 
 const variants: Record<Variant, { base: string; fill: string; hoverText?: string }> = {
-  primary: { base: "bg-tangerine text-ink border-ink", fill: "bg-sun" },
-  sun: { base: "bg-sun text-ink border-ink", fill: "bg-tangerine" },
-  dark: { base: "bg-ink text-white border-ink", fill: "bg-tangerine", hoverText: "group-hover:text-ink" },
-  light: { base: "bg-white text-ink border-ink", fill: "bg-sun" },
+  primary: { base: "bg-tangerine text-ink border-tangerine-600", fill: "bg-sun" },
+  sun: { base: "bg-sun text-ink border-sun-600", fill: "bg-tangerine" },
+  dark: { base: "bg-ink text-white border-sun/60", fill: "bg-tangerine", hoverText: "group-hover:text-ink" },
+  light: { base: "bg-white text-ink border-white", fill: "bg-sun" },
   outline: { base: "bg-transparent text-current border-current", fill: "bg-sun", hoverText: "group-hover:text-ink" },
 };
 
@@ -39,8 +39,8 @@ export function Button(props: ButtonProps) {
   const { variant = "primary", size = "md", magnetic, cursorLabel, icon, className, children, ...rest } = props;
   const v = variants[variant];
   const classes = cn(
-    "group relative inline-flex select-none items-center justify-center gap-2 overflow-hidden rounded-full border-[2.5px] font-display font-bold tracking-tight whitespace-nowrap",
-    "transition-[transform,box-shadow] duration-200 hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-hard-sm active:translate-x-0 active:translate-y-0 active:shadow-none",
+    "group relative inline-flex select-none items-center justify-center gap-2 overflow-hidden rounded-full border-[1.5px] font-display font-bold tracking-tight whitespace-nowrap",
+    "transition-[transform,box-shadow] duration-200 hover:-translate-y-[2px] hover:shadow-hard active:translate-y-0 active:shadow-none",
     "disabled:pointer-events-none disabled:opacity-60",
     v.base,
     sizes[size],

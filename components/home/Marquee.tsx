@@ -53,7 +53,7 @@ export function Marquee({ baseVelocity = -2.2, className, words = marqueeWords }
   );
 
   return (
-    <div className={cn("relative overflow-hidden border-y-[3px] border-ink bg-ink py-5 text-sun sm:py-7", className)} aria-label={words.join(", ")} role="marquee">
+    <div className={cn("relative overflow-hidden border-y border-sun/30 bg-ink py-5 text-sun sm:py-7", className)} aria-label={words.join(", ")} role="marquee">
       <motion.div
         aria-hidden
         className="flex w-max font-display text-[clamp(2.4rem,7vw,6rem)] leading-none font-extrabold tracking-tight whitespace-nowrap uppercase"

@@ -21,7 +21,7 @@ export function SectionHeading({ eyebrow, title, sub, align = "left", className,
     <div className={cn("flex flex-col gap-5", align === "center" && "items-center text-center", className)}>
       {eyebrow && (
         <Reveal y={16}>
-          <p className="eyebrow inline-flex items-center gap-2 rounded-full border-2 border-current px-3 py-1.5">
+          <p className="eyebrow inline-flex items-center gap-2 rounded-full border border-sun/45 bg-sun/[0.06] px-3.5 py-1.5 text-sun">
             <PawIcon className="size-3.5" /> {eyebrow}
           </p>
         </Reveal>

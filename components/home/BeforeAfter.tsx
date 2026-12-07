@@ -117,7 +117,11 @@ type Props = {
  * for the requested category, so visitors never see empty placeholders.
  */
 export function BeforeAfter({ category, title = ["See the", "Paw N Scoop difference."] }: Props) {
-  const pool = useMemo(() => (category ? transformations.filter((t) => t.category === category) : transformations), [category]);
+  // General pages show only the interactive sliders; the side-by-side photos live on their service pages.
+  const pool = useMemo(
+    () => (category ? transformations.filter((t) => t.category === category) : transformations.filter((t) => !("composite" in t))),
+    [category],
+  );
   const categories = useMemo(() => Array.from(new Set(pool.map((t) => t.category))), [pool]);
   const [active, setActive] = useState<TransformationCategory | "All">("All");
   if (!pool.length) return null;

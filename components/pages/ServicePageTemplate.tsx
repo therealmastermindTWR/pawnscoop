@@ -65,7 +65,7 @@ export function ServicePageTemplate({ service }: { service: Service }) {
                     </li>
                   ))}
                 </ul>
-                {service.slug === "poop-scooping" && <p className="text-sm text-charcoal">{promo.eligibility}</p>}
+                {service.slug === "poop-scooping" && <p className="text-sm text-white/65">{promo.eligibility}</p>}
               </Reveal>
             )}
           </div>

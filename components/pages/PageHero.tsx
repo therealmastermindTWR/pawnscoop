@@ -36,7 +36,7 @@ export function PageHero({ eyebrow, title, sub, pose = "waving", theme = "yellow
 
   return (
     <Section theme={theme} aria-labelledby="page-title" className="overflow-hidden pt-16 pb-20 md:pt-24 md:pb-28">
-      <div aria-hidden className="animate-blob pointer-events-none absolute -top-40 -right-40 aspect-square w-[min(80vw,640px)] bg-white/40" />
+      <div aria-hidden className="animate-blob pointer-events-none absolute -top-40 -right-40 aspect-square w-[min(80vw,640px)] bg-sun/[0.07]" />
       <div className="container-x relative grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
         <div className="flex flex-col items-start gap-6">
           <motion.nav {...fade(0)} aria-label="Breadcrumb">
@@ -62,7 +62,7 @@ export function PageHero({ eyebrow, title, sub, pose = "waving", theme = "yellow
               </li>
             </ol>
           </motion.nav>
-          <motion.p {...fade(0.05)} className="eyebrow inline-flex items-center gap-2 rounded-full border-2 border-current px-3 py-1.5">
+          <motion.p {...fade(0.05)} className="eyebrow inline-flex items-center gap-2 rounded-full border border-sun/45 bg-sun/[0.06] px-3.5 py-1.5 text-sun">
             <PawIcon className="size-3.5" /> {eyebrow}
           </motion.p>
           <SplitText
