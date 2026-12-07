@@ -35,8 +35,8 @@ function TileInner({ tile, hidden }: { tile: HeroTile; hidden?: boolean }) {
   }
   if (tile.kind === "logo") {
     return (
-      <div className={cn(TILE, "flex items-center justify-center bg-white p-6")}>
-        <Image src="/logo.webp" alt={hidden ? "" : "Paw N Scoop logo"} width={1251} height={1100} sizes="270px" className="h-auto w-full" draggable={false} />
+      <div className={cn(TILE, "flex items-center justify-center bg-white p-5")}>
+        <Image src="/images/logo-est-2024.webp" alt={hidden ? "" : "Paw N Scoop logo, established 2024"} width={800} height={812} sizes="270px" className="h-auto w-full" draggable={false} />
       </div>
     );
   }
@@ -80,6 +80,7 @@ export function HeroCarousel() {
   const [hovered, setHovered] = useState(false);
   const drag = useRef<{ startX: number; startVal: number; moved: boolean } | null>(null);
   const half = useRef(0);
+  const viewportRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const measure = () => {
@@ -98,6 +99,75 @@ export function HeroCarousel() {
     return ((((v % h) + h) % h) - h) % h;
   };
 
+  // Touch swiping (phones/tablets). Native listeners so a sideways swipe can claim the
+  // gesture (preventDefault needs a non-passive listener) while up/down still scrolls the page.
+  useEffect(() => {
+    const el = viewportRef.current;
+    if (!el) return;
+    let t: { x0: number; y0: number; start: number; axis: "x" | "y" | null; lastX: number; lastT: number; v: number } | null = null;
+    let fling: { stop: () => void } | null = null;
+
+    const swallowClick = () => {
+      const stop = (ev: MouseEvent) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+      };
+      window.addEventListener("click", stop, { capture: true, once: true });
+      setTimeout(() => window.removeEventListener("click", stop, { capture: true }), 350);
+    };
+
+    const onStart = (e: TouchEvent) => {
+      if (e.touches.length !== 1) return;
+      fling?.stop();
+      const p = e.touches[0];
+      t = { x0: p.clientX, y0: p.clientY, start: x.get(), axis: null, lastX: p.clientX, lastT: e.timeStamp, v: 0 };
+      drag.current = { startX: p.clientX, startVal: x.get(), moved: false };
+    };
+    const onMoveT = (e: TouchEvent) => {
+      if (!t) return;
+      const p = e.touches[0];
+      const dx = p.clientX - t.x0;
+      const dy = p.clientY - t.y0;
+      if (!t.axis && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) t.axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+      if (t.axis === "y") {
+        drag.current = null;
+        return;
+      }
+      if (t.axis !== "x") return;
+      e.preventDefault();
+      if (drag.current) drag.current.moved = true;
+      const dt = Math.max(1, e.timeStamp - t.lastT);
+      t.v = (p.clientX - t.lastX) / dt; // px per ms
+      t.lastX = p.clientX;
+      t.lastT = e.timeStamp;
+      x.set(wrapX(t.start + dx));
+    };
+    const onEnd = () => {
+      if (t?.axis === "x") {
+        swallowClick();
+        const from = x.get();
+        fling = animate(from, from + t.v * 320, { type: "tween", ease: [0.16, 1, 0.3, 1], duration: 0.8, onUpdate: (v) => x.set(wrapX(v)) });
+      }
+      t = null;
+      // Give the swipe a moment before auto-scroll resumes.
+      setTimeout(() => {
+        if (!t) drag.current = null;
+      }, 900);
+    };
+
+    el.addEventListener("touchstart", onStart, { passive: true });
+    el.addEventListener("touchmove", onMoveT, { passive: false });
+    el.addEventListener("touchend", onEnd);
+    el.addEventListener("touchcancel", onEnd);
+    return () => {
+      el.removeEventListener("touchstart", onStart);
+      el.removeEventListener("touchmove", onMoveT);
+      el.removeEventListener("touchend", onEnd);
+      el.removeEventListener("touchcancel", onEnd);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   useAnimationFrame((_, delta) => {
     if (reduce || paused || hovered || drag.current) return;
     x.set(wrapX(x.get() - (delta / 1000) * 40));
@@ -110,11 +180,13 @@ export function HeroCarousel() {
     animate(from, from - dir * w, { type: "spring", stiffness: 200, damping: 28, onUpdate: (v) => x.set(wrapX(v)) });
   };
 
+  // Mouse/pen dragging (touch is handled by the native listeners above).
   const onDown = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "touch") return;
     drag.current = { startX: e.clientX, startVal: x.get(), moved: false };
   };
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
-    if (!drag.current) return;
+    if (e.pointerType === "touch" || !drag.current) return;
     const dx = e.clientX - drag.current.startX;
     if (Math.abs(dx) > 4 && !drag.current.moved) {
       drag.current.moved = true;
@@ -122,7 +194,8 @@ export function HeroCarousel() {
     }
     if (drag.current.moved) x.set(wrapX(drag.current.startVal + dx));
   };
-  const onUp = () => {
+  const onUp = (e?: PointerEvent<HTMLDivElement>) => {
+    if (e?.pointerType === "touch") return;
     // Swallow the click that ends a drag so tiles don't open by accident.
     if (drag.current?.moved) {
       const stop = (ev: MouseEvent) => {
@@ -136,16 +209,17 @@ export function HeroCarousel() {
   };
 
   const arrow =
-    "absolute top-1/2 z-10 hidden size-12 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-ink/70 text-white backdrop-blur transition-colors hover:bg-sun hover:text-ink sm:grid";
+    "absolute top-1/2 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full border border-sun/40 bg-ink/75 text-white backdrop-blur transition-colors hover:bg-sun hover:text-ink sm:size-12";
 
   return (
     <div className="relative" role="region" aria-roledescription="carousel" aria-label="Paw N Scoop photos and services">
       <div
+        ref={viewportRef}
         className="cursor-grab touch-pan-y overflow-hidden py-2 active:cursor-grabbing"
         onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(true)}
-        onPointerLeave={() => {
+        onPointerLeave={(e) => {
           setHovered(false);
-          onUp();
+          onUp(e);
         }}
         onFocus={() => setHovered(true)}
         onBlur={() => setHovered(false)}
@@ -166,10 +240,10 @@ export function HeroCarousel() {
         </motion.div>
       </div>
 
-      <button type="button" onClick={() => step(-1)} aria-label="Previous" className={cn(arrow, "left-4")}>
+      <button type="button" onClick={() => step(-1)} aria-label="Previous" className={cn(arrow, "left-2 sm:left-4")}>
         <ChevronLeft className="size-5" aria-hidden />
       </button>
-      <button type="button" onClick={() => step(1)} aria-label="Next" className={cn(arrow, "right-4")}>
+      <button type="button" onClick={() => step(1)} aria-label="Next" className={cn(arrow, "right-2 sm:right-4")}>
         <ChevronRight className="size-5" aria-hidden />
       </button>
       {!reduce && (
