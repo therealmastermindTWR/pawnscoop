@@ -473,9 +473,9 @@ export type Transformation =
 export const transformations: Transformation[] = [
   {
     category: "Pet Waste Removal",
-    title: "Gravel backyard pet waste cleanup",
-    before: { src: "/images/before.jpg", alt: "Before: El Paso gravel backyard covered in dog waste" },
-    after: { src: "/images/after.jpg", alt: "After: the same gravel backyard, completely cleaned up by Paw N Scoop" },
+    title: "Dirt backyard pet waste cleanup",
+    before: { src: "/images/scoop-before.webp", alt: "Before: El Paso dirt backyard with dog waste scattered between the water bowls" },
+    after: { src: "/images/scoop-after.webp", alt: "After: the same dirt backyard with all the dog waste picked up by Paw N Scoop" },
   },
   {
     category: "Artificial Turf Cleaning",
