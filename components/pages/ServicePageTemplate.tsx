@@ -1,4 +1,5 @@
 import { ArrowRight, Check, MapPin, Phone } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { BeforeAfter } from "@/components/home/BeforeAfter";
 import { FinalCta } from "@/components/home/FinalCta";
@@ -11,13 +12,16 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ServiceIcon } from "@/components/ui/ServiceIcon";
-import { locations, promo, site, type Service } from "@/lib/content";
+import { locations, promo, site, transformations, type Service } from "@/lib/content";
 import { PageHero } from "./PageHero";
 
 const benefitColors = ["bg-white", "bg-sun-100", "bg-white", "bg-tangerine-100"];
 
 export function ServicePageTemplate({ service }: { service: Service }) {
   const lower = service.name.toLowerCase();
+  // Services without before/after photos show their own photo in the overview instead.
+  const hasGallery = transformations.some((t) => t.category === service.galleryCategory);
+  const photo = !hasGallery ? service.image : undefined;
 
   return (
     <>
@@ -50,6 +54,12 @@ export function ServicePageTemplate({ service }: { service: Service }) {
                 {p}
               </Reveal>
             ))}
+
+            {photo && (
+              <Reveal className="border-hard relative mt-2 aspect-[4/3] w-full overflow-hidden rounded-[2rem] shadow-hard-lg">
+                <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 50vw, 92vw" className="object-cover" />
+              </Reveal>
+            )}
 
             {service.pricing && (
               <Reveal className="mt-4 flex flex-col gap-4">

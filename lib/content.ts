@@ -261,6 +261,7 @@ export const services: Service[] = [
     name: "Lawn Care",
     summary: "Lawn mowing, grass edging and trimming to keep your lawn neat and healthy-looking.",
     icon: "scissors",
+    image: { src: "/images/lawn-after-card.webp", alt: "Freshly mowed side-yard lawn in El Paso after Paw N Scoop lawn care" },
     seo: {
       title: "Lawn Care & Lawn Mowing in El Paso, TX",
       description:
@@ -352,6 +353,7 @@ export const services: Service[] = [
     name: "Disinfecting & Deodorizing",
     summary: "Sanitizing and odor treatments for pet areas, yards and artificial turf.",
     icon: "spray",
+    image: { src: "/images/deodorizing.webp", alt: "Paw N Scoop crew member spraying a deodorizing treatment across artificial turf" },
     seo: {
       title: "Yard Deodorizing & Pet Odor Removal in El Paso, TX",
       description:
@@ -491,7 +493,15 @@ export const transformations: Transformation[] = [
       alt: "Before and after: weedy gravel parkway strip with litter, then cleared of weeds and debris by Paw N Scoop",
     },
   },
-  // { category: "Lawn Care", ... }, { category: "Outdoor Deodorizing", ... }
+  {
+    category: "Lawn Care",
+    title: "Side-yard lawn mowing and edging",
+    composite: {
+      src: "/images/lawn-before-after.webp",
+      alt: "Before and after: an overgrown, uneven side-yard lawn, then freshly mowed with clean edges by Paw N Scoop",
+    },
+  },
+  // { category: "Outdoor Deodorizing", ... }
 ];
 
 /* ---------------------------------------------------------------------------
