@@ -47,7 +47,7 @@ export function Footer() {
             </p>
           </div>
           <QuoteButton size="lg" magnetic>
-            Get My Free Quote
+            Book an Appointment
           </QuoteButton>
         </div>
 
@@ -136,7 +136,7 @@ export function Footer() {
 
       <FooterWordmark />
 
-      {/* extra bottom padding on mobile so the floating Free Quote button never covers these links */}
+      {/* extra bottom padding on mobile so the floating booking button never covers these links */}
       <div className="container-x flex flex-col gap-3 border-t-2 border-white/15 pt-6 pb-24 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between md:pb-6">
         <p>
           © {year} {site.legalName}. All rights reserved.
@@ -146,7 +146,7 @@ export function Footer() {
             Privacy Policy
           </Link>
           <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" className="hover:text-sun">
-            Request a Quote<span className="sr-only"> (opens in a new tab)</span>
+            Book an Appointment<span className="sr-only"> (opens in a new tab)</span>
           </a>
         </nav>
       </div>

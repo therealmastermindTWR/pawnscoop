@@ -25,7 +25,7 @@ export default function NotFound() {
               Back home
             </Button>
             <QuoteButton variant="light" size="lg">
-              Get Free Quote
+              Book an Appointment
             </QuoteButton>
           </div>
         </div>

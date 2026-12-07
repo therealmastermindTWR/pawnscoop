@@ -88,7 +88,7 @@ export default function ReferPage() {
         </div>
       </Section>
 
-      <FinalCta title="Know someone who needs a clean yard?" body="Send them our way. They can request a free quote online in a couple of minutes, and just mention your name." />
+      <FinalCta title="Know someone who needs a clean yard?" body="Send them our way. They can book an appointment online in a couple of minutes, and just mention your name." />
     </>
   );
 }

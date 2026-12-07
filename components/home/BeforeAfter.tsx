@@ -141,7 +141,7 @@ export function BeforeAfter({ category, title = ["See the", "Paw N Scoop differe
             </Reveal>
             <Reveal delay={0.3}>
               <QuoteButton size="lg" magnetic>
-                Get This Yard
+                Book an Appointment
               </QuoteButton>
             </Reveal>
           </div>

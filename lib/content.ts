@@ -21,7 +21,7 @@ export const site = {
   /** Official slogan. */
   tagline: "Pawsome Yards N Splendid Scoops",
   description:
-    "Paw N Scoop provides poop scooping, artificial turf cleaning, lawn care, yard cleanups and deodorizing in El Paso, TX and surrounding areas. Get a free quote!",
+    "Paw N Scoop provides poop scooping, artificial turf cleaning, lawn care, yard cleanups and deodorizing in El Paso, TX and surrounding areas. Book an appointment today!",
   /** Short footer / about blurb. */
   blurb:
     "Locally owned outdoor cleaning and yard care in El Paso, TX. Poop scooping, artificial turf cleaning, lawn care, yard cleanups and deodorizing, all from one friendly crew.",
@@ -43,7 +43,7 @@ export const site = {
     { days: "Every day", time: "7:30am – 6:30pm" },
     { days: "Online quote requests", time: "24/7" },
   ],
-  /** Jobber request form. Every "Free Quote" CTA opens this in a new tab. Customers pick one or more services there. */
+  /** Jobber request form. Every "Book an Appointment" CTA opens this in a new tab. Customers pick one or more services there. */
   bookingUrl: "https://clienthub.getjobber.com/hubs/7636455e-e014-4aed-be1d-7d87f94a72cb/public/requests/4599926/new",
   clientLoginUrl: "https://clienthub.getjobber.com/client_hubs/7636455e-e014-4aed-be1d-7d87f94a72cb/login/new",
   /** Google Business Profile (reviews, directions). */
@@ -62,9 +62,9 @@ export const site = {
 /** Real numbers from the Google Business Profile. Update as reviews come in. */
 export const stats = {
   rating: 5.0,
-  reviewCount: 24,
+  reviewCount: 32,
   counters: [
-    { label: "Five-star Google reviews", value: 24, suffix: "" },
+    { label: "Five-star Google reviews", value: 32, suffix: "" },
     { label: "Days a week we're open", value: 7, suffix: "" },
     { label: "Satisfaction guaranteed", value: 100, suffix: "%" },
   ],
@@ -99,7 +99,28 @@ export const hero = {
     "Paw N Scoop keeps outdoor spaces clean, fresh, and ready to enjoy. From professional pet waste removal and artificial turf cleaning to lawn care, yard cleanups, and deodorizing, we've got your yard covered. Proudly serving El Paso, TX and surrounding areas throughout El Paso County.",
 };
 
-export const marqueeWords = ["Poop Scooping", "Turf Cleaning", "Lawn Care", "Yard Cleanups", "Deodorizing", "Pawsome Yards", "Splendid Scoops"];
+/**
+ * Hero photo strip (auto-scrolling carousel under the hero).
+ * Add real Paw N Scoop photos (team, truck, yards, happy pups) as { kind: "photo", ... } entries.
+ */
+export type HeroTile =
+  | { kind: "photo"; src: string; alt: string; tag?: "Before" | "After" }
+  | { kind: "mascot" }
+  | { kind: "reviews" }
+  | { kind: "service"; slug: ServiceSlug };
+
+export const heroTiles: HeroTile[] = [
+  { kind: "photo", src: "/images/after.jpg", alt: "Clean gravel backyard after a Paw N Scoop pet waste cleanup in El Paso", tag: "After" },
+  { kind: "mascot" },
+  { kind: "service", slug: "artificial-turf-cleaning" },
+  { kind: "photo", src: "/images/before.jpg", alt: "The same backyard before the cleanup, covered in dog waste", tag: "Before" },
+  { kind: "reviews" },
+  { kind: "service", slug: "lawn-care" },
+  { kind: "service", slug: "yard-cleanup" },
+  { kind: "service", slug: "disinfecting-deodorizing" },
+];
+
+export const marqueeWords =["Poop Scooping", "Turf Cleaning", "Lawn Care", "Yard Cleanups", "Deodorizing", "Pawsome Yards", "Splendid Scoops"];
 
 /* ---------------------------------------------------------------------------
  * SERVICES
@@ -165,7 +186,7 @@ export const services: Service[] = [
       { title: "Satisfaction guaranteed", body: "Not happy with a visit? Tell us within 24 hours and we'll come back and make it right at no extra cost." },
     ],
     process: [
-      { title: "Pick your plan", body: "Request a free quote online and choose weekly, bi-weekly, monthly or a one-time cleanup." },
+      { title: "Pick your plan", body: "Book an appointment online and choose weekly, bi-weekly, monthly or a one-time cleanup." },
       { title: "We confirm & schedule", body: "We confirm your quote and set your service day. You'll get automatic reminders before visits." },
       { title: "We scoop the whole yard", body: "We remove all the pet waste, inspect the yard and double-check your gate." },
       { title: "Photo confirmation", body: "You get a photo of your closed gate, and your yard is ready to enjoy." },
@@ -411,7 +432,7 @@ export const nav = {
 
 /** Homepage "How it works" (service pages use each service's own `process`). */
 export const steps = [
-  { title: "Request a Free Quote", body: "Tap any Free Quote button and pick one or more services in our quick online request form." },
+  { title: "Book an Appointment", body: "Tap Book an Appointment and pick one or more services in our quick online request form." },
   { title: "We Confirm & Schedule", body: "We confirm your quote and set a service day that works for you, one-time or recurring." },
   { title: "We Get to Work", body: "Our pet-friendly crew cleans, scoops, mows or treats your yard and double-checks your gate." },
   { title: "Enjoy Your Yard", body: "Bare feet, backyard BBQs, zoomies. Your yard is officially back in business." },
@@ -421,7 +442,7 @@ export const features = [
   { icon: "users", title: "Locally Owned", body: "Proudly serving El Paso and surrounding communities." },
   { icon: "calendar", title: "Flexible Scheduling", body: "Convenient one-time and recurring service options." },
   { icon: "paw", title: "Complete Yard Care", body: "Five outdoor cleaning and maintenance services from one local company." },
-  { icon: "file", title: "Easy Free Quotes", body: "Request a personalized estimate for your property in minutes." },
+  { icon: "file", title: "Easy Online Booking", body: "Book an appointment for your property online in minutes." },
   { icon: "badge", title: "Satisfaction Guarantee", body: "Not happy? Tell us within 24 hours and we'll make it right at no extra cost." },
   { icon: "camera", title: "Gate Security", body: "Every gate double-checked, with a photo confirmation after each visit." },
 ];
@@ -547,7 +568,7 @@ export const promises = [
 
 export const finalCta = {
   title: "Don't wait, sign up today!",
-  body: "Request your free quote online for poop scooping, turf cleaning, lawn care, yard cleanups or deodorizing.",
+  body: "Book an appointment online for poop scooping, turf cleaning, lawn care, yard cleanups or deodorizing.",
 };
 
 export const about = {

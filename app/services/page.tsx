@@ -37,7 +37,7 @@ export default function ServicesPage() {
         breadcrumb="Services"
       >
         <QuoteButton variant="dark" size="lg" magnetic>
-          Get My Free Quote
+          Book an Appointment
         </QuoteButton>
       </PageHero>
 

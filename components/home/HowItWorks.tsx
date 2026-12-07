@@ -171,7 +171,7 @@ export function HowItWorks({
 
         <Reveal className="mt-16 flex justify-center md:mt-24">
           <QuoteButton size="lg" magnetic>
-            Start with step one
+            Book an Appointment
           </QuoteButton>
         </Reveal>
       </div>

@@ -35,7 +35,7 @@ export function PageHero({ eyebrow, title, sub, pose = "waving", theme = "yellow
   });
 
   return (
-    <Section theme={theme} aria-labelledby="page-title" className="overflow-hidden pt-10 pb-20 md:pt-16 md:pb-28">
+    <Section theme={theme} aria-labelledby="page-title" className="overflow-hidden pt-16 pb-20 md:pt-24 md:pb-28">
       <div aria-hidden className="animate-blob pointer-events-none absolute -top-40 -right-40 aspect-square w-[min(80vw,640px)] bg-white/40" />
       <div className="container-x relative grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
         <div className="flex flex-col items-start gap-6">

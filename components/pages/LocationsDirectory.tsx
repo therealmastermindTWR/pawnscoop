@@ -59,7 +59,7 @@ export function LocationsDirectory() {
                   </span>
                   <div className="pt-1">
                     <QuoteButton size="sm" variant="dark">
-                      Get a Quote
+                      Book an Appointment
                     </QuoteButton>
                   </div>
                 </div>

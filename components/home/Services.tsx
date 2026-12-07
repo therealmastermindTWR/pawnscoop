@@ -22,7 +22,7 @@ export function Services() {
         <ServicesGrid />
         <Reveal className="mt-12 flex flex-wrap items-center gap-4">
           <QuoteButton size="lg" magnetic>
-            Get My Free Quote
+            Book an Appointment
           </QuoteButton>
           <Button href="/services" variant="light" size="lg" icon={<ArrowRight className="size-5" aria-hidden />}>
             Compare All Services

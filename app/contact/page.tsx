@@ -7,8 +7,8 @@ import { Section } from "@/components/ui/Section";
 import { faqs, site } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Contact Us & Free Quotes in El Paso, TX",
-  description: `Call ${site.phone}, email us or request a free quote online. Paw N Scoop serves El Paso, TX and surrounding areas throughout El Paso County.`,
+  title: "Contact Us & Book an Appointment in El Paso, TX",
+  description: `Call ${site.phone}, email us or book an appointment online. Paw N Scoop serves El Paso, TX and surrounding areas throughout El Paso County.`,
   alternates: { canonical: "/contact" },
 };
 
@@ -31,12 +31,12 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact"
         title={["Let's talk", "(dog) business."]}
-        sub="Questions about a service or ready for a quote? Call, text or email us, or request your free quote online in a couple of minutes."
+        sub="Questions about a service or ready for a quote? Call, text or email us, or book an appointment online in a couple of minutes."
         pose="waving"
         breadcrumb="Contact"
       >
         <QuoteButton variant="dark" size="lg" magnetic>
-          Get My Free Quote
+          Book an Appointment
         </QuoteButton>
       </PageHero>
       <Section theme="white" aria-labelledby="contact-title" className="py-20 md:py-28">
@@ -76,7 +76,7 @@ export default function ContactPage() {
               Our online request form lets you pick one or more services (poop scooping, turf cleaning, lawn care, yard cleanups or deodorizing) and send us
               your details in a couple of minutes.
             </p>
-            <QuoteButton size="lg">Request a Free Quote</QuoteButton>
+            <QuoteButton size="lg">Book an Appointment</QuoteButton>
             <p className="text-sm text-white/60">Prefer to talk? Call {site.phone}.</p>
           </div>
         </div>

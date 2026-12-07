@@ -13,8 +13,8 @@ type Props = {
   onClick?: () => void;
 };
 
-/** Any "Free Quote" / booking CTA. Opens the Jobber request form (site.bookingUrl) in a new tab. */
-export function QuoteButton({ children = "Get Free Quote", icon, ...rest }: Props) {
+/** Any "Book an Appointment" CTA. Opens the Jobber request form (site.bookingUrl) in a new tab. */
+export function QuoteButton({ children = "Book an Appointment", icon, ...rest }: Props) {
   return (
     <Button
       href={site.bookingUrl}

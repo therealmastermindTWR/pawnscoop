@@ -5,7 +5,7 @@ import { useState } from "react";
 import { PawIcon } from "@/components/ui/Icons";
 import { site } from "@/lib/content";
 
-/** Mobile-only floating "Free Quote" button that appears after the hero. Opens the Jobber request form. */
+/** Mobile-only floating "Book Appointment" button that appears after the hero. Opens the Jobber request form. */
 export function FloatingQuote() {
   const { scrollY } = useScroll();
   const [show, setShow] = useState(false);
@@ -29,7 +29,7 @@ export function FloatingQuote() {
           <span className="grid size-10 place-items-center rounded-full bg-ink text-sun">
             <PawIcon className="size-5" />
           </span>
-          Free Quote
+          Book Appointment
           <span className="sr-only"> (opens in a new tab)</span>
         </motion.a>
       )}

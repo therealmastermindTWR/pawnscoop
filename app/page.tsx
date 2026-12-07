@@ -36,8 +36,8 @@ export default function HomePage() {
         }}
       />
       <Hero />
-      <Marquee />
       <TrustBar />
+      <Marquee />
       <Services />
       <WhyChooseUs />
       <BeforeAfter />

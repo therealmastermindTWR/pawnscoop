@@ -12,7 +12,7 @@ export function TrustBar() {
     { icon: Camera, title: "Gate security", body: "Photo after every visit" },
   ];
   return (
-    <Section theme="white" aria-label="Why El Paso trusts Paw N Scoop" className="pt-14 pb-4 md:pt-20">
+    <Section theme="white" aria-label="Why El Paso trusts Paw N Scoop" className="py-12 md:py-16">
       <ul className="container-x grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
         {items.map(({ icon: Icon, title, body, href }, i) => {
           const inner = (
