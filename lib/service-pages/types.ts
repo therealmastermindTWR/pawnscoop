@@ -9,12 +9,13 @@
  * in with `status: "needs-confirmation"` (FAQs) or into `openQuestions`. Those are never rendered.
  */
 import type { LucideIcon } from "lucide-react";
+import type { MascotPose } from "@/components/mascot/Mascot";
 import type { ServiceSlug, TransformationCategory } from "@/lib/content";
 
 export type Img = { src: string; alt: string; width: number; height: number };
 
-/** A call to action. "booking" opens the Jobber request form, "phone" dials site.phone. */
-export type Cta = { label: string } & ({ kind: "booking" } | { kind: "phone" } | { kind: "link"; href: string });
+/** A call to action. "booking" opens the Jobber request form, "phone" dials site.phone, "sms" opens a text to it. */
+export type Cta = { label: string } & ({ kind: "booking" } | { kind: "phone" } | { kind: "sms" } | { kind: "link"; href: string });
 
 /** Machine-readable price for Service → Offer structured data. Mirrors the visible price exactly. */
 export type PriceSpec =
@@ -69,6 +70,12 @@ export type ServicePageConfig = {
     /** Shows the Google rating + review count (live data when configured, else lib/content stats). */
     showRating?: boolean;
     image?: Img;
+    /** "portrait" (4:5, default) or "landscape" (4:3) frame for the hero photo. */
+    imageShape?: "portrait" | "landscape";
+    /** Small gold label on the hero photo, e.g. "The Paw N Scoop crew". */
+    imageLabel?: string;
+    /** Shows the crowned schnauzer mascot beside the hero photo. */
+    mascot?: { pose: MascotPose; title: string };
   };
 
   overview?: {
@@ -76,6 +83,25 @@ export type ServicePageConfig = {
     paragraphs: string[];
     /** Yard surfaces / use cases. Only list what the company actually services. */
     highlights?: { heading: string; items: { title: string; body: string }[] };
+  };
+
+  /** Problem/symptom checklist ("Signs you need this service"). */
+  signs?: {
+    heading: string;
+    intro?: string;
+    items: { icon: LucideIcon; title: string; body: string }[];
+    cta?: { text: string; cta: Cta };
+  };
+
+  /** For quote-based services (no fixed prices). Use `pricing` instead when prices are published. */
+  quote?: {
+    heading: string;
+    intro: string;
+    factorsHeading: string;
+    factors: string[];
+    options: { title: string; cadence: string; body: string }[];
+    photoTip?: { title: string; body: string; cta: Cta };
+    footnote?: string;
   };
 
   pricing?: {
@@ -114,6 +140,8 @@ export type ServicePageConfig = {
   reviews?: {
     heading: string;
     intro?: string;
+    /** Clarifies that the rating/count cover the whole business, not just this service. */
+    countNote?: string;
     /** Live Google reviews are shown only if their text mentions one of these (case-insensitive). */
     keywords: string[];
     /** Fallback when live reviews aren't available: indexes into lib/content reviewHighlights. */

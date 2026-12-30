@@ -1,4 +1,4 @@
-import { Phone } from "lucide-react";
+import { MessageSquareText, Phone } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { QuoteButton } from "@/components/ui/QuoteButton";
 import { site } from "@/lib/content";
@@ -12,7 +12,7 @@ type Props = {
   className?: string;
 };
 
-/** Renders a config CTA: "booking" → Jobber request form, "phone" → tel: link, "link" → internal/external link. */
+/** Renders a config CTA: "booking" → Jobber request form, "phone" → tel: link, "sms" → text message, "link" → internal/external link. */
 export function CtaButton({ cta, variant = "primary", size = "lg", magnetic, className }: Props) {
   if (cta.kind === "booking") {
     return (
@@ -21,7 +21,8 @@ export function CtaButton({ cta, variant = "primary", size = "lg", magnetic, cla
       </QuoteButton>
     );
   }
-  const href = cta.kind === "phone" ? site.phoneHref : cta.href;
+  const href = cta.kind === "phone" ? site.phoneHref : cta.kind === "sms" ? site.phoneHref.replace(/^tel:/, "sms:") : cta.href;
+  const icon = cta.kind === "phone" ? <Phone className="size-5" aria-hidden /> : cta.kind === "sms" ? <MessageSquareText className="size-5" aria-hidden /> : undefined;
   return (
     <Button
       href={href}
@@ -29,7 +30,7 @@ export function CtaButton({ cta, variant = "primary", size = "lg", magnetic, cla
       size={size}
       magnetic={magnetic}
       className={className}
-      icon={cta.kind === "phone" ? <Phone className="size-5" aria-hidden /> : undefined}
+      icon={icon}
     >
       {cta.label}
     </Button>

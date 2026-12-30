@@ -59,12 +59,19 @@ export const site = {
   social: [] as { label: string; href: string; icon: "facebook" | "instagram" | "tiktok" }[],
 };
 
-/** Real numbers from the Google Business Profile. Update as reviews come in. */
+/**
+ * Google rating + review count: the ONE place to update them. Every rating/count on the site
+ * (hero, trust bar, slider tile, counters, review sections, service pages) reads from here.
+ * When GOOGLE_PLACES_API_KEY is set, review sections use Google's live numbers instead.
+ */
+const GOOGLE_RATING = 5.0;
+const GOOGLE_REVIEW_COUNT = 50;
+
 export const stats = {
-  rating: 5.0,
-  reviewCount: 32,
+  rating: GOOGLE_RATING,
+  reviewCount: GOOGLE_REVIEW_COUNT,
   counters: [
-    { label: "Five-star Google reviews", value: 32, suffix: "" },
+    { label: "Five-star Google reviews", value: GOOGLE_REVIEW_COUNT, suffix: "" },
     { label: "Days a week we're open", value: 7, suffix: "" },
     { label: "Satisfaction guaranteed", value: 100, suffix: "%" },
   ],
@@ -213,7 +220,7 @@ export const services: Service[] = [
     name: "Artificial Turf Cleaning",
     summary: "Deep brushing, pet residue removal, sanitizing and deodorizing for artificial grass.",
     icon: "sprout",
-    image: { src: "/images/turf-after-card.webp", alt: "Freshly cleaned artificial turf in an El Paso backyard" },
+    image: { src: "/images/artificial-turf-cleaning-el-paso-tx.webp", alt: "Freshly cleaned artificial turf in an El Paso backyard" },
     seo: {
       title: "Artificial Turf & Grass Cleaning in El Paso, TX",
       description:
@@ -481,7 +488,7 @@ export const transformations: Transformation[] = [
     category: "Artificial Turf Cleaning",
     title: "Backyard artificial turf cleaning",
     composite: {
-      src: "/images/turf-before-after.webp",
+      src: "/images/artificial-grass-cleaning-before-after.webp",
       alt: "Before and after: artificial turf in an El Paso backyard, covered in debris before and clean after Paw N Scoop's turf cleaning",
     },
   },

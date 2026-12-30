@@ -13,13 +13,15 @@ import {
   InclusionsSection,
   OverviewSection,
   PricingSection,
+  QuoteSection,
   RelatedSection,
   ReviewsBlock,
+  SignsSection,
 } from "./sections";
 
 /**
  * Master service-page template. Renders the sections a ServicePageConfig provides, in a fixed
- * conversion order: hero → overview → pricing → included → why us → process → results →
+ * conversion order: hero → overview → signs → pricing/quote → included → why us → process → results →
  * reviews → areas → FAQ → related services → final CTA.
  */
 export async function ServiceLanding({ config }: { config: ServicePageConfig }) {
@@ -38,7 +40,9 @@ export async function ServiceLanding({ config }: { config: ServicePageConfig }) 
     <>
       <ServiceHero config={config} rating={{ value: reviews.rating, count: reviews.count, url: reviews.url }} />
       <OverviewSection data={config.overview} />
+      <SignsSection data={config.signs} />
       <PricingSection data={config.pricing} cta={cta} />
+      <QuoteSection data={config.quote} />
       <InclusionsSection data={config.inclusions} />
       <AdvantagesSection data={config.advantages} />
       {config.process && (

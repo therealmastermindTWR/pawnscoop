@@ -61,6 +61,7 @@ export const poopScoopingPage: ServicePageConfig = {
       height: 1600,
       alt: "Paw N Scoop crew member on a pet waste removal visit with a scooper and bag, greeted by two friendly dogs",
     },
+    imageLabel: "The Paw N Scoop crew",
   },
 
   overview: {

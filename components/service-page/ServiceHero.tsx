@@ -1,7 +1,9 @@
 import { Gift } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { Mascot } from "@/components/mascot/Mascot";
 import { Section } from "@/components/ui/Section";
+import { cn } from "@/lib/utils";
 import { Stars } from "@/components/ui/Stars";
 import { PawIcon } from "@/components/ui/Icons";
 import type { ServicePageConfig } from "@/lib/service-pages/types";
@@ -90,8 +92,13 @@ export function ServiceHero({ config, rating }: Props) {
         </div>
 
         {hero.image && (
-          <div className="rise relative mx-auto w-full max-w-md lg:max-w-none" style={d(120)}>
-            <div className="border-hard relative aspect-[4/5] max-h-[38rem] overflow-hidden rounded-[2rem] shadow-hard-lg">
+          <div className={cn("rise relative mx-auto w-full max-w-md lg:max-w-none", hero.mascot && "mb-10 lg:mb-0")} style={d(120)}>
+            <div
+              className={cn(
+                "border-hard relative overflow-hidden rounded-[2rem] shadow-hard-lg",
+                hero.imageShape === "landscape" ? "aspect-[4/3]" : "aspect-[4/5] max-h-[38rem]",
+              )}
+            >
               <Image
                 src={hero.image.src}
                 alt={hero.image.alt}
@@ -102,9 +109,19 @@ export function ServiceHero({ config, rating }: Props) {
                 className="object-cover"
               />
             </div>
-            <p className="absolute -bottom-4 left-4 flex items-center gap-1.5 rounded-full bg-sun px-3.5 py-1.5 text-sm font-bold text-ink shadow-hard-sm">
-              <PawIcon className="size-4" /> The Paw N Scoop crew
-            </p>
+            {hero.imageLabel && (
+              <p className="absolute -bottom-4 left-4 flex items-center gap-1.5 rounded-full bg-sun px-3.5 py-1.5 text-sm font-bold text-ink shadow-hard-sm">
+                <PawIcon className="size-4" /> {hero.imageLabel}
+              </p>
+            )}
+            {hero.mascot && (
+              <Mascot
+                pose={hero.mascot.pose}
+                title={hero.mascot.title}
+                sizes="(min-width: 1024px) 14rem, 10rem"
+                className="absolute -right-3 -bottom-14 h-40 drop-shadow-[0_12px_30px_rgb(0_0_0/0.55)] sm:h-48 lg:-right-8 lg:-bottom-20 lg:h-60"
+              />
+            )}
           </div>
         )}
       </div>

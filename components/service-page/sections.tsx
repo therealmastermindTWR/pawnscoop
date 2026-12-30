@@ -3,7 +3,7 @@
  * nothing when that slice is missing. Server components: only the animated headings, the
  * before/after slider and the How-it-works path ship client JavaScript.
  */
-import { ArrowRight, ArrowUpRight, BadgeCheck, Check, MapPin, Plus, Quote } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BadgeCheck, Camera, Check, CircleCheck, MapPin, Plus, Quote } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { BeforeAfterSlider, CompositeCard } from "@/components/home/BeforeAfter";
@@ -48,6 +48,89 @@ export function OverviewSection({ data }: { data: ServicePageConfig["overview"] 
             </ul>
           </div>
         )}
+      </div>
+    </Section>
+  );
+}
+
+/* --------------------------------------------------------------------- Signs */
+export function SignsSection({ data }: { data: ServicePageConfig["signs"] }) {
+  if (!data) return null;
+  return (
+    <Section theme="black" aria-labelledby="signs-title" className="py-20 md:py-28">
+      <div className="container-x flex flex-col gap-12">
+        <SectionHeading id="signs-title" eyebrow="Is it time?" title={data.heading} sub={data.intro} titleClassName={H2} textMode="inline" />
+        <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {data.items.map(({ icon: Icon, title, body }, i) => (
+            <li key={title} className="relative flex flex-col gap-4 overflow-hidden rounded-[1.75rem] border border-white/12 bg-ink-800 p-7">
+              <span aria-hidden className="absolute -top-3 right-4 font-display text-[5.5rem] leading-none font-extrabold text-sun/10">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="grid size-14 place-items-center rounded-2xl bg-sun text-ink">
+                <Icon className="size-7" strokeWidth={2.1} aria-hidden />
+              </span>
+              <h3 className="text-2xl font-extrabold text-white">{title}</h3>
+              <p className="text-white/75">{body}</p>
+            </li>
+          ))}
+          {data.cta && (
+            <li className="border-hard flex flex-col items-start justify-center gap-5 rounded-[1.75rem] bg-sun p-7 text-ink shadow-hard">
+              <p className="font-display text-2xl leading-tight font-extrabold">{data.cta.text}</p>
+              <CtaButton cta={data.cta.cta} variant="dark" size="md" />
+            </li>
+          )}
+        </ol>
+      </div>
+    </Section>
+  );
+}
+
+/* ---------------------------------------------------------------- Quote-based */
+export function QuoteSection({ data }: { data: ServicePageConfig["quote"] }) {
+  if (!data) return null;
+  return (
+    <Section theme="yellow" id="pricing" aria-labelledby="quote-title" className="py-20 md:py-28">
+      <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
+        <div className="flex flex-col gap-8">
+          <SectionHeading id="quote-title" eyebrow="Quotes & maintenance" title={data.heading} sub={data.intro} titleClassName={H2} textMode="inline" />
+          <div>
+            <h3 className="mb-4 text-2xl font-extrabold">{data.factorsHeading}</h3>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {data.factors.map((f) => (
+                <li key={f} className="flex items-start gap-3 rounded-2xl border border-white/12 bg-ink-800 px-4 py-3 text-white/85">
+                  <CircleCheck className="mt-0.5 size-5 shrink-0 text-sun" aria-hidden /> {f}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <div className="flex flex-col gap-5 self-start">
+          <ul className="grid gap-5 sm:grid-cols-2">
+            {data.options.map((o) => (
+              <li key={o.title} className="border-hard flex flex-col gap-3 rounded-[1.75rem] bg-white p-6 text-ink shadow-hard md:p-7">
+                <span className="self-start rounded-full bg-ink px-3 py-1 text-xs font-bold tracking-wide text-white uppercase">{o.cadence}</span>
+                <h3 className="font-display text-2xl font-extrabold">{o.title}</h3>
+                <p className="font-display text-xl font-extrabold">Free custom quote</p>
+                <p className="text-charcoal">{o.body}</p>
+              </li>
+            ))}
+          </ul>
+          {data.photoTip && (
+            <div className="border-hard flex flex-col gap-5 rounded-[1.75rem] bg-sun p-6 text-ink shadow-hard-lg md:p-7">
+              <div className="flex items-start gap-4">
+                <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-ink text-sun">
+                  <Camera className="size-6" aria-hidden />
+                </span>
+                <div>
+                  <h3 className="text-xl font-extrabold">{data.photoTip.title}</h3>
+                  <p className="mt-1 text-charcoal">{data.photoTip.body}</p>
+                </div>
+              </div>
+              <CtaButton cta={data.photoTip.cta} variant="dark" size="md" className="self-start" />
+            </div>
+          )}
+          {data.footnote && <p className="text-sm text-white/70">{data.footnote}</p>}
+        </div>
       </div>
     </Section>
   );
@@ -207,7 +290,7 @@ export function ReviewsBlock({ data, reviews }: { data: ServicePageConfig["revie
             id="svc-reviews-title"
             eyebrow="Google reviews"
             title={data.heading}
-            sub={matching.length ? undefined : data.intro}
+            sub={[matching.length ? undefined : data.intro, data.countNote].filter(Boolean).join(" ") || undefined}
             titleClassName={H2}
             textMode="inline"
           />
