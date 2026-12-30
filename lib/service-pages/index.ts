@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { locations, serviceHref, site, type ServiceSlug } from "@/lib/content";
 import { artificialTurfCleaningPage } from "./artificial-turf-cleaning";
+import { lawnCarePage } from "./lawn-care";
 import { poopScoopingPage } from "./poop-scooping";
 import type { Faq, Plan, ServicePageConfig } from "./types";
 
@@ -13,6 +14,7 @@ export type { ServicePageConfig } from "./types";
 export const servicePages: Partial<Record<ServiceSlug, ServicePageConfig>> = {
   "poop-scooping": poopScoopingPage,
   "artificial-turf-cleaning": artificialTurfCleaningPage,
+  "lawn-care": lawnCarePage,
 };
 
 /** FAQs that are approved for the page (and its FAQPage schema). */

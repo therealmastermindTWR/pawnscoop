@@ -268,7 +268,7 @@ export const services: Service[] = [
     name: "Lawn Care",
     summary: "Lawn mowing, grass edging and trimming to keep your lawn neat and healthy-looking.",
     icon: "scissors",
-    image: { src: "/images/lawn-card.webp", alt: "Freshly mowed side-yard lawn in El Paso after Paw N Scoop lawn care" },
+    image: { src: "/images/lawn-mowing-el-paso-tx.webp", alt: "Freshly mowed side-yard lawn in El Paso after Paw N Scoop lawn care" },
     seo: {
       title: "Lawn Care & Lawn Mowing in El Paso, TX",
       description:
@@ -504,7 +504,7 @@ export const transformations: Transformation[] = [
     category: "Lawn Care",
     title: "Side-yard lawn mowing and edging",
     composite: {
-      src: "/images/lawn-before-after.webp",
+      src: "/images/side-yard-lawn-mowing-before-after.webp",
       alt: "Before and after: an overgrown, uneven side-yard lawn, then freshly mowed with clean edges by Paw N Scoop",
     },
   },
