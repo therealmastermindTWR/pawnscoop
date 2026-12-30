@@ -314,7 +314,7 @@ export const services: Service[] = [
     name: "Yard Cleanups",
     summary: "Backyard cleanups: leaves, debris, weeds, shrub trimming and light branch removal.",
     icon: "leaf",
-    image: { src: "/images/yard-after-card.webp", alt: "Gravel parkway strip after a Paw N Scoop yard cleanup" },
+    image: { src: "/images/front-yard-gravel-cleanup-el-paso.webp", alt: "Gravel parkway strip after a Paw N Scoop yard cleanup" },
     seo: {
       title: "Yard & Backyard Cleanup Services in El Paso, TX",
       description:
@@ -360,7 +360,7 @@ export const services: Service[] = [
     name: "Disinfecting & Deodorizing",
     summary: "Sanitizing and odor treatments for pet areas, yards and artificial turf.",
     icon: "spray",
-    image: { src: "/images/deodorizing.webp", alt: "Paw N Scoop crew member spraying a deodorizing treatment across artificial turf" },
+    image: { src: "/images/outdoor-pet-odor-treatment-el-paso.webp", alt: "Paw N Scoop crew member spraying a deodorizing treatment across artificial turf" },
     seo: {
       title: "Yard Deodorizing & Pet Odor Removal in El Paso, TX",
       description:
@@ -496,7 +496,7 @@ export const transformations: Transformation[] = [
     category: "Yard Cleanups",
     title: "Gravel parkway strip cleanup",
     composite: {
-      src: "/images/yard-before-after.webp",
+      src: "/images/weed-removal-gravel-yard-el-paso.webp",
       alt: "Before and after: weedy gravel parkway strip with litter, then cleared of weeds and debris by Paw N Scoop",
     },
   },

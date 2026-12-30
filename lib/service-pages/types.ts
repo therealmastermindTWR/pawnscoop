@@ -135,6 +135,13 @@ export type ServicePageConfig = {
     category: TransformationCategory;
     /** Optional caption per transformation title. Only verified details (work done, location). */
     captions?: Record<string, string>;
+    /**
+     * Service photos (no before/after), e.g. for odor treatments that can't be shown visually.
+     * Shown instead of transformations when the category has none.
+     */
+    photos?: (Img & { caption: string })[];
+    /** Small print under service photos, e.g. "Photos show our service, not odor results." */
+    photoNote?: string;
   };
 
   reviews?: {

@@ -249,7 +249,8 @@ export function AdvantagesSection({ data }: { data: ServicePageConfig["advantage
 export function GallerySection({ data, cta }: { data: ServicePageConfig["gallery"]; cta: ServicePageConfig["hero"]["primaryCta"] }) {
   if (!data) return null;
   const items = transformations.filter((t) => t.category === data.category);
-  if (!items.length) return null;
+  const photos = items.length ? [] : (data.photos ?? []);
+  if (!items.length && !photos.length) return null;
   return (
     <Section theme="black" id="results" aria-labelledby="results-title" className="overflow-hidden py-20 md:py-28">
       <div className="container-x grid items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
@@ -258,6 +259,19 @@ export function GallerySection({ data, cta }: { data: ServicePageConfig["gallery
           <CtaButton cta={cta} variant="primary" magnetic />
         </div>
         <div className="flex flex-col gap-10">
+          {photos.length > 0 && (
+            <div className="mx-auto grid w-full max-w-xl gap-5 sm:grid-cols-2">
+              {photos.map((p, i) => (
+                <figure key={p.src} className={cn("flex flex-col gap-2", i === 0 && "sm:col-span-2")}>
+                  <div className={cn("border-hard relative overflow-hidden rounded-[1.5rem] shadow-hard", i === 0 ? "aspect-[4/3]" : "aspect-square")}>
+                    <Image src={p.src} alt={p.alt} fill sizes={i === 0 ? "(min-width: 1024px) 36rem, 92vw" : "(min-width: 1024px) 18rem, 46vw"} className="object-cover" />
+                  </div>
+                  <figcaption className="text-sm text-white/70">{p.caption}</figcaption>
+                </figure>
+              ))}
+              {data.photoNote && <p className="text-xs text-white/55 sm:col-span-2">{data.photoNote}</p>}
+            </div>
+          )}
           {items.map((t) => (
             <div key={t.title} className="mx-auto flex w-full max-w-xl flex-col gap-3">
               {"composite" in t ? <CompositeCard item={t} /> : <BeforeAfterSlider item={t} />}
