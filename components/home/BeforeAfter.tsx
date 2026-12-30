@@ -19,7 +19,7 @@ type SliderItem = Extract<Transformation, { before: unknown }>;
 type CompositeItem = Extract<Transformation, { composite: unknown }>;
 
 /** A ready-made side-by-side before/after image (labels already in the photo). */
-function CompositeCard({ item }: { item: CompositeItem }) {
+export function CompositeCard({ item }: { item: CompositeItem }) {
   return (
     <figure className="flex flex-col gap-3">
       <div className="border-hard relative aspect-square w-full overflow-hidden rounded-[2rem] bg-white shadow-hard-lg">

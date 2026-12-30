@@ -1,0 +1,113 @@
+import { Gift } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { Section } from "@/components/ui/Section";
+import { Stars } from "@/components/ui/Stars";
+import { PawIcon } from "@/components/ui/Icons";
+import type { ServicePageConfig } from "@/lib/service-pages/types";
+import { CtaButton } from "./CtaButton";
+
+type Props = { config: ServicePageConfig; rating: { value: number; count: number; url: string } };
+
+/**
+ * Above-the-fold hero. Server-rendered with a CSS-only entrance (`.rise`) so the H1, copy and
+ * CTAs paint without waiting for JavaScript. The hero photo is the LCP image and loads first.
+ */
+export function ServiceHero({ config, rating }: Props) {
+  const { hero, name } = config;
+  const d = (ms: number) => ({ animationDelay: `${ms}ms` });
+
+  return (
+    <Section theme="black" aria-labelledby="page-title" className="overflow-hidden pt-10 pb-20 md:pt-14 md:pb-24">
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_45%_at_15%_0%,rgb(255_204_36/0.13),transparent_70%),radial-gradient(40%_40%_at_100%_100%,rgb(255_153_0/0.1),transparent_70%)]" />
+
+      <div className="container-x relative grid items-center gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-14">
+        <div className="flex flex-col items-start gap-5">
+          <nav aria-label="Breadcrumb" className="rise" style={d(0)}>
+            <ol className="flex flex-wrap items-center gap-2 text-sm font-semibold text-white/80">
+              <li>
+                <Link href="/" className="underline-offset-4 hover:underline">
+                  Home
+                </Link>
+              </li>
+              <li aria-hidden>/</li>
+              <li>
+                <Link href="/services" className="underline-offset-4 hover:underline">
+                  Services
+                </Link>
+              </li>
+              <li aria-hidden>/</li>
+              <li aria-current="page" className="text-white/60">
+                {name}
+              </li>
+            </ol>
+          </nav>
+
+          <p className="rise eyebrow inline-flex items-center gap-2 rounded-full border border-sun/45 bg-sun/[0.06] px-3.5 py-1.5 text-sun" style={d(40)}>
+            <PawIcon className="size-3.5" /> {hero.eyebrow}
+          </p>
+
+          <h1 id="page-title" className="rise text-[clamp(2.3rem,4.6vw,4.1rem)] leading-[0.98] font-extrabold tracking-[-0.045em] text-white" style={d(80)}>
+            {hero.h1}
+          </h1>
+
+          <p className="rise max-w-2xl text-lg text-white/80 md:text-xl" style={d(160)}>
+            {hero.description}
+          </p>
+
+          <div className="rise flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center" style={d(240)}>
+            <CtaButton cta={hero.primaryCta} variant="sun" magnetic className="w-full sm:w-auto" />
+            {hero.secondaryCta && <CtaButton cta={hero.secondaryCta} variant="outline" className="w-full sm:w-auto" />}
+          </div>
+
+          {hero.showRating && (
+            <a
+              href={rating.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rise flex flex-wrap items-center gap-2 text-sm font-semibold text-white/85 hover:text-white"
+              style={d(300)}
+            >
+              <Stars rating={rating.value} size="size-4" />
+              <span>
+                Rated {rating.value.toFixed(1)} on Google · {rating.count} reviews
+              </span>
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          )}
+
+          {hero.promo && (
+            <div className="rise flex max-w-xl items-start gap-3 rounded-2xl border border-sun/40 bg-sun/[0.07] px-4 py-3" style={d(340)}>
+              <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-full bg-sun text-ink">
+                <Gift className="size-5" aria-hidden />
+              </span>
+              <p className="text-sm text-white/80">
+                <strong className="block font-display text-base text-sun">{hero.promo.title}</strong>
+                {hero.promo.terms}
+              </p>
+            </div>
+          )}
+        </div>
+
+        {hero.image && (
+          <div className="rise relative mx-auto w-full max-w-md lg:max-w-none" style={d(120)}>
+            <div className="border-hard relative aspect-[4/5] max-h-[38rem] overflow-hidden rounded-[2rem] shadow-hard-lg">
+              <Image
+                src={hero.image.src}
+                alt={hero.image.alt}
+                fill
+                preload
+                fetchPriority="high"
+                sizes="(min-width: 1024px) 40vw, (min-width: 640px) 28rem, 92vw"
+                className="object-cover"
+              />
+            </div>
+            <p className="absolute -bottom-4 left-4 flex items-center gap-1.5 rounded-full bg-sun px-3.5 py-1.5 text-sm font-bold text-ink shadow-hard-sm">
+              <PawIcon className="size-4" /> The Paw N Scoop crew
+            </p>
+          </div>
+        )}
+      </div>
+    </Section>
+  );
+}

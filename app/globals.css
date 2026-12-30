@@ -237,6 +237,19 @@ html.has-custom-cursor :is(input, textarea, select, [contenteditable]) { cursor:
 @keyframes mascot-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3%); } }
 @keyframes mascot-confetti { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-8px) rotate(25deg); } }
 
+/* CSS-only entrance for above-the-fold content: paints immediately, no JavaScript needed
+   (keeps LCP fast). Stagger with style={{ animationDelay }}. Reduced motion is handled globally. */
+.rise { animation: rise 0.8s var(--ease-out-expo) both; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Native <details> FAQ: hide the default marker, rotate our icon when open */
+.faq-item > summary { list-style: none; }
+.faq-item > summary::-webkit-details-marker { display: none; }
+.faq-item[open] .faq-icon { transform: rotate(45deg); background: var(--color-ink); color: var(--color-sun); }
+
 /* Hovering jitter for the scroll fly-by */
 .fly-buzz { animation: fly-buzz 0.24s ease-in-out infinite alternate; }
 @keyframes fly-buzz {

@@ -1,0 +1,148 @@
+/**
+ * Master service-page template: typed configuration.
+ *
+ * One config file per service (see ./poop-scooping.ts). Every section except `seo`, `hero` and
+ * `schema` is optional: leave a section out and it isn't rendered. Nothing is shared between
+ * services by default, so pricing, promotions, guarantees and FAQs stay specific to each service.
+ *
+ * Content rule: only publish facts the owner has confirmed. Anything waiting on the owner goes
+ * in with `status: "needs-confirmation"` (FAQs) or into `openQuestions`. Those are never rendered.
+ */
+import type { LucideIcon } from "lucide-react";
+import type { ServiceSlug, TransformationCategory } from "@/lib/content";
+
+export type Img = { src: string; alt: string; width: number; height: number };
+
+/** A call to action. "booking" opens the Jobber request form, "phone" dials site.phone. */
+export type Cta = { label: string } & ({ kind: "booking" } | { kind: "phone" } | { kind: "link"; href: string });
+
+/** Machine-readable price for Service → Offer structured data. Mirrors the visible price exactly. */
+export type PriceSpec =
+  | { type: "unit"; price: number; unit: "week" | "visit" } // "$25/week", "$42/visit"
+  | { type: "from"; minPrice: number }; // "Starting at $55"
+
+export type Plan = {
+  name: string;
+  /** Visible price, exactly as on the Jobber request form. */
+  price: string;
+  /** Short cadence label, e.g. "Every week" or "One visit". */
+  cadence: string;
+  summary: string;
+  /** Shows the service's promo badge on this plan. */
+  promoEligible?: boolean;
+  /** Visually emphasizes one plan. Use for a real, owner-confirmed reason only. */
+  highlight?: string;
+  priceSpec: PriceSpec;
+};
+
+export type PlanGroup = { id: string; label: string; description: string; plans: Plan[] };
+
+export type Faq = {
+  q: string;
+  a: string;
+  /** Optional internal links shown under the answer. */
+  links?: { href: string; label: string }[];
+  /** "needs-confirmation" FAQs are kept for the owner's review and never rendered or put in schema. */
+  status?: "published" | "needs-confirmation";
+};
+
+export type ServicePageConfig = {
+  slug: ServiceSlug;
+  /** Short name for breadcrumbs and structured data, e.g. "Dog Poop Removal". */
+  name: string;
+
+  seo: {
+    title: string; // the layout template appends " | Paw N Scoop" (use `absolute` to opt out)
+    absoluteTitle?: boolean;
+    description: string;
+    ogImage: Img;
+  };
+
+  hero: {
+    eyebrow: string;
+    h1: string;
+    description: string;
+    primaryCta: Cta;
+    secondaryCta?: Cta;
+    /** Promotion shown beside the CTAs. Keep `terms` exact. */
+    promo?: { title: string; terms: string };
+    /** Shows the Google rating + review count (live data when configured, else lib/content stats). */
+    showRating?: boolean;
+    image?: Img;
+  };
+
+  overview?: {
+    heading: string;
+    paragraphs: string[];
+    /** Yard surfaces / use cases. Only list what the company actually services. */
+    highlights?: { heading: string; items: { title: string; body: string }[] };
+  };
+
+  pricing?: {
+    heading: string;
+    intro?: string;
+    groups: PlanGroup[];
+    /** Badge text on promo-eligible plans, e.g. "First scoop free". */
+    promoBadge?: string;
+    /** Fine print under the cards (promotion terms, what's quoted separately). */
+    footnote?: string;
+  };
+
+  inclusions?: {
+    heading: string;
+    intro?: string;
+    items: { icon: LucideIcon; title: string; body: string }[];
+    guarantee?: { title: string; body: string };
+  };
+
+  advantages?: {
+    heading: string;
+    intro?: string;
+    items: { icon: LucideIcon; title: string; body: string }[];
+  };
+
+  process?: { heading: string; intro?: string; steps: { title: string; body: string }[] };
+
+  gallery?: {
+    heading: string;
+    intro?: string;
+    category: TransformationCategory;
+    /** Optional caption per transformation title. Only verified details (work done, location). */
+    captions?: Record<string, string>;
+  };
+
+  reviews?: {
+    heading: string;
+    intro?: string;
+    /** Live Google reviews are shown only if their text mentions one of these (case-insensitive). */
+    keywords: string[];
+    /** Fallback when live reviews aren't available: indexes into lib/content reviewHighlights. */
+    fallbackHighlights?: string[];
+  };
+
+  areas?: {
+    heading: string;
+    intro: string;
+    /** Descriptive anchor text for each /locations#<slug> link. */
+    linkLabel: (city: string) => string;
+  };
+
+  faqs?: { heading: string; intro?: string; items: Faq[] };
+
+  related?: {
+    heading: string;
+    intro?: string;
+    items: { href: string; title: string; body: string; icon: LucideIcon }[];
+  };
+
+  finalCta?: { heading: string; body: string; cta: Cta; secondaryCta?: Cta; note?: string };
+
+  schema: {
+    serviceType: string;
+    /** Alternate names customers search for (Service.alternateName). */
+    alternateNames?: string[];
+  };
+
+  /** Owner questions blocking content. Never rendered; listed for review. */
+  openQuestions?: string[];
+};

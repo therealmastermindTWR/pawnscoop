@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ServicePageTemplate } from "@/components/pages/ServicePageTemplate";
+import { ServiceLanding } from "@/components/service-page/ServiceLanding";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { locations, serviceHref, services, site } from "@/lib/content";
+import { locations, serviceHref, services, site, type ServiceSlug } from "@/lib/content";
+import { serviceJsonLd, serviceMetadata, servicePages } from "@/lib/service-pages";
 
 export const dynamicParams = false;
 
@@ -11,9 +13,14 @@ export function generateStaticParams() {
 }
 
 const find = (slug: string) => services.find((s) => s.slug === slug);
+/** Master-template config for this slug, if it has been migrated (see lib/service-pages). */
+const landing = (slug: string) => servicePages[slug as ServiceSlug];
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const service = find((await params).slug);
+  const { slug } = await params;
+  const config = landing(slug);
+  if (config) return serviceMetadata(config);
+  const service = find(slug);
   if (!service) return {};
   const url = serviceHref(service.slug);
   return {
@@ -26,7 +33,17 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
-  const service = find((await params).slug);
+  const { slug } = await params;
+  const config = landing(slug);
+  if (config) {
+    return (
+      <>
+        <JsonLd data={serviceJsonLd(config)} />
+        <ServiceLanding config={config} />
+      </>
+    );
+  }
+  const service = find(slug);
   if (!service) notFound();
   const url = `${site.url}${serviceHref(service.slug)}`;
 

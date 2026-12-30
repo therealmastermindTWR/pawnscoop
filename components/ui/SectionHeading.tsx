@@ -13,9 +13,11 @@ type Props = {
   titleClassName?: string;
   as?: "h1" | "h2";
   id?: string;
+  /** Pass "inline" so the heading text appears once in the HTML (see SplitText). */
+  textMode?: "duplicate" | "inline";
 };
 
-export function SectionHeading({ eyebrow, title, sub, align = "left", className, titleClassName, as = "h2", id }: Props) {
+export function SectionHeading({ eyebrow, title, sub, align = "left", className, titleClassName, as = "h2", id, textMode }: Props) {
   const lines = Array.isArray(title) ? title : [title];
   return (
     <div className={cn("flex flex-col gap-5", align === "center" && "items-center text-center", className)}>
@@ -26,7 +28,7 @@ export function SectionHeading({ eyebrow, title, sub, align = "left", className,
           </p>
         </Reveal>
       )}
-      <SplitText as={as} id={id} lines={lines} className={cn("font-extrabold", titleClassName ?? "text-[clamp(2.4rem,6.2vw,5.4rem)]")} />
+      <SplitText as={as} id={id} lines={lines} textMode={textMode} className={cn("font-extrabold", titleClassName ?? "text-[clamp(2.4rem,6.2vw,5.4rem)]")} />
       {sub && (
         <Reveal delay={0.2} y={20} className={cn("text-muted max-w-2xl text-lg md:text-xl", align === "center" && "mx-auto")}>
           {sub}

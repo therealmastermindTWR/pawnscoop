@@ -23,7 +23,9 @@ export function HowItWorks({
   steps = defaultSteps,
   title = ["Four steps to a", "cleaner yard."],
   sub = "Getting started is easier than teaching your dog to sit. (Okay, much easier.)",
-}: { steps?: Step[]; title?: string[]; sub?: string }) {
+  textMode,
+  ctaLabel = "Book an Appointment",
+}: { steps?: Step[]; title?: string[]; sub?: string; textMode?: "duplicate" | "inline"; ctaLabel?: string }) {
   const ref = useRef<HTMLElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -117,6 +119,7 @@ export function HowItWorks({
           eyebrow="How it works"
           title={title}
           sub={sub}
+          textMode={textMode}
           className="mb-16 md:mb-24"
         />
 
@@ -171,7 +174,7 @@ export function HowItWorks({
 
         <Reveal className="mt-16 flex justify-center md:mt-24">
           <QuoteButton size="lg" magnetic>
-            Book an Appointment
+            {ctaLabel}
           </QuoteButton>
         </Reveal>
       </div>
