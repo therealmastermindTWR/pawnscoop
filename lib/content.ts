@@ -471,7 +471,15 @@ type TransformationBase = { category: TransformationCategory; title: string };
 /** Either two separate photos (shown as a drag slider) or one ready-made side-by-side image. */
 export type Transformation =
   | (TransformationBase & { before: { src: string; alt: string }; after: { src: string; alt: string } })
-  | (TransformationBase & { composite: { src: string; alt: string } });
+  | (TransformationBase & {
+      composite: { src: string; alt: string };
+      /**
+       * The same photos cropped out of the composite for the small drag sliders. The logo printed in the middle
+       * covers the right edge of "before" and the left edge of "after", so `range` (percent) stops the handle
+       * before it shows. With clean original photos, use `before`/`after` above instead and drop all of this.
+       */
+      slider?: { before: { src: string; alt: string }; after: { src: string; alt: string }; range: [number, number] };
+    });
 
 /**
  * Genuine Paw N Scoop work photos only. Categories with no photos are hidden automatically.
@@ -491,6 +499,11 @@ export const transformations: Transformation[] = [
       src: "/images/artificial-grass-cleaning-before-after.webp",
       alt: "Before and after: artificial turf in an El Paso backyard, covered in debris before and clean after Paw N Scoop's turf cleaning",
     },
+    slider: {
+      before: { src: "/images/artificial-turf-cleaning-before-el-paso.webp", alt: "Before: backyard artificial turf with debris and a tarp on it" },
+      after: { src: "/images/artificial-turf-cleaning-after-el-paso.webp", alt: "After: the same artificial turf cleared and clean" },
+      range: [33, 67],
+    },
   },
   {
     category: "Yard Cleanups",
@@ -499,6 +512,11 @@ export const transformations: Transformation[] = [
       src: "/images/weed-removal-gravel-yard-el-paso.webp",
       alt: "Before and after: weedy gravel parkway strip with litter, then cleared of weeds and debris by Paw N Scoop",
     },
+    slider: {
+      before: { src: "/images/yard-cleanup-before-el-paso.webp", alt: "Before: gravel parkway strip with weeds and litter" },
+      after: { src: "/images/yard-cleanup-after-el-paso.webp", alt: "After: the gravel strip cleared of weeds and litter" },
+      range: [33, 67],
+    },
   },
   {
     category: "Lawn Care",
@@ -506,6 +524,11 @@ export const transformations: Transformation[] = [
     composite: {
       src: "/images/side-yard-lawn-mowing-before-after.webp",
       alt: "Before and after: an overgrown, uneven side-yard lawn, then freshly mowed with clean edges by Paw N Scoop",
+    },
+    slider: {
+      before: { src: "/images/lawn-mowing-before-el-paso.webp", alt: "Before: uneven side-yard lawn growing past its brick edging" },
+      after: { src: "/images/lawn-mowing-after-el-paso.webp", alt: "After: the side-yard lawn mowed with a clean brick edge" },
+      range: [37, 63],
     },
   },
   // { category: "Outdoor Deodorizing", ... }

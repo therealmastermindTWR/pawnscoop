@@ -331,20 +331,28 @@ export function AdvantagesSection({ data }: { data: ServicePageConfig["advantage
 export function GallerySection({ data, cta }: { data: ServicePageConfig["gallery"]; cta: ServicePageConfig["hero"]["primaryCta"] }) {
   if (!data) return null;
   const cats = ([] as string[]).concat(data.category);
+  const grid = data.layout === "grid";
   const items = transformations.filter((t) => cats.includes(t.category));
+  if (grid) items.sort((a, b) => cats.indexOf(a.category) - cats.indexOf(b.category));
   const photos = data.photos ?? [];
   if (!items.length && !photos.length) return null;
   return (
     <Section theme="black" id="results" aria-labelledby="results-title" className="overflow-hidden py-20 md:py-28">
-      <div className="container-x grid items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+      <div className={cn("container-x grid gap-12", !grid && "items-center lg:grid-cols-[1fr_1.1fr] lg:gap-20")}>
         <div className="flex flex-col items-start gap-7">
           <SectionHeading id="results-title" eyebrow="Before & after" title={data.heading} sub={data.intro} titleClassName={H2} textMode="inline" />
           <CtaButton cta={cta} variant="primary" magnetic />
         </div>
-        <div className="flex flex-col gap-10">
+        <div className={grid ? "grid items-start gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-4" : "flex flex-col gap-10"}>
           {items.map((t) => (
             <div key={t.title} className="mx-auto flex w-full max-w-xl flex-col gap-3">
-              {"composite" in t ? <CompositeCard item={t} /> : <BeforeAfterSlider item={t} />}
+              {"before" in t ? (
+                <BeforeAfterSlider item={t} />
+              ) : grid && t.slider ? (
+                <BeforeAfterSlider item={{ category: t.category, title: t.title, ...t.slider }} />
+              ) : (
+                <CompositeCard item={t} />
+              )}
               {data.captions?.[t.title] && <p className="text-sm text-white/70">{data.captions[t.title]}</p>}
               {data.categoryLinks?.[t.category] && (
                 <Link

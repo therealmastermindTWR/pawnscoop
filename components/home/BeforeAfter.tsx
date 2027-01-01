@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
  * Before/after comparison slider. A transparent native range input covers the image, so
  * dragging (mouse or touch), clicking and arrow keys all work and it's screen-reader friendly.
  */
-type SliderItem = Extract<Transformation, { before: unknown }>;
+type SliderItem = Extract<Transformation, { before: unknown }> & { range?: [number, number] };
 type CompositeItem = Extract<Transformation, { composite: unknown }>;
 
 /** A ready-made side-by-side before/after image (labels already in the photo). */
@@ -37,21 +37,23 @@ export function BeforeAfterSlider({ item, hint = true }: { item: SliderItem; hin
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.6 });
   const reduce = useReducedMotion();
-  const [pos, setPos] = useState(50);
+  const [min, max] = item.range ?? [0, 100];
+  const [pos, setPosRaw] = useState(50);
+  const setPos = (v: number) => setPosRaw(Math.min(max, Math.max(min, v)));
   const touched = useRef(false);
 
   // One-time "peek" hint when the slider scrolls into view.
   useEffect(() => {
     if (!hint || !inView || reduce) return;
-    const controls = animate(50, [50, 18, 82, 50], {
+    const controls = animate(50, [50, Math.max(18, min), Math.min(82, max), 50], {
       duration: 2.4,
       ease: "easeInOut",
       onUpdate: (v) => {
-        if (!touched.current) setPos(v);
+        if (!touched.current) setPosRaw(v);
       },
     });
     return () => controls.stop();
-  }, [hint, inView, reduce]);
+  }, [hint, inView, reduce, min, max]);
 
   return (
     <figure className="flex flex-col gap-3">

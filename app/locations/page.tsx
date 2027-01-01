@@ -1,27 +1,58 @@
 import type { Metadata } from "next";
-import { FinalCta } from "@/components/home/FinalCta";
-import { LocationsDirectory } from "@/components/pages/LocationsDirectory";
-import { PageHero } from "@/components/pages/PageHero";
+import { AreaServicesSection, ServiceAreasSection } from "@/components/locations/sections";
+import { ServiceLanding } from "@/components/service-page/ServiceLanding";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { site } from "@/lib/content";
+import { publishedFaqs, serviceMetadata } from "@/lib/service-pages";
+import { locationsHub } from "@/lib/service-pages/locations-hub";
 
-export const metadata: Metadata = {
-  title: "Service Areas in El Paso County, TX",
-  description:
-    "Serving El Paso, TX and El Paso County: East, West and Northeast El Paso, Horizon City, Socorro, Canutillo, San Elizario, Clint and Fabens.",
-  alternates: { canonical: "/locations" },
+/** /locations: rendered by the master template (config in lib/service-pages/locations-hub.ts). */
+export const metadata: Metadata = serviceMetadata(locationsHub);
+
+const url = `${site.url}/locations`;
+
+// The LocalBusiness entity (with areaServed) is defined once in app/layout.tsx and referenced here.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${url}#webpage`,
+      url,
+      name: locationsHub.seo.title,
+      description: locationsHub.seo.description,
+      about: { "@id": `${site.url}/#business` },
+      breadcrumb: { "@id": `${url}#breadcrumb` },
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${url}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: site.url },
+        { "@type": "ListItem", position: 2, name: locationsHub.name, item: url },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${url}#faq`,
+      mainEntity: publishedFaqs(locationsHub).map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    },
+  ],
 };
 
 export default function LocationsPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Service areas"
-        title={["Yard care across", "El Paso County."]}
-        sub="Paw N Scoop is a local crew serving El Paso, TX and surrounding communities throughout El Paso County with poop scooping, artificial turf cleaning, lawn care, yard cleanups and deodorizing."
-        pose="sniffing"
-        breadcrumb="Service Areas"
+      <JsonLd data={jsonLd} />
+      <ServiceLanding
+        config={locationsHub}
+        afterHero={
+          <>
+            <ServiceAreasSection />
+            <AreaServicesSection />
+          </>
+        }
       />
-      <LocationsDirectory />
-      <FinalCta title="Your yard could be next." />
     </>
   );
 }

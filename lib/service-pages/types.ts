@@ -49,7 +49,7 @@ export type Faq = {
 
 export type ServicePageConfig = {
   /** A residential service slug, or "commercial" for the /commercial page. */
-  slug: ServiceSlug | "commercial" | "services";
+  slug: ServiceSlug | "commercial" | "services" | "locations";
   /** URL path. Defaults to /services/<slug>. */
   path?: string;
   /** Breadcrumb parents between Home and this page. Defaults to [Services]. */
@@ -74,6 +74,10 @@ export type ServicePageConfig = {
     promo?: { title: string; terms: string };
     /** Shows the Google rating + review count (live data when configured, else lib/content stats). */
     showRating?: boolean;
+    /** Short trust statement under the CTAs, e.g. "Locally owned and operated in El Paso". */
+    trustNote?: string;
+    /** Shorter hero (less padding, smaller H1 and mascot) for pages where the next section matters most. */
+    compact?: boolean;
     image?: Img;
     /** "portrait" (4:5, default) or "landscape" (4:3) frame for the hero photo. */
     imageShape?: "portrait" | "landscape";
@@ -148,6 +152,8 @@ export type ServicePageConfig = {
     intro?: string;
     /** One category, or several to show a mixed portfolio. */
     category: TransformationCategory | TransformationCategory[];
+    /** "stack" (default): one column beside the heading. "grid": heading on top, photos in a row, ordered by `category`. */
+    layout?: "stack" | "grid";
     /** Optional caption per transformation title. Only verified details (work done, location). */
     captions?: Record<string, string>;
     /**

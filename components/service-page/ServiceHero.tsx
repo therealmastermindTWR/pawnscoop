@@ -1,4 +1,4 @@
-import { Gift } from "lucide-react";
+import { Gift, MapPin } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Fragment } from "react";
@@ -21,7 +21,7 @@ export function ServiceHero({ config, rating }: Props) {
   const d = (ms: number) => ({ animationDelay: `${ms}ms` });
 
   return (
-    <Section theme="black" aria-labelledby="page-title" className="overflow-hidden pt-10 pb-20 md:pt-14 md:pb-24">
+    <Section theme="black" aria-labelledby="page-title" className={cn("overflow-hidden", hero.compact ? "pt-9 pb-10 md:pt-14 md:pb-12" : "pt-10 pb-20 md:pt-14 md:pb-24")}>
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_45%_at_15%_0%,rgb(255_204_36/0.13),transparent_70%),radial-gradient(40%_40%_at_100%_100%,rgb(255_153_0/0.1),transparent_70%)]" />
 
       <div className="container-x relative grid items-center gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-14">
@@ -54,7 +54,7 @@ export function ServiceHero({ config, rating }: Props) {
             <PawIcon className="size-3.5" /> {hero.eyebrow}
           </p>
 
-          <h1 id="page-title" className="rise text-[clamp(2.3rem,4.6vw,4.1rem)] leading-[0.98] font-extrabold tracking-[-0.045em] text-white" style={d(80)}>
+          <h1 id="page-title" className={cn("rise leading-[0.98] font-extrabold tracking-[-0.045em] text-white", hero.compact ? "text-[clamp(2.1rem,4vw,3.5rem)]" : "text-[clamp(2.3rem,4.6vw,4.1rem)]")} style={d(80)}>
             {hero.h1}
           </h1>
 
@@ -66,6 +66,12 @@ export function ServiceHero({ config, rating }: Props) {
             <CtaButton cta={hero.primaryCta} variant="sun" magnetic className="w-full sm:w-auto" />
             {hero.secondaryCta && <CtaButton cta={hero.secondaryCta} variant="outline" className="w-full sm:w-auto" />}
           </div>
+
+          {hero.trustNote && (
+            <p className="rise flex items-center gap-2 text-sm font-semibold text-white/85" style={d(280)}>
+              <MapPin className="size-4 shrink-0 text-sun" aria-hidden /> {hero.trustNote}
+            </p>
+          )}
 
           {hero.showRating && (
             <a
@@ -105,7 +111,7 @@ export function ServiceHero({ config, rating }: Props) {
               title={hero.mascot.title}
               priority
               sizes="(min-width: 1024px) 22rem, 6rem"
-              className="h-24 drop-shadow-[0_18px_40px_rgb(0_0_0/0.55)] sm:h-32 lg:h-[26rem]"
+              className={cn("drop-shadow-[0_18px_40px_rgb(0_0_0/0.55)]", hero.compact ? "h-20 sm:h-28 lg:h-80" : "h-24 sm:h-32 lg:h-[26rem]")}
             />
           </div>
         )}
