@@ -1,11 +1,12 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 import { Plus } from "lucide-react";
+import Link from "next/link";
 import { useId, useState } from "react";
 import { cn } from "@/lib/utils";
 
-type Item = { q: string; a: string };
+type Item = { q: string; a: string; links?: { href: string; label: string }[] };
 
 export function Accordion({ items, className, defaultOpen = 0 }: { items: Item[]; className?: string; defaultOpen?: number | null }) {
   const [open, setOpen] = useState<number | null>(defaultOpen);
@@ -47,21 +48,28 @@ export function Accordion({ items, className, defaultOpen = 0 }: { items: Item[]
                 </motion.span>
               </button>
             </h3>
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div
-                  id={panelId}
-                  role="region"
-                  aria-labelledby={btnId}
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                >
-                  <p className="px-5 pb-6 text-base text-charcoal md:px-7 md:text-lg">{item.a}</p>
-                </motion.div>
+            {/* Closed answers stay in the HTML (for search engines) but can't be focused or read until opened. */}
+            <motion.div
+              id={panelId}
+              role="region"
+              aria-labelledby={btnId}
+              inert={!isOpen}
+              className="overflow-hidden"
+              initial={false}
+              animate={isOpen ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
+              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <p className="px-5 pb-6 text-base text-charcoal md:px-7 md:text-lg">{item.a}</p>
+              {item.links && (
+                <p className="-mt-3 flex flex-wrap gap-x-5 gap-y-2 px-5 pb-6 md:px-7">
+                  {item.links.map((l) => (
+                    <Link key={l.href} href={l.href} className="font-bold underline decoration-tangerine decoration-2 underline-offset-4">
+                      {l.label}
+                    </Link>
+                  ))}
+                </p>
               )}
-            </AnimatePresence>
+            </motion.div>
           </div>
         );
       })}

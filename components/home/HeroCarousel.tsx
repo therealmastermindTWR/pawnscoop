@@ -19,7 +19,7 @@ function TileInner({ tile, hidden }: { tile: HeroTile; hidden?: boolean }) {
       <div className={TILE}>
         <Image src={tile.src} alt={hidden ? "" : tile.alt} fill sizes="270px" className="object-cover" draggable={false} />
         {tile.tag && (
-          <span className={cn("absolute bottom-3 left-3 rounded-full px-3 py-1 font-display text-sm font-bold", tile.tag === "After" ? "bg-sun text-ink" : "bg-ink text-white")}>
+          <span className={cn("absolute bottom-3 left-3 rounded-full px-3 py-1 font-display text-sm font-bold", tile.tag.startsWith("After") ? "bg-sun text-ink" : "bg-ink text-white")}>
             {tile.tag}
           </span>
         )}

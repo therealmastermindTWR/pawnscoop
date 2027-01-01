@@ -38,7 +38,7 @@ export function Hero() {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_45%_at_50%_0%,rgb(255_204_36/0.14),transparent_70%),radial-gradient(45%_40%_at_100%_100%,rgb(255_153_0/0.12),transparent_70%)]"
       />
 
-      <div className="container-x relative flex flex-col items-center pt-16 text-center sm:pt-14 lg:pt-12">
+      <div className="container-x relative flex flex-col items-center pt-12 text-center lg:pt-10">
         <motion.p
           {...show(0.05)}
           className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.06] px-4 py-2 text-sm font-semibold text-white/85 backdrop-blur"
@@ -47,28 +47,31 @@ export function Hero() {
           {hero.subtitle}
         </motion.p>
 
+        {/* Official slogan: one text node, so the gold shimmer never splits or duplicates it. */}
+        <motion.p {...show(0.1)} className="mt-6 font-display text-[clamp(1.35rem,3.6vw,2.75rem)] leading-tight font-extrabold tracking-[-0.03em]">
+          <span className="slogan-shimmer">{site.tagline}</span>
+        </motion.p>
+
         <SplitText
           as="h1"
           id="hero-title"
-          mode="chars"
           trigger="manual"
           play={ready}
-          delay={0.1}
-          stagger={0.024}
+          delay={0.15}
+          stagger={0.05}
           lines={hero.headlineLines}
-          // Sized from the viewport so the longest line (≈7em) always fits on one line.
-          className="mt-7 text-[length:min(calc((100vw-2rem)/7.1),8.75rem)] leading-[0.95] font-extrabold tracking-[-0.045em] text-white sm:text-[length:min(calc((100vw-3rem)/7.1),8.75rem)]"
+          className="mt-4 max-w-6xl text-[clamp(2.05rem,4.9vw,4.4rem)] leading-[0.98] font-extrabold tracking-[-0.045em] text-white"
           lineClassName={(i) => (i === 1 ? "text-sun" : undefined)}
         />
 
-        <motion.p {...show(0.45)} className="mt-6 max-w-2xl text-lg text-white/75 md:text-xl">
+        <motion.p {...show(0.45)} className="mt-5 max-w-2xl text-lg text-white/75 md:text-xl">
           {hero.description}
         </motion.p>
 
         {/* CTA bar (call + book), styled like a search pill */}
         <motion.div
           {...show(0.55)}
-          className="mt-9 flex w-full max-w-xl flex-col gap-2 rounded-[2rem] bg-white p-2 shadow-[0_20px_50px_-20px_rgb(255_204_36/0.45)] sm:flex-row sm:items-center sm:rounded-full"
+          className="mt-7 flex w-full max-w-xl flex-col gap-2 rounded-[2rem] bg-white p-2 shadow-[0_20px_50px_-20px_rgb(255_204_36/0.45)] sm:flex-row sm:items-center sm:rounded-full"
         >
           <a href={site.phoneHref} className="group flex flex-1 items-center justify-center gap-3 rounded-full px-4 py-3 text-ink sm:justify-start">
             <span className="grid size-9 place-items-center rounded-full bg-sun-100">
@@ -80,12 +83,12 @@ export function Hero() {
             </span>
           </a>
           <QuoteButton variant="sun" size="lg" magnetic className="w-full border-ink sm:w-auto">
-            Book an Appointment
+            Get My Free Quote
           </QuoteButton>
         </motion.div>
 
         <motion.p {...show(0.62)} className="mt-4 text-sm text-white/65">
-          {promo.short}.
+          {promo.short}. Other services are quoted separately.
         </motion.p>
 
         <motion.div {...show(0.68)} className="mt-6 flex flex-col items-center gap-4">
@@ -106,7 +109,7 @@ export function Hero() {
       </div>
 
       <motion.div
-        className="relative mt-14"
+        className="relative mt-10"
         initial={{ opacity: 0, y: reduce ? 0 : 40 }}
         animate={ready ? { opacity: 1, y: 0 } : undefined}
         transition={{ duration: 1, ease: EASE, delay: 0.75 }}

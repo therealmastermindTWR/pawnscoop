@@ -36,7 +36,7 @@ export function ServicePageTemplate({ service }: { service: Service }) {
       >
         <div className="flex flex-wrap items-center gap-4">
           <QuoteButton variant="dark" size="lg" magnetic>
-            Book an Appointment
+            Get My Free Quote
           </QuoteButton>
           <a href={site.phoneHref} className="flex items-center gap-2 font-display text-lg font-bold underline decoration-[3px] underline-offset-[6px] hover:decoration-tangerine">
             <Phone className="size-5" aria-hidden /> {site.phone}
@@ -170,7 +170,7 @@ export function ServicePageTemplate({ service }: { service: Service }) {
           </ul>
           <div className="flex flex-wrap items-center gap-4">
             <QuoteButton size="lg" magnetic>
-              Book an Appointment
+              Get My Free Quote
             </QuoteButton>
             <Link href="/locations" className="font-display text-lg font-bold underline decoration-tangerine decoration-[3px] underline-offset-[6px]">
               See all service areas

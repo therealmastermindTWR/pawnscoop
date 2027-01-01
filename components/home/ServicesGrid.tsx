@@ -26,7 +26,7 @@ function ServiceCard({ s, i }: { s: Service; i: number }) {
               src={s.image.src}
               alt={s.image.alt}
               fill
-              sizes="(min-width: 1280px) 20vw, (min-width: 768px) 33vw, 90vw"
+              sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw"
               className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105"
             />
           ) : (
@@ -63,11 +63,11 @@ function ServiceCard({ s, i }: { s: Service; i: number }) {
 }
 
 /** The five services as cards. `exclude` hides one (e.g. on that service's own page). */
-export function ServicesGrid({ exclude, className }: { exclude?: string; className?: string }) {
-  const list = services.filter((s) => s.slug !== exclude);
+export function ServicesGrid({ exclude, className }: { exclude?: string | string[]; className?: string }) {
+  const list = services.filter((s) => ![exclude].flat().includes(s.slug));
   return (
     <motion.ul
-      className={cn("grid gap-5 sm:grid-cols-2", list.length >= 5 ? "lg:grid-cols-3 xl:grid-cols-5" : "lg:grid-cols-4", className)}
+      className={cn("grid gap-5 sm:grid-cols-2", list.length >= 5 ? "lg:grid-cols-3 xl:grid-cols-5" : list.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4", className)}
       variants={staggerParent}
       initial="hidden"
       whileInView="show"

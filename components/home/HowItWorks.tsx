@@ -1,7 +1,7 @@
 "use client";
 
 import { CalendarCheck, ClipboardList, Sparkles, Sun, type LucideIcon } from "lucide-react";
-import { useRef } from "react";
+import { useRef, type ReactNode } from "react";
 import { PawIcon } from "@/components/ui/Icons";
 import { QuoteButton } from "@/components/ui/QuoteButton";
 import { Reveal } from "@/components/ui/Reveal";
@@ -24,8 +24,9 @@ export function HowItWorks({
   title = ["Four steps to a", "cleaner yard."],
   sub = "Getting started is easier than teaching your dog to sit. (Okay, much easier.)",
   textMode,
-  ctaLabel = "Book an Appointment",
-}: { steps?: Step[]; title?: string[]; sub?: string; textMode?: "duplicate" | "inline"; ctaLabel?: string }) {
+  ctaLabel = "Get My Free Quote",
+  children,
+}: { steps?: Step[]; title?: string[]; sub?: string; textMode?: "duplicate" | "inline"; ctaLabel?: string; children?: ReactNode }) {
   const ref = useRef<HTMLElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -172,7 +173,9 @@ export function HowItWorks({
           </ol>
         </div>
 
-        <Reveal className="mt-16 flex justify-center md:mt-24">
+        {children}
+
+        <Reveal className={cn("flex justify-center", children ? "mt-12" : "mt-16 md:mt-24")}>
           <QuoteButton size="lg" magnetic>
             {ctaLabel}
           </QuoteButton>

@@ -21,7 +21,7 @@ export const site = {
   /** Official slogan. */
   tagline: "Pawsome Yards N Splendid Scoops",
   description:
-    "Paw N Scoop provides poop scooping, artificial turf cleaning, lawn care, yard cleanups and deodorizing in El Paso, TX and surrounding areas. Book an appointment today!",
+    "Paw N Scoop provides pet waste removal, artificial turf cleaning, lawn care, yard cleanups and deodorizing for homes and commercial properties in El Paso, TX and surrounding areas.",
   /** Short footer / about blurb. */
   blurb:
     "Locally owned outdoor cleaning and yard care in El Paso, TX. Poop scooping, artificial turf cleaning, lawn care, yard cleanups and deodorizing, all from one friendly crew.",
@@ -43,7 +43,7 @@ export const site = {
     { days: "Every day", time: "7:30am – 6:30pm" },
     { days: "Online quote requests", time: "24/7" },
   ],
-  /** Jobber request form. Every "Book an Appointment" CTA opens this in a new tab. Customers pick one or more services there. */
+  /** Jobber request form. Every quote button opens this in a new tab. Customers pick one or more services there. */
   bookingUrl: "https://clienthub.getjobber.com/hubs/7636455e-e014-4aed-be1d-7d87f94a72cb/public/requests/4599926/new",
   clientLoginUrl: "https://clienthub.getjobber.com/client_hubs/7636455e-e014-4aed-be1d-7d87f94a72cb/login/new",
   /** Google Business Profile (reviews, directions). */
@@ -65,7 +65,7 @@ export const site = {
  * When GOOGLE_PLACES_API_KEY is set, review sections use Google's live numbers instead.
  */
 const GOOGLE_RATING = 5.0;
-const GOOGLE_REVIEW_COUNT = 50;
+const GOOGLE_REVIEW_COUNT = 41; // checked on the Google Business Profile, Jan 1 2027
 
 export const stats = {
   rating: GOOGLE_RATING,
@@ -91,6 +91,13 @@ export const reviewHighlights = [
   { icon: "trophy", title: "Customers for years", body: "Some of our clients have trusted us with their yards for two years and counting." },
 ];
 
+/**
+ * Real customer testimonials, word for word, used when live Google reviews aren't configured.
+ * Only add a review the customer actually wrote, with its real name and rating. Never edit or invent one.
+ * { author: "First L.", rating: 5, text: "...", when: "2 months ago" }
+ */
+export const testimonials: { author: string; authorUrl?: string; rating: number; text: string; when: string }[] = [];
+
 /** First-scoop offer, as stated on pawnscoop.com. Applies to recurring poop-scooping plans only. */
 export const promo = {
   short: "Free first scoop with a weekly, bi-weekly or monthly plan",
@@ -100,10 +107,10 @@ export const promo = {
 };
 
 export const hero = {
-  headlineLines: ["Cleaner Yards.", "Happier Homes."],
-  subtitle: "Complete Outdoor Cleaning & Yard Care in El Paso, TX",
+  headlineLines: ["El Paso's Crew for Pet Waste Removal,", "Artificial Turf Cleaning & Yard Care"],
+  subtitle: "Locally owned in El Paso, TX",
   description:
-    "Paw N Scoop keeps outdoor spaces clean, fresh, and ready to enjoy. From professional pet waste removal and artificial turf cleaning to lawn care, yard cleanups, and deodorizing, we've got your yard covered. Proudly serving El Paso, TX and surrounding areas throughout El Paso County.",
+    "Professional pet waste removal, artificial turf cleaning, lawn care, yard cleanups, and deodorizing for residential and commercial properties throughout El Paso County.",
 };
 
 /**
@@ -111,25 +118,29 @@ export const hero = {
  * Add real Paw N Scoop photos (team, truck, yards, happy pups) as { kind: "photo", ... } entries.
  */
 export type HeroTile =
-  | { kind: "photo"; src: string; alt: string; tag?: "Before" | "After" }
+  | { kind: "photo"; src: string; alt: string; tag?: string }
   | { kind: "mascot" }
   | { kind: "logo" }
   | { kind: "reviews" }
   | { kind: "service"; slug: ServiceSlug };
 
+// Each service tile sits next to a photo of that service, so the strip works as a quick visual tour.
 export const heroTiles: HeroTile[] = [
-  { kind: "photo", src: "/images/crew.webp", alt: "Paw N Scoop crew member on the job with a scooper, greeted by two friendly dogs" },
+  { kind: "photo", src: "/images/crew.webp", alt: "Paw N Scoop crew member on the job with a scooper, greeted by two friendly dogs", tag: "On the job" },
   { kind: "service", slug: "poop-scooping" },
   { kind: "logo" },
+  { kind: "photo", src: "/images/artificial-turf-cleaning-after-clear-el-paso.webp", alt: "Clean artificial turf after a Paw N Scoop turf cleaning", tag: "After turf cleaning" },
   { kind: "service", slug: "artificial-turf-cleaning" },
   { kind: "mascot" },
   { kind: "reviews" },
   { kind: "service", slug: "lawn-care" },
+  { kind: "photo", src: "/images/yard-cleanup-after-clear-el-paso.webp", alt: "Gravel parkway strip after a Paw N Scoop yard cleanup", tag: "After yard cleanup" },
   { kind: "service", slug: "yard-cleanup" },
+  { kind: "photo", src: "/images/outdoor-pet-odor-treatment-el-paso.webp", alt: "Deodorizing treatment being sprayed on turf", tag: "Deodorizing" },
   { kind: "service", slug: "disinfecting-deodorizing" },
 ];
 
-export const marqueeWords =["Poop Scooping", "Turf Cleaning", "Lawn Care", "Yard Cleanups", "Deodorizing", "Pawsome Yards", "Splendid Scoops"];
+export const marqueeWords = ["Pawsome Yards N Splendid Scoops", "Poop Scooping", "Turf Cleaning", "Lawn Care", "Yard Cleanups", "Deodorizing"];
 
 /* ---------------------------------------------------------------------------
  * SERVICES
@@ -268,7 +279,7 @@ export const services: Service[] = [
     name: "Lawn Care",
     summary: "Lawn mowing, grass edging and trimming to keep your lawn neat and healthy-looking.",
     icon: "scissors",
-    image: { src: "/images/lawn-mowing-el-paso-tx.webp", alt: "Freshly mowed side-yard lawn in El Paso after Paw N Scoop lawn care" },
+    image: { src: "/images/lawn-mowing-el-paso-tx.webp", alt: "Green, neatly mowed side-yard lawn beside a stone wall" },
     seo: {
       title: "Lawn Care & Lawn Mowing in El Paso, TX",
       description:
@@ -402,6 +413,61 @@ export const services: Service[] = [
   },
 ];
 
+/** Homepage service cards, all in one style. The first two (the flagships) sit on the larger top row. */
+export type HomeServiceCard = {
+  slug: ServiceSlug;
+  body: string;
+  points: string[];
+  note: string;
+  /** Marks the note as the free-first-scoop promotion (poop scooping only). */
+  promo?: boolean;
+  cta: string;
+  image: { src: string; alt: string; position?: string };
+};
+export const homeServiceCards: HomeServiceCard[] = [
+  {
+    slug: "poop-scooping",
+    body: "Professional pet waste removal on a schedule that fits your yard, so you never have to do the pooper scooper job again.",
+    points: ["Weekly, bi-weekly and monthly plans from $25/week", "One-time cleanups for yards that got out of hand", "Gates double-checked, with a photo after each visit"],
+    note: "First scoop free with a new weekly, bi-weekly or monthly poop-scooping plan.",
+    promo: true,
+    cta: "See poop scooping plans",
+    image: { src: "/images/crew.webp", alt: "Paw N Scoop crew member with a scooper and bag, greeted by two dogs", position: "50% 38%" },
+  },
+  {
+    slug: "artificial-turf-cleaning",
+    body: "A deep clean for artificial grass that's collected pet residue, dust and odors. It's a full service of its own, no scooping plan needed.",
+    points: ["Deep brushing that lifts matted turf fibers", "Pet waste and residue removal", "Odor treatment that targets the source"],
+    note: "Priced with a free custom quote based on your turf's size and condition.",
+    cta: "See artificial turf cleaning",
+    image: { src: "/images/artificial-turf-cleaning-el-paso-tx.webp", alt: "Backyard artificial turf in El Paso after a Paw N Scoop turf cleaning", position: "50% 70%" },
+  },
+  {
+    slug: "lawn-care",
+    body: "Mowing, edging and trimming that keep your lawn neat and healthy-looking.",
+    points: ["Lawn mowing and grass trimming", "Edging along walkways and beds", "Clippings blown off hard surfaces"],
+    note: "Priced with a free custom quote for your lawn.",
+    cta: "See lawn care",
+    image: { src: "/images/lawn-mowing-el-paso-tx.webp", alt: "Green, neatly mowed side-yard lawn beside a stone wall" },
+  },
+  {
+    slug: "yard-cleanup",
+    body: "A full reset for overgrown or cluttered yards, front or back.",
+    points: ["Leaf and debris cleanup", "Weed removal when needed", "Shrub trimming and light branches"],
+    note: "Priced with a free custom quote for your yard.",
+    cta: "See yard cleanups",
+    image: { src: "/images/front-yard-gravel-cleanup-el-paso.webp", alt: "Gravel parkway strip after a Paw N Scoop yard cleanup" },
+  },
+  {
+    slug: "disinfecting-deodorizing",
+    body: "Sanitizing and odor treatments for the spots your pets use most.",
+    points: ["Pet odor treatment for yards and turf", "Sanitizing for pet areas", "Pet and family safe products"],
+    note: "Priced with a free custom quote for your space.",
+    cta: "See deodorizing",
+    image: { src: "/images/outdoor-pet-odor-treatment-el-paso.webp", alt: "Paw N Scoop crew member spraying a deodorizing treatment across artificial turf" },
+  },
+];
+
 export const serviceHref = (slug: ServiceSlug) => `/services/${slug}`;
 
 /** Commercial properties (owner confirmed Paw N Scoop serves them). All five services are available. */
@@ -445,17 +511,17 @@ export const nav = {
 
 /** Homepage "How it works" (service pages use each service's own `process`). */
 export const steps = [
-  { title: "Book an Appointment", body: "Tap Book an Appointment and pick one or more services in our quick online request form." },
+  { title: "Request Your Free Quote", body: "Tap Get My Free Quote and pick one or more services in our quick online request form." },
   { title: "We Confirm & Schedule", body: "We confirm your quote and set a service day that works for you, one-time or recurring." },
   { title: "We Get to Work", body: "Our pet-friendly crew cleans, scoops, mows or treats your yard and double-checks your gate." },
   { title: "Enjoy Your Yard", body: "Bare feet, backyard BBQs, zoomies. Your yard is officially back in business." },
 ];
 
 export const features = [
-  { icon: "users", title: "Locally Owned", body: "Proudly serving El Paso and surrounding communities." },
+  { icon: "users", title: "Locally Owned", body: "Owned and run right here in El Paso since 2024, caring for yards across El Paso County." },
   { icon: "calendar", title: "Flexible Scheduling", body: "Convenient one-time and recurring service options." },
   { icon: "paw", title: "Complete Yard Care", body: "Five outdoor cleaning and maintenance services from one local company." },
-  { icon: "file", title: "Easy Online Booking", body: "Book an appointment for your property online in minutes." },
+  { icon: "file", title: "Easy Online Quotes", body: "Request a free quote for your property online in minutes." },
   { icon: "badge", title: "Satisfaction Guarantee", body: "Not happy? Tell us within 24 hours and we'll make it right at no extra cost." },
   { icon: "camera", title: "Gate Security", body: "Every gate double-checked, with a photo confirmation after each visit." },
 ];
@@ -466,7 +532,12 @@ export const features = [
 
 export type TransformationCategory = "Pet Waste Removal" | "Artificial Turf Cleaning" | "Lawn Care" | "Yard Cleanups" | "Outdoor Deodorizing";
 
-type TransformationBase = { category: TransformationCategory; title: string };
+type TransformationBase = {
+  category: TransformationCategory;
+  title: string;
+  /** What was done. Verified details only: add a neighborhood only if it's confirmed for that job. */
+  caption?: string;
+};
 
 /** Either two separate photos (shown as a drag slider) or one ready-made side-by-side image. */
 export type Transformation =
@@ -474,11 +545,11 @@ export type Transformation =
   | (TransformationBase & {
       composite: { src: string; alt: string };
       /**
-       * The same photos cropped out of the composite for the small drag sliders. The logo printed in the middle
-       * covers the right edge of "before" and the left edge of "after", so `range` (percent) stops the handle
-       * before it shows. With clean original photos, use `before`/`after` above instead and drop all of this.
+       * Crops of the same photos for the small drag sliders, taken from the parts the printed logo doesn't cover
+       * (left of "before", right of "after"), so the two sides don't line up exactly. With clean original photos,
+       * use `before`/`after` above instead and drop this.
        */
-      slider?: { before: { src: string; alt: string }; after: { src: string; alt: string }; range: [number, number] };
+      slider?: { before: { src: string; alt: string }; after: { src: string; alt: string } };
     });
 
 /**
@@ -489,46 +560,47 @@ export const transformations: Transformation[] = [
   {
     category: "Pet Waste Removal",
     title: "Dirt backyard pet waste cleanup",
+    caption: "Dog waste picked up across the whole backyard.",
     before: { src: "/images/scoop-before.webp", alt: "Before: El Paso dirt backyard with dog waste scattered between the water bowls" },
     after: { src: "/images/scoop-after-clean.webp", alt: "After: the dirt backyard with all the dog waste picked up by Paw N Scoop" },
   },
   {
     category: "Artificial Turf Cleaning",
     title: "Backyard artificial turf cleaning",
+    caption: "Debris cleared and the artificial grass cleaned.",
     composite: {
       src: "/images/artificial-grass-cleaning-before-after.webp",
       alt: "Before and after: artificial turf in an El Paso backyard, covered in debris before and clean after Paw N Scoop's turf cleaning",
     },
     slider: {
-      before: { src: "/images/artificial-turf-cleaning-before-el-paso.webp", alt: "Before: backyard artificial turf with debris and a tarp on it" },
-      after: { src: "/images/artificial-turf-cleaning-after-el-paso.webp", alt: "After: the same artificial turf cleared and clean" },
-      range: [33, 67],
+      before: { src: "/images/artificial-turf-cleaning-before-clear-el-paso.webp", alt: "Before: backyard artificial turf with debris and a tarp on it" },
+      after: { src: "/images/artificial-turf-cleaning-after-clear-el-paso.webp", alt: "After: the same artificial turf cleared and clean" },
     },
   },
   {
     category: "Yard Cleanups",
     title: "Gravel parkway strip cleanup",
+    caption: "Weeds and litter removed from the strip along the street.",
     composite: {
       src: "/images/weed-removal-gravel-yard-el-paso.webp",
       alt: "Before and after: weedy gravel parkway strip with litter, then cleared of weeds and debris by Paw N Scoop",
     },
     slider: {
-      before: { src: "/images/yard-cleanup-before-el-paso.webp", alt: "Before: gravel parkway strip with weeds and litter" },
-      after: { src: "/images/yard-cleanup-after-el-paso.webp", alt: "After: the gravel strip cleared of weeds and litter" },
-      range: [33, 67],
+      before: { src: "/images/yard-cleanup-before-clear-el-paso.webp", alt: "Before: gravel parkway strip with weeds and litter" },
+      after: { src: "/images/yard-cleanup-after-clear-el-paso.webp", alt: "After: the gravel strip cleared of weeds and litter" },
     },
   },
   {
     category: "Lawn Care",
     title: "Side-yard lawn mowing and edging",
+    caption: "Grass mowed and the brick border edged.",
     composite: {
       src: "/images/side-yard-lawn-mowing-before-after.webp",
       alt: "Before and after: an overgrown, uneven side-yard lawn, then freshly mowed with clean edges by Paw N Scoop",
     },
     slider: {
-      before: { src: "/images/lawn-mowing-before-el-paso.webp", alt: "Before: uneven side-yard lawn growing past its brick edging" },
-      after: { src: "/images/lawn-mowing-after-el-paso.webp", alt: "After: the side-yard lawn mowed with a clean brick edge" },
-      range: [37, 63],
+      before: { src: "/images/lawn-mowing-before-clear-el-paso.webp", alt: "Before: uneven side-yard lawn growing past its brick edging" },
+      after: { src: "/images/lawn-mowing-after-clear-el-paso.webp", alt: "After: the side-yard lawn mowed with a clean brick edge" },
     },
   },
   // { category: "Outdoor Deodorizing", ... }
@@ -627,7 +699,7 @@ export const promises = [
 
 export const finalCta = {
   title: "Don't wait, sign up today!",
-  body: "Book an appointment online for poop scooping, turf cleaning, lawn care, yard cleanups or deodorizing.",
+  body: "Request a free quote online for poop scooping, turf cleaning, lawn care, yard cleanups or deodorizing.",
 };
 
 export const about = {

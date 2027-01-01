@@ -36,7 +36,7 @@ export default function ContactPage() {
         breadcrumb="Contact"
       >
         <QuoteButton variant="dark" size="lg" magnetic>
-          Book an Appointment
+          Get My Free Quote
         </QuoteButton>
       </PageHero>
       <Section theme="white" aria-labelledby="contact-title" className="py-20 md:py-28">
@@ -76,7 +76,7 @@ export default function ContactPage() {
               Our online request form lets you pick one or more services (poop scooping, turf cleaning, lawn care, yard cleanups or deodorizing) and send us
               your details in a couple of minutes.
             </p>
-            <QuoteButton size="lg">Book an Appointment</QuoteButton>
+            <QuoteButton size="lg">Get My Free Quote</QuoteButton>
             <p className="text-sm text-white/60">Prefer to talk? Call {site.phone}.</p>
           </div>
         </div>

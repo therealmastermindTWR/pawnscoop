@@ -24,7 +24,7 @@ export function Preloader() {
       markReady();
       return;
     }
-    const duration = reduce ? 300 : 900;
+    const duration = reduce ? 200 : 650;
     const start = performance.now();
     let raf = 0;
     const loop = (now: number) => {
@@ -39,7 +39,7 @@ export function Preloader() {
           } catch {}
           setVisible(false);
           markReady();
-        }, 180);
+        }, 80);
     };
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
@@ -54,7 +54,7 @@ export function Preloader() {
           className="fixed inset-0 z-[300] flex flex-col justify-between overflow-hidden bg-sun p-6 text-ink sm:p-10"
           exit={{ clipPath: "inset(0 0 100% 0)" }}
           initial={{ clipPath: "inset(0 0 0% 0)" }}
-          transition={{ duration: 0.75, ease: [0.76, 0, 0.24, 1] }}
+          transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
           role="progressbar"
           aria-label="Loading Paw N Scoop"
           aria-valuenow={count}

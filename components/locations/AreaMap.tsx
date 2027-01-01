@@ -3,6 +3,8 @@ import type { ServiceArea } from "@/lib/service-areas";
 import { cn } from "@/lib/utils";
 import { COUNTY, I10, MAP, project, RIO_GRANDE } from "./map-geometry";
 
+export type MapArea = Pick<ServiceArea, "slug" | "city" | "lat" | "lng" | "label">;
+
 const labelSide = {
   left: "right-full top-1/2 mr-1 -translate-y-1/2",
   right: "left-full top-1/2 ml-1 -translate-y-1/2",
@@ -11,9 +13,11 @@ const labelSide = {
 
 /**
  * To-scale El Paso County map. Plain SVG and links: each marker jumps to its card on any device,
- * with or without JavaScript.
+ * with or without JavaScript. `hrefBase` points the markers at another page's cards; `pulse` adds rings.
  */
-export function AreaMap({ areas, active, onActive }: { areas: ServiceArea[]; active: string | null; onActive: (slug: string | null) => void }) {
+type Props = { areas: MapArea[]; active: string | null; onActive: (slug: string | null) => void; hrefBase?: string; pulse?: boolean };
+
+export function AreaMap({ areas, active, onActive, hrefBase = "", pulse }: Props) {
   return (
     <nav aria-label="Service area map" className="relative w-full overflow-hidden rounded-[1.75rem] border border-sun/35 bg-[#0c0c0c] shadow-hard-lg" style={{ aspectRatio: `${MAP.width} / ${MAP.height}` }}>
       <svg viewBox={`0 0 ${MAP.width} ${MAP.height}`} className="absolute inset-0 size-full" aria-hidden>
@@ -38,7 +42,7 @@ export function AreaMap({ areas, active, onActive }: { areas: ServiceArea[]; act
           return (
             <li key={a.slug}>
               <a
-                href={`#${a.slug}`}
+                href={`${hrefBase}#${a.slug}`}
                 onMouseEnter={() => onActive(a.slug)}
                 onMouseLeave={() => onActive(null)}
                 onFocus={() => onActive(a.slug)}
@@ -46,9 +50,10 @@ export function AreaMap({ areas, active, onActive }: { areas: ServiceArea[]; act
                 className={cn("group absolute -translate-x-1/2 -translate-y-1/2 rounded-full outline-offset-4", on && "z-10")}
                 style={{ left: `${x}%`, top: `${(y / MAP.height) * 100}%` }}
               >
+                {pulse && <span aria-hidden className="animate-pulse-ring pointer-events-none absolute inset-0 rounded-full bg-sun/60" style={{ animationDelay: `${(a.lng * 37) % 2}s` }} />}
                 <span
                   className={cn(
-                    "grid size-7 place-items-center rounded-full border-2 border-ink bg-sun text-ink transition-transform duration-200 sm:size-9",
+                    "relative grid size-7 place-items-center rounded-full border-2 border-ink bg-sun text-ink transition-transform duration-200 sm:size-9",
                     on && "scale-115 ring-2 ring-white",
                   )}
                 >

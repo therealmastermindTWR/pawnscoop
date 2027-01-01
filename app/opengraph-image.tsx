@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Paw N Scoop: Cleaner Yards. Happier Homes. Outdoor cleaning and yard care in El Paso, TX.";
+export const alt = "Paw N Scoop: Pawsome Yards N Splendid Scoops. Outdoor cleaning and yard care in El Paso, TX.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -13,8 +13,8 @@ export default function OgImage() {
           PAW N SCOOP
         </div>
         <div style={{ display: "flex", flexDirection: "column", fontSize: 112, fontWeight: 900, lineHeight: 0.9, letterSpacing: -4, color: "#111" }}>
-          <span>Cleaner Yards.</span>
-          <span>Happier Homes.</span>
+          <span>Pawsome Yards N</span>
+          <span>Splendid Scoops</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           <div style={{ fontSize: 34, fontWeight: 800, color: "#111" }}>Complete Outdoor Cleaning &amp; Yard Care in El Paso, TX</div>

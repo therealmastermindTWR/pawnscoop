@@ -37,7 +37,7 @@ export function AnnouncementBar() {
               <Sparkles className="size-4 shrink-0" aria-hidden />
               <span className="truncate">
                 <span className="font-extrabold underline decoration-2 underline-offset-4 group-hover:decoration-tangerine">FREE first scoop</span>
-                <span className="hidden sm:inline"> with any weekly, bi-weekly or monthly poop-scooping plan</span>
+                <span className="hidden sm:inline"> with a new weekly, bi-weekly or monthly poop-scooping plan</span>
                 <span className="sm:hidden"> on recurring plans</span>
               </span>
               <span className="sr-only"> (opens in a new tab)</span>

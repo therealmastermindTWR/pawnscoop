@@ -68,7 +68,7 @@ export function WhyChooseUs() {
                 <CountUp value={stats.reviewCount} /> five-star reviews
               </p>
             </div>
-            <Mascot pose="scooper" className="absolute -right-4 -bottom-4 h-[70%] max-sm:hidden" aria-hidden />
+            <Mascot pose="scooper" className="absolute -right-6 -bottom-6 h-[95%] max-sm:hidden lg:h-[58%]" aria-hidden />
           </motion.li>
 
           {features.map((f, i) => {

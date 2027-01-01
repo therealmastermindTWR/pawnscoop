@@ -20,8 +20,8 @@ type Props = {
   play?: boolean;
   id?: string;
   /**
-   * "duplicate" (default): screen-reader copy + aria-hidden animated copy (heading text appears twice in the HTML).
-   * "inline": the animated words ARE the heading text, so it appears once in the HTML for crawlers and
+   * "duplicate" (always used for letter-split text): screen-reader copy + aria-hidden animated copy (heading text appears twice in the HTML).
+   * "inline" (default): the animated words ARE the heading text, so it appears once in the HTML for crawlers and
    * assistive tech. Words mode only (letter-split text would be read letter by letter).
    */
   textMode?: "duplicate" | "inline";
@@ -43,7 +43,7 @@ export function SplitText({
   trigger = "inView",
   play,
   id,
-  textMode = "duplicate",
+  textMode = "inline",
 }: Props) {
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.3 });

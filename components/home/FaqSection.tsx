@@ -8,7 +8,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { faqs } from "@/lib/content";
 
 type Props = {
-  items?: { q: string; a: string }[];
+  items?: { q: string; a: string; links?: { href: string; label: string }[] }[];
   title?: string[];
   sub?: string;
   id?: string;

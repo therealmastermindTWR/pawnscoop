@@ -25,11 +25,8 @@ export function CountUp({ value, suffix = "", prefix = "", duration = 2.2, class
   return (
     <span ref={ref} className={className}>
       <span className="sr-only">{`${prefix}${formatNumber(value)}${suffix}`}</span>
-      <span aria-hidden className="tabular-nums">
-        {prefix}
-        {formatNumber(n)}
-        {suffix}
-      </span>
+      {/* The moving digits are drawn with CSS, so the HTML text holds only the real number. */}
+      <span aria-hidden data-n={`${prefix}${formatNumber(n)}${suffix}`} className="tabular-nums before:content-[attr(data-n)]" />
     </span>
   );
 }

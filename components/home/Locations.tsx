@@ -1,112 +1,43 @@
 "use client";
 
 import { motion } from "motion/react";
-import { ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
+import { AreaMap, type MapArea } from "@/components/locations/AreaMap";
 import { PawIcon } from "@/components/ui/Icons";
 import { staggerChild, staggerParent } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { locations, site } from "@/lib/content";
+import { site } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
-export function ServiceMap({ active, onPin, className }: { active: string | null; onPin?: (slug: string | null) => void; className?: string }) {
-  return (
-    <div className={cn("border-hard relative aspect-square overflow-hidden rounded-[2rem] bg-sun-100 shadow-hard-lg", className)}>
-      <svg viewBox="0 0 100 100" className="absolute inset-0 size-full" aria-hidden>
-        {/* stylized El Paso County: NM line on top, Rio Grande along the southwest edge */}
-        <path
-          d="M10 8 L 94 8 L 94 90 C 86 88, 78 84, 70 80 C 60 74, 52 68, 45 62 C 38 57, 32 54, 29 50 C 25 44, 23 36, 21 28 C 19 20, 15 13, 10 8 Z"
-          fill="#FFFFFF"
-          stroke="#111"
-          strokeWidth="0.9"
-          strokeLinejoin="round"
-        />
-        {/* Rio Grande */}
-        <path
-          d="M8 6 C 15 13, 19 20, 21 28 C 23 36, 25 44, 29 50 C 32 54, 38 57, 45 62 C 52 68, 60 74, 70 80 C 78 84, 86 88, 96 92"
-          fill="none"
-          stroke="#FFCC24"
-          strokeWidth="3"
-          strokeLinecap="round"
-        />
-        {/* Franklin Mountains */}
-        <path d="M36 9 L 40 16 L 38 22 L 43 30 L 40 36 L 42 44 L 37 40 L 35 30 L 37 22 L 34 15 Z" fill="#FFE89A" stroke="#111" strokeWidth="0.7" strokeLinejoin="round" />
-        {/* I-10 */}
-        <path d="M14 12 C 24 30, 30 46, 44 54 S 70 66, 94 72" fill="none" stroke="#111" strokeOpacity="0.25" strokeWidth="0.7" strokeDasharray="1.6 1.4" />
-        <text x="90" y="14" textAnchor="end" fontSize="3" fontWeight="700" fill="#111" opacity="0.45" letterSpacing="0.3">NEW MEXICO</text>
-        <text x="20" y="66" textAnchor="middle" fontSize="3" fontWeight="700" fill="#111" opacity="0.45" letterSpacing="0.3">MEXICO</text>
-      </svg>
-      {locations.map((l) => {
-        const on = active === l.slug;
-        return (
-          <button
-            key={l.slug}
-            type="button"
-            onMouseEnter={() => onPin?.(l.slug)}
-            onMouseLeave={() => onPin?.(null)}
-            onFocus={() => onPin?.(l.slug)}
-            onBlur={() => onPin?.(null)}
-            aria-label={`${l.city} service area`}
-            className="absolute -translate-x-1/2 -translate-y-full"
-            style={{ left: `${l.pin.x}%`, top: `${l.pin.y}%` }}
-          >
-            <span className="absolute bottom-0 left-1/2 size-6 -translate-x-1/2 translate-y-1/2" aria-hidden>
-              <span className="animate-pulse-ring absolute inset-0 rounded-full bg-tangerine" />
-            </span>
-            <motion.span
-              animate={{ scale: on ? 1.25 : 1, y: on ? -6 : 0 }}
-              transition={{ type: "spring", stiffness: 400, damping: 18 }}
-              className={cn(
-                "relative flex flex-col items-center",
-              )}
-            >
-              <span className={cn("border-hard grid size-10 place-items-center rounded-full rounded-br-none rotate-45 shadow-hard-sm transition-colors", on ? "bg-tangerine" : "bg-sun")}>
-                <PawIcon className="size-5 -rotate-45 text-ink" />
-              </span>
-              <span
-                className={cn(
-                  "border-hard absolute top-full mt-2 rounded-full bg-ink px-3 py-1 text-xs font-bold whitespace-nowrap text-white transition-opacity",
-                  on ? "opacity-100" : "opacity-0",
-                )}
-              >
-                {l.city}
-              </span>
-            </motion.span>
-          </button>
-        );
-      })}
-      <p className="border-hard absolute bottom-4 left-4 rounded-full bg-white px-3 py-1 text-xs font-semibold text-ink">El Paso County, TX</p>
-    </div>
-  );
-}
-
-export function Locations() {
+/** Homepage service areas: community links synced with the same paw-marker map /locations uses. */
+export function Locations({ areas }: { areas: (MapArea & { place: string })[] }) {
   const [active, setActive] = useState<string | null>(null);
 
   return (
-    <Section theme="yellow" aria-labelledby="loc-title" className="py-24 md:py-36">
+    <Section theme="yellow" aria-labelledby="loc-title" className="py-20 md:py-28">
       <div className="container-x">
-        <div className="mb-14 flex flex-col justify-between gap-6 md:mb-20 lg:flex-row lg:items-end">
-          <SectionHeading id="loc-title" eyebrow="Service areas" title={["Serving El Paso", "& El Paso County."]} sub={`We serve ${site.serviceArea}, including these communities.`} />
-          <Link href="/locations" className="group flex items-center gap-2 font-display text-lg font-bold underline decoration-[3px] underline-offset-[6px] lg:pb-4">
+        <div className="mb-12 flex flex-col justify-between gap-6 md:mb-16 lg:flex-row lg:items-end">
+          <SectionHeading id="loc-title" eyebrow="Service areas" title={["Serving El Paso", "& El Paso County."]} sub={`We serve ${site.serviceArea}. Tap your community for details.`} />
+          <Link href="/locations" className="group flex items-center gap-2 font-display text-lg font-bold underline decoration-sun decoration-[3px] underline-offset-[6px] lg:pb-4">
             All service areas <ArrowUpRight className="size-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden />
           </Link>
         </div>
 
-        <div className="grid items-start gap-10 lg:grid-cols-[1.25fr_1fr]">
+        <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-12">
           <motion.ul
-            className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3"
+            className="order-2 grid grid-cols-2 gap-3 lg:order-1"
             variants={staggerParent}
             initial="hidden"
             whileInView="show"
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.1 }}
           >
-            {locations.map((l) => {
+            {areas.map((l, i) => {
               const on = active === l.slug;
               return (
-                <motion.li key={l.slug} variants={staggerChild}>
+                <motion.li key={l.slug} variants={staggerChild} className={cn(i === areas.length - 1 && areas.length % 2 === 1 && "col-span-2")}>
                   <Link
                     href={`/locations#${l.slug}`}
                     onMouseEnter={() => setActive(l.slug)}
@@ -114,30 +45,30 @@ export function Locations() {
                     onFocus={() => setActive(l.slug)}
                     onBlur={() => setActive(null)}
                     className={cn(
-                      "border-hard group flex flex-col rounded-[1.5rem] p-4 text-ink transition-all duration-300 sm:p-5",
-                      on ? "-translate-y-1 bg-ink text-white shadow-hard" : "bg-white shadow-hard-sm",
+                      "group flex h-full items-center justify-between gap-3 rounded-[1.25rem] border p-3.5 transition-all duration-300 sm:p-5",
+                      on ? "-translate-y-1 border-sun bg-sun text-ink shadow-hard" : "border-white/15 bg-ink-800 text-white",
                     )}
                   >
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <h3 className="text-lg font-extrabold sm:text-xl">{l.city}</h3>
-                        <p className={cn("mt-1 flex items-center gap-1.5 text-sm font-semibold", on ? "text-sun" : "text-charcoal")}>
-                          <MapPin className="size-4" aria-hidden /> {l.region}
-                        </p>
-                      </div>
-                      <span className={cn("hidden size-9 shrink-0 place-items-center rounded-full border-2 transition-all sm:grid", on ? "rotate-45 border-sun bg-sun text-ink" : "border-ink")}>
-                        <ArrowUpRight className="size-5" aria-hidden />
-                      </span>
-                    </div>
+                    <span>
+                      <h3 className="text-base font-extrabold sm:text-xl">{l.city}</h3>
+                      <span className={cn("mt-1.5 hidden text-sm sm:block", on ? "text-ink/80" : "text-white/70")}>{l.place}</span>
+                    </span>
+                    <PawIcon className={cn("size-5 shrink-0 transition-transform duration-500 ease-spring", on ? "rotate-12 scale-125" : "-rotate-12 text-sun")} />
                   </Link>
                 </motion.li>
               );
             })}
           </motion.ul>
 
-          <div className="lg:sticky lg:top-28">
-            <ServiceMap active={active} onPin={setActive} />
-          </div>
+          <motion.div
+            className="order-1 lg:order-2"
+            initial={{ opacity: 0, scale: 0.94 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <AreaMap areas={areas} active={active} onActive={setActive} hrefBase="/locations" pulse />
+          </motion.div>
         </div>
       </div>
     </Section>

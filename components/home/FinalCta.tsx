@@ -25,8 +25,8 @@ export function FinalCta({ title = finalCta.title, body = finalCta.body }: { tit
             {body}
           </Reveal>
           <Reveal delay={0.3} className="flex flex-wrap items-center gap-4">
-            <QuoteButton variant="dark" size="lg" magnetic>
-              Book an Appointment
+            <QuoteButton variant="sun" size="lg" magnetic>
+              Get My Free Quote
             </QuoteButton>
             <a href={site.phoneHref} className="flex items-center gap-2 font-display text-lg font-bold underline decoration-[3px] underline-offset-[6px] decoration-sun hover:decoration-tangerine">
               <Phone className="size-5" aria-hidden /> {site.phone}

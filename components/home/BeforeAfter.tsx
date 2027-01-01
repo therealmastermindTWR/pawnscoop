@@ -1,21 +1,22 @@
 "use client";
 
 import { animate, AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
-import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
 import { QuoteButton } from "@/components/ui/QuoteButton";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { site, transformations, type Transformation, type TransformationCategory } from "@/lib/content";
+import { services, serviceHref, site, transformations, type Transformation, type TransformationCategory } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 /**
- * Before/after comparison slider. A transparent native range input covers the image, so
- * dragging (mouse or touch), clicking and arrow keys all work and it's screen-reader friendly.
+ * Before/after comparison slider. Drag or click anywhere on the photo (pointer events, because iOS only drags a
+ * native range by its thumb); a visually hidden range input handles arrow keys and screen readers.
  */
-type SliderItem = Extract<Transformation, { before: unknown }> & { range?: [number, number] };
+type SliderItem = Extract<Transformation, { before: unknown }>;
 type CompositeItem = Extract<Transformation, { composite: unknown }>;
 
 /** A ready-made side-by-side before/after image (labels already in the photo). */
@@ -37,23 +38,28 @@ export function BeforeAfterSlider({ item, hint = true }: { item: SliderItem; hin
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.6 });
   const reduce = useReducedMotion();
-  const [min, max] = item.range ?? [0, 100];
-  const [pos, setPosRaw] = useState(50);
-  const setPos = (v: number) => setPosRaw(Math.min(max, Math.max(min, v)));
+  const [pos, setPos] = useState(50);
   const touched = useRef(false);
+  const dragging = useRef(false);
+
+  const moveTo = (e: PointerEvent<HTMLDivElement>) => {
+    const box = e.currentTarget.getBoundingClientRect();
+    touched.current = true;
+    setPos(Math.min(100, Math.max(0, ((e.clientX - box.left) / box.width) * 100)));
+  };
 
   // One-time "peek" hint when the slider scrolls into view.
   useEffect(() => {
     if (!hint || !inView || reduce) return;
-    const controls = animate(50, [50, Math.max(18, min), Math.min(82, max), 50], {
+    const controls = animate(50, [50, 18, 82, 50], {
       duration: 2.4,
       ease: "easeInOut",
       onUpdate: (v) => {
-        if (!touched.current) setPosRaw(v);
+        if (!touched.current) setPos(v);
       },
     });
     return () => controls.stop();
-  }, [hint, inView, reduce, min, max]);
+  }, [hint, inView, reduce]);
 
   return (
     <figure className="flex flex-col gap-3">
@@ -77,15 +83,33 @@ export function BeforeAfterSlider({ item, hint = true }: { item: SliderItem; hin
           min={0}
           max={100}
           step={1}
-          value={pos}
+          value={Math.round(pos)}
           onChange={(e) => {
             touched.current = true;
             setPos(Number(e.target.value));
           }}
           aria-label={`Compare before and after: ${item.title}`}
           aria-valuetext={`${Math.round(pos)}% before`}
+          className="peer pointer-events-none absolute inset-0 h-full w-full appearance-none opacity-0"
+        />
+        {/* drag surface: sideways drags move the slider, vertical swipes still scroll the page */}
+        <div
           data-cursor="Drag"
-          className="peer absolute inset-0 z-20 h-full w-full cursor-ew-resize appearance-none opacity-0"
+          className="absolute inset-0 z-20 cursor-ew-resize touch-pan-y"
+          aria-hidden
+          onPointerDown={(e) => {
+            if (e.button !== 0) return;
+            dragging.current = true;
+            e.currentTarget.setPointerCapture(e.pointerId);
+            // A touch may be the start of a page scroll, so wait for a sideways move or a tap.
+            if (e.pointerType === "mouse") moveTo(e);
+          }}
+          onPointerMove={(e) => dragging.current && moveTo(e)}
+          onPointerUp={(e) => {
+            if (dragging.current) moveTo(e);
+            dragging.current = false;
+          }}
+          onPointerCancel={() => (dragging.current = false)}
         />
 
         {/* divider + handle */}
@@ -94,7 +118,10 @@ export function BeforeAfterSlider({ item, hint = true }: { item: SliderItem; hin
           style={{ left: `${pos}%` }}
           aria-hidden
         >
-          <span className="border-hard absolute top-1/2 left-1/2 flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-tangerine text-ink shadow-hard-sm ring-sun ring-offset-2 ring-offset-ink">
+          {/* the button stays fully visible at both ends */}
+          <span
+            style={{ transform: `translate(${-pos}%, -50%)` }}
+            className="border-hard absolute top-1/2 left-1/2 flex size-14 items-center justify-center rounded-full bg-tangerine text-ink shadow-hard-sm ring-sun ring-offset-2 ring-offset-ink">
             <ChevronLeft className="size-5" strokeWidth={3} />
             <ChevronRight className="size-5" strokeWidth={3} />
           </span>
@@ -112,17 +139,33 @@ type Props = {
   /** Only show transformations for this category (used on service pages). */
   category?: TransformationCategory;
   title?: string[];
+  sub?: string;
+  /** Every project as a slider, with captions and service links (homepage). */
+  showAll?: boolean;
 };
+
+const toSlider = (t: Transformation): SliderItem | null =>
+  "before" in t ? t : t.slider ? { category: t.category, title: t.title, caption: t.caption, ...t.slider } : null;
+
+function ServiceLink({ category }: { category: TransformationCategory }) {
+  const s = services.find((x) => x.galleryCategory === category);
+  if (!s) return null;
+  return (
+    <Link href={serviceHref(s.slug)} className="group flex items-center gap-1.5 self-start text-sm font-bold text-sun underline decoration-sun/50 underline-offset-4 hover:decoration-sun">
+      {s.name} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
+    </Link>
+  );
+}
 
 /**
  * Before & After transformations gallery. Renders nothing if there are no real photos
  * for the requested category, so visitors never see empty placeholders.
  */
-export function BeforeAfter({ category, title = ["See the", "Paw N Scoop difference."] }: Props) {
+export function BeforeAfter({ category, title = ["See the", "Paw N Scoop difference."], sub = "Real El Paso yards, before and after Paw N Scoop.", showAll }: Props) {
   // General pages show only the interactive sliders; the side-by-side photos live on their service pages.
   const pool = useMemo(
-    () => (category ? transformations.filter((t) => t.category === category) : transformations.filter((t) => !("composite" in t))),
-    [category],
+    () => (showAll ? transformations.map(toSlider).filter((t) => t !== null) : category ? transformations.filter((t) => t.category === category) : transformations.filter((t) => !("composite" in t))),
+    [category, showAll],
   );
   const categories = useMemo(() => Array.from(new Set(pool.map((t) => t.category))), [pool]);
   const [active, setActive] = useState<TransformationCategory | "All">("All");
@@ -140,7 +183,7 @@ export function BeforeAfter({ category, title = ["See the", "Paw N Scoop differe
               id="ba-title"
               eyebrow="Before & after"
               title={title}
-              sub="Real El Paso yards, before and after Paw N Scoop."
+              sub={sub}
             />
             {categories.length > 1 && (
               <div className="flex flex-wrap gap-2" role="group" aria-label="Filter transformations by service">
@@ -165,7 +208,7 @@ export function BeforeAfter({ category, title = ["See the", "Paw N Scoop differe
             </Reveal>
             <Reveal delay={0.3}>
               <QuoteButton size="lg" magnetic>
-                Book an Appointment
+                Get My Free Quote
               </QuoteButton>
             </Reveal>
           </div>
@@ -176,10 +219,20 @@ export function BeforeAfter({ category, title = ["See the", "Paw N Scoop differe
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              className={cn(single ? "mx-auto w-full max-w-xl" : "grid items-start gap-6 sm:grid-cols-2 lg:col-span-full lg:grid-cols-3")}
+              className={cn(single ? "mx-auto w-full max-w-xl" : cn("grid items-start gap-x-5 gap-y-10 sm:grid-cols-2 lg:col-span-full", shown.length > 3 ? "lg:grid-cols-4" : "lg:grid-cols-3"))}
             >
               {shown.map((t) =>
-                "composite" in t ? <CompositeCard key={t.title} item={t} /> : <BeforeAfterSlider key={t.title} item={t} hint={single} />,
+                "composite" in t ? (
+                  <CompositeCard key={t.title} item={t} />
+                ) : showAll ? (
+                  <div key={t.title} className="flex flex-col gap-2">
+                    <BeforeAfterSlider item={t} />
+                    {t.caption && <p className="text-sm text-white/70">{t.caption}</p>}
+                    <ServiceLink category={t.category} />
+                  </div>
+                ) : (
+                  <BeforeAfterSlider key={t.title} item={t} hint={single} />
+                ),
               )}
             </motion.div>
           </AnimatePresence>

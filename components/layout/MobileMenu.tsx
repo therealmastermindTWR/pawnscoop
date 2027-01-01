@@ -141,7 +141,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
             transition={{ delay: reduce ? 0 : 0.6 }}
           >
             <QuoteButton size="lg" className="w-full" onClick={onClose}>
-              Book an Appointment
+              Get My Free Quote
             </QuoteButton>
             <div className="flex items-center justify-between">
               <a href={site.phoneHref} className="flex items-center gap-2 font-semibold hover:text-sun">

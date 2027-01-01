@@ -192,7 +192,7 @@ export function Reviews({ live, rating, count, googleUrl }: { live: GoogleReview
           id="reviews-title"
           eyebrow="Google reviews"
           title={["Tails are wagging,", "owners are raving."]}
-          sub={hasLive ? undefined : "Here's what El Paso pet parents mention most in their reviews."}
+          sub={hasLive ? undefined : "What customers mention most in their Google reviews, in our own summary. Read their exact words on Google."}
         />
         <Reveal className="flex flex-wrap items-center gap-4">
           <a

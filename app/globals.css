@@ -250,6 +250,22 @@ html.has-custom-cursor :is(input, textarea, select, [contenteditable]) { cursor:
 .faq-item > summary::-webkit-details-marker { display: none; }
 .faq-item[open] .faq-icon { transform: rotate(45deg); background: var(--color-ink); color: var(--color-sun); }
 
+/* Gold light sweeping across the hero slogan. Solid gold where background-clip isn't supported. */
+.slogan-shimmer { color: var(--color-sun); }
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .slogan-shimmer {
+    color: transparent;
+    background: linear-gradient(100deg, var(--color-sun) 40%, #fff 50%, var(--color-sun) 60%) 100% 0 / 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: slogan-shimmer 5s ease-in-out 1.5s infinite;
+  }
+}
+@keyframes slogan-shimmer {
+  0%, 60% { background-position: 100% 0; }
+  100% { background-position: 0% 0; }
+}
+
 /* Hovering jitter for the scroll fly-by */
 .fly-buzz { animation: fly-buzz 0.24s ease-in-out infinite alternate; }
 @keyframes fly-buzz {

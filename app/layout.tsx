@@ -109,7 +109,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         <noscript>
-          <style>{`[data-preloader]{display:none!important}`}</style>
+          <style>{`[data-preloader]{display:none!important}#main [style*="opacity"],#main [style*="transform"]{opacity:1!important;transform:none!important}`}</style>
         </noscript>
         <JsonLd data={jsonLd} />
       </head>

@@ -1,11 +1,12 @@
 "use client";
 
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
+import { Phone } from "lucide-react";
 import { useState } from "react";
 import { PawIcon } from "@/components/ui/Icons";
 import { site } from "@/lib/content";
 
-/** Mobile-only floating "Book Appointment" button that appears after the hero. Opens the Jobber request form. */
+/** Mobile-only sticky bar (Call + Get a Free Quote) that springs in once the hero's own buttons scroll away. */
 export function FloatingQuote() {
   const { scrollY } = useScroll();
   const [show, setShow] = useState(false);
@@ -15,23 +16,36 @@ export function FloatingQuote() {
   return (
     <AnimatePresence>
       {show && (
-        <motion.a
-          href={site.bookingUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          initial={{ y: 120, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          exit={{ y: 120, opacity: 0 }}
-          transition={{ type: "spring", stiffness: 380, damping: 28 }}
-          className="border-hard fixed right-4 bottom-4 z-[80] flex h-14 items-center gap-2 rounded-full bg-tangerine pr-6 pl-2 font-display text-lg font-bold text-ink shadow-hard md:hidden"
-          style={{ marginBottom: "env(safe-area-inset-bottom)" }}
+        <motion.div
+          role="region"
+          aria-label="Contact Paw N Scoop"
+          initial={{ y: "130%" }}
+          animate={{ y: 0 }}
+          exit={{ y: "130%" }}
+          transition={{ type: "spring", stiffness: 380, damping: 30 }}
+          className="fixed inset-x-3 z-[80] flex gap-2 rounded-full border border-sun/40 bg-ink/95 p-1.5 shadow-hard-lg md:hidden"
+          style={{ bottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}
         >
-          <span className="grid size-10 place-items-center rounded-full bg-ink text-sun">
-            <PawIcon className="size-5" />
-          </span>
-          Book Appointment
-          <span className="sr-only"> (opens in a new tab)</span>
-        </motion.a>
+          <a
+            href={site.phoneHref}
+            aria-label={`Call ${site.phone}`}
+            className="flex h-12 items-center gap-2 rounded-full border border-white/25 px-5 font-display text-base font-bold text-white transition-transform active:scale-95"
+          >
+            <Phone className="size-4 text-sun" aria-hidden /> Call
+          </a>
+          <a
+            href={site.bookingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-sun px-3 font-display text-base font-bold whitespace-nowrap text-ink transition-transform active:scale-95"
+          >
+            <motion.span animate={{ rotate: [0, -14, 12, -6, 0] }} transition={{ duration: 0.7, delay: 0.5, repeat: Infinity, repeatDelay: 5 }}>
+              <PawIcon className="size-5" />
+            </motion.span>
+            Get a Free Quote
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        </motion.div>
       )}
     </AnimatePresence>
   );

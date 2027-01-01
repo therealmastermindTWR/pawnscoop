@@ -180,8 +180,8 @@ export function Header() {
               </a>
               <div className="hidden sm:block">
                 <QuoteButton variant="sun" size={scrolled ? "sm" : "md"} className="animate-glow" magnetic>
-                  <span className="xl:hidden">Book Now</span>
-                  <span className="hidden xl:inline">Book an Appointment</span>
+                  <span className="xl:hidden">Free Quote</span>
+                  <span className="hidden xl:inline">Get My Free Quote</span>
                 </QuoteButton>
               </div>
               <button
