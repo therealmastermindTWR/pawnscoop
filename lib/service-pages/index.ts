@@ -21,11 +21,15 @@ export const servicePages: Partial<Record<ServiceSlug, ServicePageConfig>> = {
   "disinfecting-deodorizing": disinfectingDeodorizingPage,
 };
 
+/** The page's URL path. */
+export const pagePath = (c: ServicePageConfig) => c.path ?? serviceHref(c.slug as ServiceSlug);
+const crumbParents = (c: ServicePageConfig) => c.breadcrumbParents ?? [{ name: "Services", href: "/services" }];
+
 /** FAQs that are approved for the page (and its FAQPage schema). */
 export const publishedFaqs = (c: ServicePageConfig): Faq[] => (c.faqs?.items ?? []).filter((f) => f.status !== "needs-confirmation");
 
 export function serviceMetadata(c: ServicePageConfig): Metadata {
-  const path = serviceHref(c.slug);
+  const path = pagePath(c);
   const socialTitle = c.seo.absoluteTitle ? c.seo.title : `${c.seo.title} | ${site.name}`;
   const image = { url: c.seo.ogImage.src, width: c.seo.ogImage.width, height: c.seo.ogImage.height, alt: c.seo.ogImage.alt };
   // A page-level openGraph/twitter object replaces the layout's, so every field is set here
@@ -69,7 +73,7 @@ const offer = (p: Plan) => {
  * No aggregateRating: self-serving review markup isn't eligible and the count changes over time.
  */
 export function serviceJsonLd(c: ServicePageConfig): Record<string, unknown>[] {
-  const url = `${site.url}${serviceHref(c.slug)}`;
+  const url = `${site.url}${pagePath(c)}`;
   const faqs = publishedFaqs(c);
   const plans = c.pricing?.groups.flatMap((g) => g.plans) ?? [];
   return [
@@ -84,6 +88,7 @@ export function serviceJsonLd(c: ServicePageConfig): Record<string, unknown>[] {
       url,
       ...(c.hero.image && { image: `${site.url}${c.hero.image.src}` }),
       provider: { "@id": `${site.url}/#business` },
+      ...(c.schema.businessAudience && { audience: { "@type": "BusinessAudience", audienceType: c.schema.businessAudience } }),
       areaServed: [
         { "@type": "AdministrativeArea", name: "El Paso County, TX" },
         ...locations.map((l) => ({ "@type": "Place", name: `${l.city}, ${l.region}` })),
@@ -97,8 +102,8 @@ export function serviceJsonLd(c: ServicePageConfig): Record<string, unknown>[] {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-        { "@type": "ListItem", position: 2, name: "Services", item: `${site.url}/services` },
-        { "@type": "ListItem", position: 3, name: c.name, item: url },
+        ...crumbParents(c).map((p, i) => ({ "@type": "ListItem", position: i + 2, name: p.name, item: `${site.url}${p.href}` })),
+        { "@type": "ListItem", position: crumbParents(c).length + 2, name: c.name, item: url },
       ],
     },
     ...(faqs.length

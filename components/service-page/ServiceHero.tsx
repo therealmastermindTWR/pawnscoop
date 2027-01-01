@@ -1,6 +1,7 @@
 import { Gift } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { Fragment } from "react";
 import { Mascot } from "@/components/mascot/Mascot";
 import { Section } from "@/components/ui/Section";
 import { cn } from "@/lib/utils";
@@ -32,12 +33,16 @@ export function ServiceHero({ config, rating }: Props) {
                   Home
                 </Link>
               </li>
-              <li aria-hidden>/</li>
-              <li>
-                <Link href="/services" className="underline-offset-4 hover:underline">
-                  Services
-                </Link>
-              </li>
+              {(config.breadcrumbParents ?? [{ name: "Services", href: "/services" }]).map((p) => (
+                <Fragment key={p.href}>
+                  <li aria-hidden>/</li>
+                  <li>
+                    <Link href={p.href} className="underline-offset-4 hover:underline">
+                      {p.name}
+                    </Link>
+                  </li>
+                </Fragment>
+              ))}
               <li aria-hidden>/</li>
               <li aria-current="page" className="text-white/60">
                 {name}
@@ -90,6 +95,20 @@ export function ServiceHero({ config, rating }: Props) {
             </div>
           )}
         </div>
+
+        {!hero.image && hero.mascot && (
+          // Mobile: tucked beside the breadcrumb so the CTAs and service grid stay close. Desktop: right column.
+          <div className="rise absolute top-0 right-4 flex justify-end lg:relative lg:right-auto lg:mx-auto lg:justify-end" style={d(120)}>
+            <span aria-hidden className="absolute inset-x-6 bottom-2 h-1/2 rounded-full bg-sun/20 blur-3xl" />
+            <Mascot
+              pose={hero.mascot.pose}
+              title={hero.mascot.title}
+              priority
+              sizes="(min-width: 1024px) 22rem, 6rem"
+              className="h-24 drop-shadow-[0_18px_40px_rgb(0_0_0/0.55)] sm:h-32 lg:h-[26rem]"
+            />
+          </div>
+        )}
 
         {hero.image && (
           <div className={cn("rise relative mx-auto w-full max-w-md lg:max-w-none", hero.mascot && "mb-10 lg:mb-0")} style={d(120)}>

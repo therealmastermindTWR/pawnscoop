@@ -24,7 +24,7 @@ import {
  * conversion order: hero → overview → signs → pricing/quote → included → why us → process → results →
  * reviews → areas → FAQ → related services → final CTA.
  */
-export async function ServiceLanding({ config }: { config: ServicePageConfig }) {
+export async function ServiceLanding({ config, afterHero }: { config: ServicePageConfig; afterHero?: React.ReactNode }) {
   const google = await getGoogleReviews();
   const reviews = {
     live: google?.reviews ?? [],
@@ -39,6 +39,7 @@ export async function ServiceLanding({ config }: { config: ServicePageConfig }) 
   return (
     <>
       <ServiceHero config={config} rating={{ value: reviews.rating, count: reviews.count, url: reviews.url }} />
+      {afterHero}
       <OverviewSection data={config.overview} />
       <SignsSection data={config.signs} />
       <PricingSection data={config.pricing} cta={cta} />

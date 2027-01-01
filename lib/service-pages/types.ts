@@ -48,7 +48,12 @@ export type Faq = {
 };
 
 export type ServicePageConfig = {
-  slug: ServiceSlug;
+  /** A residential service slug, or "commercial" for the /commercial page. */
+  slug: ServiceSlug | "commercial" | "services";
+  /** URL path. Defaults to /services/<slug>. */
+  path?: string;
+  /** Breadcrumb parents between Home and this page. Defaults to [Services]. */
+  breadcrumbParents?: { name: string; href: string }[];
   /** Short name for breadcrumbs and structured data, e.g. "Dog Poop Removal". */
   name: string;
 
@@ -89,6 +94,10 @@ export type ServicePageConfig = {
   signs?: {
     heading: string;
     intro?: string;
+    /** Section eyebrow. Defaults to "Is it time?". */
+    eyebrow?: string;
+    /** Big 01/02/03 numbers on the cards. Defaults to true. */
+    numbered?: boolean;
     items: { icon: LucideIcon; title: string; body: string }[];
     cta?: { text: string; cta: Cta };
   };
@@ -101,6 +110,8 @@ export type ServicePageConfig = {
     factors: string[];
     options: { title: string; cadence: string; body: string }[];
     photoTip?: { title: string; body: string; cta: Cta };
+    /** "What to include in your request" list (the booking form is external, so this guides the lead). */
+    checklist?: { title: string; items: string[] };
     footnote?: string;
   };
 
@@ -117,7 +128,10 @@ export type ServicePageConfig = {
   inclusions?: {
     heading: string;
     intro?: string;
-    items: { icon: LucideIcon; title: string; body: string }[];
+    /** Section eyebrow. Defaults to "What's included". */
+    eyebrow?: string;
+    /** `href` turns a card into a link (e.g. to that service's page). */
+    items: { icon: LucideIcon; title: string; body: string; href?: string }[];
     guarantee?: { title: string; body: string };
   };
 
@@ -132,7 +146,8 @@ export type ServicePageConfig = {
   gallery?: {
     heading: string;
     intro?: string;
-    category: TransformationCategory;
+    /** One category, or several to show a mixed portfolio. */
+    category: TransformationCategory | TransformationCategory[];
     /** Optional caption per transformation title. Only verified details (work done, location). */
     captions?: Record<string, string>;
     /**
@@ -142,6 +157,8 @@ export type ServicePageConfig = {
     photos?: (Img & { caption: string })[];
     /** Small print under service photos, e.g. "Photos show our service, not odor results." */
     photoNote?: string;
+    /** "See this service" link under each transformation of a category (used on the services hub). */
+    categoryLinks?: Partial<Record<TransformationCategory, { href: string; label: string }>>;
   };
 
   reviews?: {
@@ -174,6 +191,8 @@ export type ServicePageConfig = {
 
   schema: {
     serviceType: string;
+    /** schema.org audience, e.g. "Apartment communities, HOAs and businesses" (BusinessAudience). */
+    businessAudience?: string;
     /** Alternate names customers search for (Service.alternateName). */
     alternateNames?: string[];
   };
