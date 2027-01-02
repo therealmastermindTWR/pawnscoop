@@ -5,17 +5,16 @@ import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { faqs } from "@/lib/content";
 
 type Props = {
-  items?: { q: string; a: string; links?: { href: string; label: string }[] }[];
+  items: { q: string; a: string; links?: { href: string; label: string }[] }[];
   title?: string[];
   sub?: string;
   id?: string;
 };
 
 export function FaqSection({
-  items = faqs.slice(0, 8),
+  items,
   title = ["Questions?", "We've got", "the scoop."],
   sub = "Straight answers about our services, pricing, scheduling and safety.",
   id = "faq-title",

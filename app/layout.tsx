@@ -5,7 +5,6 @@ import { ClientOverlays } from "@/components/layout/ClientOverlays";
 import { FloatingQuote } from "@/components/layout/FloatingQuote";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import { Preloader } from "@/components/layout/Preloader";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { ColorShift } from "@/components/providers/ColorShift";
 import { Providers } from "@/components/providers/Providers";
@@ -100,8 +99,8 @@ const jsonLd = {
   },
 };
 
-// Runs before paint: skips the preloader on repeat visits and hides a dismissed announcement bar.
-const bootScript = `try{var d=document.documentElement;d.classList.add('js');if(sessionStorage.getItem('pns-intro'))d.classList.add('skip-preloader');if(localStorage.getItem('pns-announce-dismissed'))d.classList.add('hide-announce')}catch(e){}`;
+// Runs before paint: hides a dismissed announcement bar.
+const bootScript = `try{var d=document.documentElement;d.classList.add('js');if(localStorage.getItem('pns-announce-dismissed'))d.classList.add('hide-announce')}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -109,7 +108,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         <noscript>
-          <style>{`[data-preloader]{display:none!important}#main [style*="opacity"],#main [style*="transform"]{opacity:1!important;transform:none!important}`}</style>
+          <style>{`#main [data-answer]{height:auto!important}#main [style*="opacity"],#main [style*="transform"]{opacity:1!important;transform:none!important}`}</style>
         </noscript>
         <JsonLd data={jsonLd} />
       </head>
@@ -121,7 +120,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <Providers>
-          <Preloader />
           <ScrollProgress />
           <AnnouncementBar />
           <Header />

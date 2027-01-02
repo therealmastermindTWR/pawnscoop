@@ -37,7 +37,7 @@ const cards = [
 ];
 
 /** Homepage "Residential & Commercial" section. */
-export function ResidentialCommercial() {
+export function ResidentialCommercial({ sub = "The same local crew and all five services, whether it's a backyard or a whole community." }: { sub?: string }) {
   return (
     <Section theme="white" aria-labelledby="res-com-title" className="py-20 md:py-28">
       <div className="container-x">
@@ -45,7 +45,7 @@ export function ResidentialCommercial() {
           id="res-com-title"
           eyebrow="Who we serve"
           title={["Homes and", "commercial properties."]}
-          sub="The same local crew and all five services, whether it's a backyard or a whole community."
+          sub={sub}
           className="mb-12"
         />
         <ul className="grid gap-5 lg:grid-cols-[1fr_1.35fr]">

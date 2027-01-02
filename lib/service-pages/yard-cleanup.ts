@@ -31,7 +31,8 @@ import {
   Wind,
   Wrench,
 } from "lucide-react";
-import { serviceHref, site, stats } from "@/lib/content";
+import { policies, serviceHref, site, stats } from "@/lib/content";
+import { pickFaqs } from "@/lib/faqs";
 import type { ServicePageConfig } from "./types";
 
 const QUOTE = { kind: "booking", label: "Get My Free Yard Cleanup Quote" } as const;
@@ -138,7 +139,7 @@ export const yardCleanupPage: ServicePageConfig = {
     ],
     guarantee: {
       title: "24-hour satisfaction guarantee",
-      body: "Not happy with your cleanup? Let us know within 24 hours and we'll come back and make it right at no extra cost.",
+      body: `Not happy with your cleanup? Let us know ${policies.satisfactionTerms}`,
     },
   },
 
@@ -153,7 +154,7 @@ export const yardCleanupPage: ServicePageConfig = {
       { icon: MessageCircle, title: "Reliable communication", body: "Quick replies, clear estimates and an agreed scope of work before we start." },
       { icon: CalendarCheck, title: "Flexible scheduling", body: "We schedule your cleanup around your move, listing, party or busy week." },
       { icon: ClipboardCheck, title: "Customized estimates", body: "Your price is based on your yard, not a one-size-fits-all package." },
-      { icon: BadgeCheck, title: "Satisfaction guarantee", body: "If something isn't right, tell us within 24 hours and we'll come back and make it right at no extra cost." },
+      { icon: BadgeCheck, title: "Satisfaction guarantee", body: `If something isn't right, tell us ${policies.satisfactionTerms}` },
       { icon: Shovel, title: "Cleanup now, upkeep after", body: "Lawn mowing, poop removal and deodorizing from the same crew keep the yard from getting neglected again." },
     ],
   },
@@ -196,67 +197,24 @@ export const yardCleanupPage: ServicePageConfig = {
 
   faqs: {
     heading: "Frequently Asked Questions About Yard Cleanups",
-    items: [
-      {
-        q: "How much does a yard cleanup cost in El Paso?",
-        a: "Every yard cleanup gets a free custom estimate. The price depends on the yard's size and condition, how many weeds and how much overgrowth there is, the volume of leaves and debris, any shrub trimming, how easy the areas are to reach and the labor and equipment needed. Texting us photos is the fastest way to get an accurate estimate.",
-      },
-      {
-        q: "Do you clean severely overgrown backyards?",
-        a: "Yes. Overgrown, neglected yards are exactly what our cleanups are for. Heavier overgrowth takes more time, so it's reflected in your estimate. Tree removal, heavy junk hauling and major landscaping aren't part of our yard cleanup service.",
-      },
-      {
-        q: "Can you remove weeds from gravel and dirt yards?",
-        a: "Yes. Weeds in gravel and rock areas are one of the most common things we clean up, like the parkway strip in our before-and-after photos. Include any dirt areas in your photos and we'll confirm them in your estimate.",
-      },
-      {
-        q: "Do you remove leaves and yard debris?",
-        a: "Yes. Leaf and debris cleanup is a core part of every yard cleanup, including the windblown trash and debris that collects along fences and in corners.",
-      },
-      {
-        q: "Do you offer shrub and bush trimming?",
-        a: "Yes. Bush and shrub trimming is part of our yard cleanup service. Let us know which plants need attention in your quote request.",
-      },
-      {
-        q: "Is debris disposal included in the estimate?",
-        a: "OWNER TO CONFIRM: what happens to bagged leaves, weeds and debris (left at the curb or bin, or hauled away).",
-        status: "needs-confirmation",
-      },
-      {
-        q: "Do you offer one-time backyard cleanups?",
-        a: "Yes. Most yard cleanups are one-time visits that reset the yard, whether it's overgrown, you're getting ready for an event or the seasons are changing.",
-      },
-      {
-        q: "Can I schedule recurring yard maintenance afterward?",
-        a: "Yes. After your cleanup, a recurring dog poop removal plan keeps pet waste under control, and you can ask about a recurring lawn mowing schedule in your quote. Regular upkeep helps keep the yard from getting neglected again.",
-        links: [
-          { href: serviceHref("lawn-care"), label: "Lawn care" },
-          { href: serviceHref("poop-scooping"), label: "Dog poop removal plans" },
-        ],
-      },
-      {
-        q: "Can you combine yard cleanup with dog poop removal?",
-        a: "Absolutely. Add our one-time Platinum Rescue pet waste cleanup or a recurring poop-scooping plan to your yard cleanup request. Dog waste removal is a separate service, so just select both.",
-        links: [{ href: serviceHref("poop-scooping"), label: "Dog poop removal" }],
-      },
-      {
-        q: "Can you clean my front yard and backyard?",
-        a: "Yes. We clean up front yards, backyards and side yards. Tell us which areas need attention and include photos of each one.",
-      },
-      {
-        q: "Do you offer move-in and move-out yard cleanups?",
-        a: "Yes. We clean up yards before a move-in, after a move-out, between rental tenants and before listing a home for sale.",
-      },
-      {
-        q: "Can I receive an estimate by sending pictures?",
-        a: `Yes. Text photos of the areas that need cleanup to ${site.phone} or mention them in your quote request. We'll review them, confirm the scope of work with you and send a free estimate.`,
-      },
-      {
-        q: "What areas of El Paso do you service?",
-        a: "We serve El Paso, TX and surrounding areas throughout El Paso County, including West, East and Northeast El Paso, Horizon City, Socorro, Canutillo, San Elizario, Clint and Fabens. Request a quote and we'll confirm we can reach you.",
-        links: [{ href: "/locations", label: "See all service areas" }],
-      },
-    ],
+    // Written in lib/faqs.ts, shared with the main FAQ page.
+    items: pickFaqs(
+      "yard-included",
+      "yard-cost",
+      "yard-overgrown",
+      "yard-gravel-dirt",
+      "yard-debris",
+      "yard-shrubs",
+      "yard-disposal",
+      "yard-one-time",
+      "yard-recurring",
+      "yard-with-scooping",
+      "yard-front-back",
+      "yard-move",
+      "yard-junk",
+      "photo-estimate",
+      "service-areas",
+    ),
   },
 
   related: {

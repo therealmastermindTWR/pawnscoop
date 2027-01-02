@@ -1,87 +1,104 @@
 import type { Metadata } from "next";
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { ContactOptions, PhotoEstimate } from "@/components/contact/sections";
 import { FaqSection } from "@/components/home/FaqSection";
-import { PageHero } from "@/components/pages/PageHero";
-import { QuoteButton } from "@/components/ui/QuoteButton";
-import { Section } from "@/components/ui/Section";
-import { faqs, site } from "@/lib/content";
+import { ResidentialCommercial } from "@/components/home/ResidentialCommercial";
+import { TrustBar } from "@/components/home/TrustBar";
+import { AreasSection } from "@/components/service-page/sections";
+import { ServiceHero } from "@/components/service-page/ServiceHero";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { site, stats } from "@/lib/content";
+import { pickFaqs } from "@/lib/faqs";
+import { serviceMetadata } from "@/lib/service-pages";
+import type { ServicePageConfig } from "@/lib/service-pages/types";
 
-export const metadata: Metadata = {
-  title: "Contact Us & Book an Appointment in El Paso, TX",
-  description: `Call ${site.phone}, email us or book an appointment online. Paw N Scoop serves El Paso, TX and surrounding areas throughout El Paso County.`,
-  alternates: { canonical: "/contact" },
+/**
+ * /contact: service-page hero around every way to reach the company (details come from `site` in lib/content.ts).
+ * The street address isn't shown here because nobody has confirmed that customers can visit it.
+ */
+const config: ServicePageConfig = {
+  slug: "contact",
+  path: "/contact",
+  breadcrumbParents: [],
+  name: "Contact",
+  seo: {
+    title: "Contact Paw N Scoop | Free Yard Care & Turf Cleaning Quotes in El Paso",
+    absoluteTitle: true,
+    description: `Contact Paw N Scoop for free quotes on pet waste removal, artificial turf cleaning, lawn care and yard cleanups in El Paso, TX. Call or text ${site.phone}.`,
+    ogImage: {
+      src: "/images/og/contact-paw-n-scoop-el-paso.jpg",
+      width: 1200,
+      height: 630,
+      alt: "Contact Paw N Scoop for a free yard care or turf cleaning quote in El Paso, TX",
+    },
+  },
+  hero: {
+    eyebrow: "Let's talk (dog) business",
+    slogan: true,
+    animateHeadline: true,
+    compact: true,
+    h1: "Contact Paw N Scoop\u00a0– Outdoor Cleaning & Yard Care in El Paso, TX",
+    description: "Need professional pet waste removal, artificial turf cleaning, lawn care, or a complete yard cleanup? Our local El Paso team is ready to help.",
+    primaryCta: { kind: "booking", label: "Get My Free Quote" },
+    secondaryCta: { kind: "phone", label: "Call Us" },
+    tertiaryCta: { kind: "sms", label: "Text Us" },
+    showRating: true,
+    mascot: { pose: "waving", title: "Paw N Scoop's royal schnauzer mascot waving hello" },
+  },
+  areas: {
+    heading: "We Come to You, All Over El Paso County",
+    intro: "Tap your community for local details. Not on the list? Ask us, and we'll let you know if we can get there.",
+    linkLabel: (city) => city,
+  },
+  schema: { serviceType: "Contact" },
 };
 
-const info = [
-  { icon: Phone, label: "Call or text", value: site.phone, href: site.phoneHref },
-  { icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },
-  {
-    icon: MapPin,
-    label: "Find us on Google",
-    value: `${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}`,
-    href: site.googleProfileUrl,
-    external: true,
-  },
-  { icon: Clock, label: "Hours", value: site.hours.map((h) => `${h.days}: ${h.time}`).join(" · ") },
-];
+export const metadata: Metadata = serviceMetadata(config);
+
+// Shared answers can link to /contact; that link is dropped here.
+const faqs = pickFaqs("request-quote", "photo-estimate", "combine-services", "turf-standalone", "commercial-available", "service-areas", "customer-portal").map((f) => {
+  const links = f.links?.filter((l) => l.href !== "/contact");
+  return { ...f, links: links?.length ? links : undefined };
+});
+
+const url = `${site.url}/contact`;
+// Points at the one LocalBusiness entity (phone, email, hours, areas, slogan) defined in app/layout.tsx.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ContactPage",
+      "@id": `${url}#webpage`,
+      url,
+      name: config.seo.title,
+      description: config.seo.description,
+      inLanguage: "en-US",
+      isPartOf: { "@id": `${site.url}/#website` },
+      about: { "@id": `${site.url}/#business` },
+      mainEntity: { "@id": `${site.url}/#business` },
+      breadcrumb: { "@id": `${url}#breadcrumb` },
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${url}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: site.url },
+        { "@type": "ListItem", position: 2, name: "Contact", item: url },
+      ],
+    },
+  ],
+};
 
 export default function ContactPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Contact"
-        title={["Let's talk", "(dog) business."]}
-        sub="Questions about a service or ready for a quote? Call, text or email us, or book an appointment online in a couple of minutes."
-        pose="waving"
-        breadcrumb="Contact"
-      >
-        <QuoteButton variant="dark" size="lg" magnetic>
-          Get My Free Quote
-        </QuoteButton>
-      </PageHero>
-      <Section theme="white" aria-labelledby="contact-title" className="py-20 md:py-28">
-        <div className="container-x grid items-start gap-12 lg:grid-cols-[1.2fr_1fr]">
-          <div className="flex flex-col gap-6">
-            <h2 id="contact-title" className="text-4xl font-extrabold md:text-5xl">
-              Get in touch
-            </h2>
-            <ul className="grid gap-4 sm:grid-cols-2">
-              {info.map(({ icon: Icon, label, value, href, external }) => (
-                <li key={label} className="border-hard flex items-start gap-4 rounded-[1.5rem] bg-sun-100 p-5 text-ink">
-                  <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-sun">
-                    <Icon className="size-6" aria-hidden />
-                  </span>
-                  <span className="flex min-w-0 flex-col">
-                    <span className="text-sm font-semibold text-charcoal">{label}</span>
-                    {href ? (
-                      <a
-                        href={href}
-                        {...(external && { target: "_blank", rel: "noopener noreferrer" })}
-                        className="font-display text-lg font-bold break-words hover:underline"
-                      >
-                        {value}
-                        {external && <span className="sr-only"> (opens in a new tab)</span>}
-                      </a>
-                    ) : (
-                      <span className="font-display text-lg font-bold">{value}</span>
-                    )}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="border-hard flex flex-col items-start gap-5 rounded-[2rem] bg-ink p-8 text-white shadow-hard-lg md:p-10">
-            <h2 className="text-3xl font-extrabold md:text-4xl">Ready for a cleaner yard?</h2>
-            <p className="text-white/80">
-              Our online request form lets you pick one or more services (poop scooping, turf cleaning, lawn care, yard cleanups or deodorizing) and send us
-              your details in a couple of minutes.
-            </p>
-            <QuoteButton size="lg">Get My Free Quote</QuoteButton>
-            <p className="text-sm text-white/60">Prefer to talk? Call {site.phone}.</p>
-          </div>
-        </div>
-      </Section>
-      <FaqSection items={faqs.slice(0, 6)} id="contact-faq-title" />
+      <JsonLd data={jsonLd} />
+      <ServiceHero config={config} rating={{ value: stats.rating, count: stats.reviewCount, url: site.googleProfileUrl }} />
+      <ContactOptions />
+      <PhotoEstimate />
+      <ResidentialCommercial sub="Ask about a single backyard or a whole community. Every commercial property gets its own custom quote." />
+      <TrustBar />
+      <AreasSection data={config.areas} />
+      <FaqSection items={faqs} id="contact-faq-title" title={["Before you", "reach out."]} sub="Quick answers about quotes, photos, service areas and managing your account." />
     </>
   );
 }

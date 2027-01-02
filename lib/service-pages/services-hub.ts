@@ -20,7 +20,8 @@ import {
   Sprout,
 } from "lucide-react";
 import type { ServiceCard } from "@/components/service-page/sections";
-import { promo, serviceHref, site, stats } from "@/lib/content";
+import { policies, promo, serviceHref, site, stats } from "@/lib/content";
+import { pickFaqs } from "@/lib/faqs";
 import type { ServicePageConfig } from "./types";
 
 const QUOTE = { kind: "booking", label: "Get My Free Quote" } as const;
@@ -127,7 +128,7 @@ export const servicesHub: ServicePageConfig = {
       { icon: CalendarCheck, title: "Flexible scheduling", body: "Recurring plans or one-time visits, scheduled around your week." },
       { icon: Laptop, title: "Easy online quotes", body: "Request a free quote online in a few minutes, or call or text us." },
       { icon: PawPrint, title: "Pet-friendly service", body: "A crew that loves dogs and works around your pets with care." },
-      { icon: BadgeCheck, title: "24-hour satisfaction guarantee", body: "If something isn't right, tell us within 24 hours and we'll come back and make it right at no extra cost." },
+      { icon: BadgeCheck, title: "24-hour satisfaction guarantee", body: `If something isn't right, tell us ${policies.satisfactionTerms}` },
       { icon: ShieldCheck, title: "Gate security", body: "On poop scooping visits we double-check every gate and send a photo confirmation." },
     ],
   },
@@ -179,61 +180,19 @@ export const servicesHub: ServicePageConfig = {
 
   faqs: {
     heading: "Frequently Asked Questions About Paw N Scoop Services",
-    items: [
-      {
-        q: "What outdoor maintenance services does Paw N Scoop offer?",
-        a: "We offer dog poop removal, artificial turf cleaning, lawn care, yard cleanups and disinfecting & deodorizing for homes, plus commercial services that bring all five to apartment communities, HOAs, property managers and businesses.",
-        links: [
-          { href: serviceHref("poop-scooping"), label: "Dog poop removal" },
-          { href: serviceHref("artificial-turf-cleaning"), label: "Turf cleaning" },
-          { href: serviceHref("lawn-care"), label: "Lawn care" },
-          { href: serviceHref("yard-cleanup"), label: "Yard cleanups" },
-          { href: serviceHref("disinfecting-deodorizing"), label: "Deodorizing" },
-          { href: "/commercial", label: "Commercial" },
-        ],
-      },
-      {
-        q: "Can I combine multiple services in one appointment?",
-        a: "Yes. Select as many services as you need in a single quote request, and we'll confirm the plan and scheduling for your yard.",
-      },
-      {
-        q: "Do you offer recurring yard maintenance plans?",
-        a: "Yes. Dog poop removal is available weekly, bi-weekly or monthly. For other services, tell us how often you'd like service in your quote request and we'll confirm the schedule and pricing.",
-        links: [{ href: serviceHref("poop-scooping"), label: "Dog poop removal plans & pricing" }],
-      },
-      {
-        q: "Do you provide one-time cleanups?",
-        a: "Yes. One-time options include our Platinum Rescue pet waste cleanup (starting at $55), yard cleanups, artificial turf cleaning, lawn mowing and deodorizing treatments.",
-        links: [{ href: serviceHref("yard-cleanup"), label: "Yard cleanups" }],
-      },
-      {
-        q: "How can I request a free estimate?",
-        a: `Use our online quote request form, or call or text ${site.phone}. Select every service you're interested in and tell us about your property.`,
-      },
-      {
-        q: "Can I send pictures of my yard for an estimate?",
-        a: `Yes. Text photos of the areas that need attention to ${site.phone} or mention them in your quote request. Photos help us give you an accurate estimate.`,
-      },
-      {
-        q: "Do you provide services for homeowners and businesses?",
-        a: "Yes. We serve homeowners and commercial properties, including apartment communities, HOAs, property managers and businesses. Commercial work is quoted per property.",
-        links: [{ href: "/commercial", label: "Commercial services" }],
-      },
-      {
-        q: "What areas of El Paso do you service?",
-        a: "We serve El Paso, TX and surrounding areas throughout El Paso County, including West, East and Northeast El Paso, Horizon City, Socorro, Canutillo, San Elizario, Clint and Fabens.",
-        links: [{ href: "/locations", label: "See all service areas" }],
-      },
-      {
-        q: "How does the free first scoop promotion work?",
-        a: `${promo.eligibility} Commercial services are quoted per property.`,
-        links: [{ href: serviceHref("poop-scooping"), label: "Dog poop removal plans" }],
-      },
-      {
-        q: "Do I need to be home during my appointment?",
-        a: "Usually not, as long as we can get into the yard. You'll get automatic reminders before visits, and poop-scooping customers get a photo of their closed gate after each visit.",
-      },
-    ],
+    // Written in lib/faqs.ts, shared with the main FAQ page.
+    items: pickFaqs(
+      "services-offered",
+      "combine-services",
+      "one-time-recurring",
+      "custom-quotes",
+      "request-quote",
+      "photo-estimate",
+      "homes-and-businesses",
+      "service-areas",
+      "free-scoop",
+      "be-home",
+    ),
   },
 
   finalCta: {

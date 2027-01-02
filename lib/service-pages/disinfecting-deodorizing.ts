@@ -31,7 +31,8 @@ import {
   Target,
   Wrench,
 } from "lucide-react";
-import { serviceHref, site, stats } from "@/lib/content";
+import { policies, serviceHref, site, stats } from "@/lib/content";
+import { pickFaqs } from "@/lib/faqs";
 import type { ServicePageConfig } from "./types";
 
 const QUOTE = { kind: "booking", label: "Get My Free Deodorizing Quote" } as const;
@@ -135,7 +136,7 @@ export const disinfectingDeodorizingPage: ServicePageConfig = {
     ],
     guarantee: {
       title: "24-hour satisfaction guarantee",
-      body: "Not happy with your service? Let us know within 24 hours and we'll come back and make it right at no extra cost.",
+      body: `Not happy with your service? Let us know ${policies.satisfactionTerms}`,
     },
   },
 
@@ -212,59 +213,20 @@ export const disinfectingDeodorizingPage: ServicePageConfig = {
 
   faqs: {
     heading: "Frequently Asked Questions About Yard Deodorizing",
-    items: [
-      {
-        q: "How much does professional yard deodorizing cost in El Paso?",
-        a: "Yard deodorizing is priced with a free custom quote. The price depends on the size of the treatment area, the surface type, how many pets you have, how strong the odors are, the area's current condition and how often you'd like treatment.",
-      },
-      {
-        q: "Can you help reduce dog urine smells in my backyard?",
-        a: "Yes. We pick up pet waste, find the spots where odors build up and apply a targeted deodorizing treatment that's designed to neutralize pet odors instead of masking them. How much the smell improves depends on how much buildup there is and how heavily the area is used.",
-      },
-      {
-        q: "Why does my backyard smell worse during summer?",
-        a: "Heat makes odors from urine residue and organic buildup more noticeable, and El Paso summers are hot and dry with little rain to rinse outdoor surfaces. High-use pet spots are usually where you notice it first.",
-      },
-      {
-        q: "What is the difference between deodorizing and disinfecting?",
-        a: "Deodorizing targets odors. Sanitizing and disinfecting are about reducing germs on a surface, and what a product can claim, and on which surfaces, depends on its label. We use each product only as its label directs, and we'll explain what your treatment does when we recommend it.",
-      },
-      {
-        q: "How often should outdoor pet areas be treated?",
-        a: "It depends on how many pets use the area, the surface and the season. Busy relief spots and multi-dog homes usually need treatment more often, especially in summer. Request a quote and we'll recommend a schedule for your yard.",
-      },
-      {
-        q: "Which outdoor surfaces can you treat?",
-        a: "We regularly treat artificial turf and frequently used outdoor pet areas. Tell us which surfaces your problem areas are on when you request a quote, and we'll confirm the right treatment for each one.",
-      },
-      {
-        q: "Can you deodorize artificial grass?",
-        a: "Yes. Artificial turf deodorizing is one of our most requested treatments. If your turf also needs brushing and residue removal, our artificial turf cleaning service includes deodorizing as part of a full deep clean.",
-        links: [{ href: serviceHref("artificial-turf-cleaning"), label: "Artificial turf cleaning" }],
-      },
-      {
-        q: "Do you remove dog waste before applying treatments?",
-        a: "Yes. We pick up pet waste first so the treatment can reach the surface where odors build up.",
-      },
-      {
-        q: "When can my pets return to the treated area?",
-        a: "OWNER TO CONFIRM: re-entry time per product label.",
-        status: "needs-confirmation",
-      },
-      {
-        q: "How long do the results typically last?",
-        a: "It varies. No treatment permanently removes pet odors, because pets keep using the area. How long a yard stays fresh depends on how many pets use it, the surface, the weather and how much buildup there was. Regular waste removal and repeat treatments help keep odors under control.",
-      },
-      {
-        q: "Can I add deodorizing to my recurring poop scooping service?",
-        a: "Yes. Select both services in your quote request and we'll put together a plan.",
-        links: [{ href: serviceHref("poop-scooping"), label: "Dog poop removal plans" }],
-      },
-      {
-        q: "Do you offer one-time deodorizing treatments?",
-        a: "Yes. You can book a deodorizing treatment on its own, for example before a gathering, or add it alongside our other services.",
-      },
-    ],
+    // Written in lib/faqs.ts, shared with the main FAQ page.
+    items: pickFaqs(
+      "deo-cost",
+      "deo-odors",
+      "deo-summer",
+      "deo-difference",
+      "deo-frequency",
+      "deo-surfaces",
+      "deo-waste-first",
+      "deo-precautions",
+      "deo-duration",
+      "deo-with-scooping",
+      "deo-standalone",
+    ),
   },
 
   related: {

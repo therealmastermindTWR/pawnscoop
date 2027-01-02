@@ -77,11 +77,6 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               { "@type": "ListItem", position: 3, name: service.name, item: url },
             ],
           },
-          {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: service.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-          },
         ]}
       />
       <ServicePageTemplate service={service} />

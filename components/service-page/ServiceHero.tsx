@@ -1,27 +1,28 @@
 import { Gift, MapPin } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { Fragment } from "react";
+import { Fragment, type ReactNode } from "react";
 import { Mascot } from "@/components/mascot/Mascot";
 import { Section } from "@/components/ui/Section";
+import { site } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import { Stars } from "@/components/ui/Stars";
 import { PawIcon } from "@/components/ui/Icons";
 import type { ServicePageConfig } from "@/lib/service-pages/types";
 import { CtaButton } from "./CtaButton";
 
-type Props = { config: ServicePageConfig; rating: { value: number; count: number; url: string } };
+type Props = { config: ServicePageConfig; rating: { value: number; count: number; url: string }; /** Extra content between the description and the CTAs, e.g. the FAQ search bar. */ children?: ReactNode };
 
 /**
  * Above-the-fold hero. Server-rendered with a CSS-only entrance (`.rise`) so the H1, copy and
  * CTAs paint without waiting for JavaScript. The hero photo is the LCP image and loads first.
  */
-export function ServiceHero({ config, rating }: Props) {
+export function ServiceHero({ config, rating, children }: Props) {
   const { hero, name } = config;
   const d = (ms: number) => ({ animationDelay: `${ms}ms` });
 
   return (
-    <Section theme="black" aria-labelledby="page-title" className={cn("overflow-hidden", hero.compact ? "pt-9 pb-10 md:pt-14 md:pb-12" : "pt-10 pb-20 md:pt-14 md:pb-24")}>
+    <Section theme="black" aria-labelledby="page-title" className={cn("group/hero overflow-hidden", hero.compact ? "pt-9 pb-10 md:pt-14 md:pb-12" : "pt-10 pb-20 md:pt-14 md:pb-24")}>
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_45%_at_15%_0%,rgb(255_204_36/0.13),transparent_70%),radial-gradient(40%_40%_at_100%_100%,rgb(255_153_0/0.1),transparent_70%)]" />
 
       <div className="container-x relative grid items-center gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-14">
@@ -50,21 +51,57 @@ export function ServiceHero({ config, rating }: Props) {
             </ol>
           </nav>
 
-          <p className="rise eyebrow inline-flex items-center gap-2 rounded-full border border-sun/45 bg-sun/[0.06] px-3.5 py-1.5 text-sun" style={d(40)}>
+          <p
+            className={cn(
+              "rise eyebrow inline-flex items-center gap-2 rounded-full border border-sun/45 bg-sun/[0.06] px-3.5 py-1.5 text-sun",
+              // Leaves room for the small mobile mascot beside it.
+              hero.slogan && "max-sm:px-3 max-sm:text-[0.68rem] max-sm:tracking-[0.03em]",
+            )}
+            style={d(40)}
+          >
             <PawIcon className="size-3.5" /> {hero.eyebrow}
           </p>
 
-          <h1 id="page-title" className={cn("rise leading-[0.98] font-extrabold tracking-[-0.045em] text-white", hero.compact ? "text-[clamp(2.1rem,4vw,3.5rem)]" : "text-[clamp(2.3rem,4.6vw,4.1rem)]")} style={d(80)}>
-            {hero.h1}
+          {hero.slogan && (
+            <p className="rise" style={d(60)}>
+              <span className="slogan-shimmer font-display text-xl font-extrabold tracking-tight md:text-2xl">{site.tagline}</span>
+            </p>
+          )}
+
+          <h1 id="page-title" className={cn(!hero.animateHeadline && "rise", "leading-[0.98] font-extrabold tracking-[-0.045em] text-white", hero.compact ? "text-[clamp(2.1rem,4vw,3.5rem)]" : "text-[clamp(2.3rem,4.6vw,4.1rem)]")} style={d(80)}>
+            {hero.animateHeadline
+              ? hero.h1.split(" ").map((w, i) => (
+                  <Fragment key={i}>
+                    {i > 0 && " "}
+                    <span className="rise inline-block" style={d(80 + i * 45)}>
+                      {w}
+                    </span>
+                  </Fragment>
+                ))
+              : hero.h1}
           </h1>
 
           <p className="rise max-w-2xl text-lg text-white/80 md:text-xl" style={d(160)}>
             {hero.description}
           </p>
 
-          <div className="rise flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center" style={d(240)}>
+          {children && (
+            <div className="rise w-full" style={d(200)}>
+              {children}
+            </div>
+          )}
+
+          {/* Steps aside while a search is active (see FaqSearch) so the answers sit right under the search bar. */}
+          <div className="rise flex w-full flex-col gap-3 group-has-[[data-searching]]/hero:hidden sm:w-auto sm:flex-row sm:flex-wrap sm:items-center" style={d(240)}>
             <CtaButton cta={hero.primaryCta} variant="sun" magnetic className="w-full sm:w-auto" />
-            {hero.secondaryCta && <CtaButton cta={hero.secondaryCta} variant="outline" className="w-full sm:w-auto" />}
+            {hero.secondaryCta && hero.tertiaryCta ? (
+              <div className="grid grid-cols-2 gap-3 sm:flex">
+                <CtaButton cta={hero.secondaryCta} variant="outline" className="w-full px-4 sm:w-auto sm:px-7" />
+                <CtaButton cta={hero.tertiaryCta} variant="outline" className="w-full px-4 sm:w-auto sm:px-7" />
+              </div>
+            ) : (
+              hero.secondaryCta && <CtaButton cta={hero.secondaryCta} variant="outline" className="w-full sm:w-auto" />
+            )}
           </div>
 
           {hero.trustNote && (

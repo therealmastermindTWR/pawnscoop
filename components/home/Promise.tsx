@@ -6,6 +6,7 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { staggerChild, staggerParent } from "@/components/ui/Reveal";
 import { TiltCard } from "@/components/ui/TiltCard";
+import Link from "next/link";
 import { promises } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
@@ -28,7 +29,11 @@ export function CustomerPromise() {
             title={["The scoop on", "how we do it."]}
           />
           <p className="text-muted max-w-md text-lg lg:pb-3">
-            Three things we&apos;ll never compromise on, no matter how big the yard or how prolific the pup.
+            Three commitments behind every visit. Want the details?{" "}
+            <Link href="/faq#faq-general" className="font-bold text-white underline decoration-sun decoration-2 underline-offset-4">
+              Read our yard care FAQs
+            </Link>
+            .
           </p>
         </div>
 

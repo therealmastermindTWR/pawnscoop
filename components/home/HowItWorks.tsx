@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarCheck, ClipboardList, Sparkles, Sun, type LucideIcon } from "lucide-react";
+import { CalendarCheck, ClipboardList, Gift, Share2, Sparkles, Sun, UserRoundPlus, type LucideIcon } from "lucide-react";
 import { useRef, type ReactNode } from "react";
 import { PawIcon } from "@/components/ui/Icons";
 import { QuoteButton } from "@/components/ui/QuoteButton";
@@ -11,7 +11,10 @@ import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { steps as defaultSteps } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
-const icons: LucideIcon[] = [ClipboardList, CalendarCheck, Sparkles, Sun];
+const iconSets: Record<"service" | "referral", LucideIcon[]> = {
+  service: [ClipboardList, CalendarCheck, Sparkles, Sun],
+  referral: [Share2, UserRoundPlus, Gift],
+};
 
 /**
  * Timeline whose connecting path is built from the real positions of the step nodes
@@ -25,8 +28,10 @@ export function HowItWorks({
   sub = "Getting started is easier than teaching your dog to sit. (Okay, much easier.)",
   textMode,
   ctaLabel = "Get My Free Quote",
+  iconSet = "service",
+  cta,
   children,
-}: { steps?: Step[]; title?: string[]; sub?: string; textMode?: "duplicate" | "inline"; ctaLabel?: string; children?: ReactNode }) {
+}: { steps?: Step[]; title?: string[]; sub?: string; textMode?: "duplicate" | "inline"; ctaLabel?: string; iconSet?: keyof typeof iconSets; /** Replaces the quote button. */ cta?: ReactNode; children?: ReactNode }) {
   const ref = useRef<HTMLElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -137,7 +142,7 @@ export function HowItWorks({
 
           <ol className="relative flex flex-col gap-14 md:gap-24">
             {steps.map((s, i) => {
-              const Icon = icons[i % icons.length];
+              const Icon = iconSets[iconSet][i % iconSets[iconSet].length];
               const right = i % 2 === 1;
               return (
                 <li key={s.title} className="relative grid grid-cols-[3.5rem_1fr] items-center gap-5 md:grid-cols-[1fr_6rem_1fr] md:gap-8">
@@ -176,9 +181,11 @@ export function HowItWorks({
         {children}
 
         <Reveal className={cn("flex justify-center", children ? "mt-12" : "mt-16 md:mt-24")}>
-          <QuoteButton size="lg" magnetic>
-            {ctaLabel}
-          </QuoteButton>
+          {cta ?? (
+            <QuoteButton size="lg" magnetic>
+              {ctaLabel}
+            </QuoteButton>
+          )}
         </Reveal>
       </div>
     </Section>

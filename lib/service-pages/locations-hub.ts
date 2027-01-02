@@ -4,6 +4,7 @@
  * Community details live in lib/service-areas.ts.
  */
 import { promo, serviceHref, site, stats } from "@/lib/content";
+import { pickFaqs } from "@/lib/faqs";
 import type { ServicePageConfig } from "./types";
 
 const QUOTE = { kind: "booking", label: "Get My Free Quote" } as const;
@@ -61,43 +62,17 @@ export const locationsHub: ServicePageConfig = {
 
   faqs: {
     heading: "Service Area FAQs",
-    items: [
-      {
-        q: "What areas does Paw N Scoop serve?",
-        a: "We serve El Paso, TX and surrounding areas throughout El Paso County, including West, East and Northeast El Paso, Horizon City, Socorro, Canutillo, San Elizario, Clint and Fabens.",
-      },
-      {
-        q: "Do you offer artificial turf cleaning in El Paso?",
-        a: "Yes. Artificial turf cleaning is one of our main services. We remove debris and pet residue, deep-brush the fibers and apply a deodorizing treatment. Each job gets a free custom quote based on the size and condition of your turf.",
-        links: [{ href: serviceHref("artificial-turf-cleaning"), label: "Artificial turf cleaning" }],
-      },
-      {
-        q: "Can you help remove pet odors from artificial grass?",
-        a: "Yes. We clear pet waste and residue, brush the turf and apply a treatment that targets pet odors instead of masking them. How much the smell improves depends on how much residue has built up, and turf that dogs use every day may need regular cleaning.",
-        links: [{ href: serviceHref("disinfecting-deodorizing"), label: "Deodorizing treatments" }],
-      },
-      {
-        q: "Do you offer recurring pet waste removal?",
-        a: `Yes, weekly, bi-weekly or monthly. ${promo.eligibility}`,
-        links: [{ href: serviceHref("poop-scooping"), label: "Poop scooping plans and pricing" }],
-      },
-      {
-        q: "Do you provide lawn care and yard cleanups?",
-        a: "Yes. Lawn care covers mowing, edging and trimming. Yard cleanups cover weeds, leaves, debris and shrub trimming. You can request both in the same quote.",
-        links: [
-          { href: serviceHref("lawn-care"), label: "Lawn care" },
-          { href: serviceHref("yard-cleanup"), label: "Yard cleanups" },
-        ],
-      },
-      {
-        q: "How do I request a free quote?",
-        a: `Use our online request form, or call or text ${site.phone}. Select the services you want and tell us about your yard. Photos help us quote accurately.`,
-      },
-      {
-        q: "What if my neighborhood is not listed?",
-        a: `We may still be able to reach you. The neighborhoods on this page are examples, not a full list. Call or text ${site.phone} with your address and we'll confirm.`,
-      },
-    ],
+    // Written in lib/faqs.ts, shared with the main FAQ page.
+    items: pickFaqs(
+      "service-areas",
+      "turf-included",
+      "turf-urine-odor",
+      "scoop-plans",
+      "free-scoop",
+      "combine-services",
+      "request-quote",
+      "area-not-listed",
+    ),
   },
 
   finalCta: {

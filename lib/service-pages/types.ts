@@ -49,7 +49,7 @@ export type Faq = {
 
 export type ServicePageConfig = {
   /** A residential service slug, or "commercial" for the /commercial page. */
-  slug: ServiceSlug | "commercial" | "services" | "locations";
+  slug: ServiceSlug | "commercial" | "services" | "locations" | "faq" | "about" | "contact" | "refer";
   /** URL path. Defaults to /services/<slug>. */
   path?: string;
   /** Breadcrumb parents between Home and this page. Defaults to [Services]. */
@@ -70,12 +70,18 @@ export type ServicePageConfig = {
     description: string;
     primaryCta: Cta;
     secondaryCta?: Cta;
+    /** Sits beside secondaryCta; the two share one row on phones (e.g. Call + Text). */
+    tertiaryCta?: Cta;
     /** Promotion shown beside the CTAs. Keep `terms` exact. */
     promo?: { title: string; terms: string };
     /** Shows the Google rating + review count (live data when configured, else lib/content stats). */
     showRating?: boolean;
     /** Short trust statement under the CTAs, e.g. "Locally owned and operated in El Paso". */
     trustNote?: string;
+    /** Shows the official slogan above the H1. */
+    slogan?: boolean;
+    /** Reveals the H1 word by word (CSS only). */
+    animateHeadline?: boolean;
     /** Shorter hero (less padding, smaller H1 and mascot) for pages where the next section matters most. */
     compact?: boolean;
     image?: Img;
@@ -193,7 +199,19 @@ export type ServicePageConfig = {
     items: { href: string; title: string; body: string; icon: LucideIcon }[];
   };
 
-  finalCta?: { heading: string; body: string; cta: Cta; secondaryCta?: Cta; note?: string };
+  finalCta?: {
+    heading: string;
+    body: string;
+    cta: Cta;
+    secondaryCta?: Cta;
+    /** Third, text-link style action. */
+    tertiaryCta?: Cta & { kind: "link" };
+    note?: string;
+    /** Shows the official slogan above the heading. */
+    slogan?: boolean;
+    /** Mascot shown when the page has no hero photo to repeat here. */
+    mascot?: MascotPose;
+  };
 
   schema: {
     serviceType: string;

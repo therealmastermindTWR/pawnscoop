@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { BadgeCheck, CalendarClock, Camera, FileText, Users, type LucideIcon } from "lucide-react";
+import { BadgeCheck, BellRing, Building2, CalendarClock, Camera, FileText, Sprout, Users, type LucideIcon } from "lucide-react";
 import { CountUp } from "@/components/ui/CountUp";
 import { Stars } from "@/components/ui/Stars";
 import { PawIcon } from "@/components/ui/Icons";
@@ -21,7 +21,9 @@ const icons: Record<string, IconType | LucideIcon> = {
   badge: BadgeCheck,
   file: FileText,
   camera: Camera,
-
+  sprout: Sprout,
+  building: Building2,
+  bell: BellRing,
 };
 
 const hoverAnims = [
@@ -33,7 +35,10 @@ const hoverAnims = [
   { x: [0, 4, -4, 0], rotate: -8 },
 ];
 
-export function WhyChooseUs() {
+type Props = { items?: { icon: string; title: string; body: string }[]; sub?: string };
+
+/** Six reasons around the Google rating tile. Defaults to the homepage's list. */
+export function WhyChooseUs({ items = features, sub = "A local crew that shows up, communicates and takes care of your whole yard." }: Props) {
   return (
     <Section theme="yellow" aria-labelledby="why-title" className="py-24 md:py-36">
       <div className="container-x">
@@ -41,7 +46,7 @@ export function WhyChooseUs() {
           id="why-title"
           eyebrow="Why us"
           title={["Why choose", "Paw N Scoop?"]}
-          sub="A local crew that shows up, communicates and takes care of your whole yard."
+          sub={sub}
           className="mb-14 md:mb-20"
         />
 
@@ -71,7 +76,7 @@ export function WhyChooseUs() {
             <Mascot pose="scooper" className="absolute -right-6 -bottom-6 h-[95%] max-sm:hidden lg:h-[58%]" aria-hidden />
           </motion.li>
 
-          {features.map((f, i) => {
+          {items.map((f, i) => {
             const Icon = icons[f.icon];
             return (
               <motion.li

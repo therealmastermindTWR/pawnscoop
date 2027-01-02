@@ -1,15 +1,14 @@
 "use client";
 
-import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
-type IntroCtx = { ready: boolean; markReady: () => void };
-const IntroContext = createContext<IntroCtx>({ ready: true, markReady: () => {} });
+const IntroContext = createContext<{ ready: boolean }>({ ready: true });
 
-/** Tracks whether the branded preloader has finished, so the hero can time its reveal. */
+/** Starts the hero entrance animations as soon as the page is interactive. */
 export function IntroProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
-  const markReady = useCallback(() => setReady(true), []);
-  return <IntroContext.Provider value={{ ready, markReady }}>{children}</IntroContext.Provider>;
+  useEffect(() => setReady(true), []);
+  return <IntroContext.Provider value={{ ready }}>{children}</IntroContext.Provider>;
 }
 
 export const useIntro = () => useContext(IntroContext);

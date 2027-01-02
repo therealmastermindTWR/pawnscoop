@@ -21,7 +21,7 @@ export function CtaButton({ cta, variant = "primary", size = "lg", magnetic, cla
       </QuoteButton>
     );
   }
-  const href = cta.kind === "phone" ? site.phoneHref : cta.kind === "sms" ? site.phoneHref.replace(/^tel:/, "sms:") : cta.href;
+  const href = cta.kind === "phone" ? site.phoneHref : cta.kind === "sms" ? site.smsHref : cta.href;
   const icon = cta.kind === "phone" ? <Phone className="size-5" aria-hidden /> : cta.kind === "sms" ? <MessageSquareText className="size-5" aria-hidden /> : undefined;
   return (
     <Button

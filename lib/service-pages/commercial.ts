@@ -35,7 +35,8 @@ import {
   Users,
   Wrench,
 } from "lucide-react";
-import { serviceHref, site, stats } from "@/lib/content";
+import { policies, serviceHref, site, stats } from "@/lib/content";
+import { pickFaqs } from "@/lib/faqs";
 import type { ServicePageConfig } from "./types";
 
 const PROPOSAL = { kind: "booking", label: "Request a Commercial Proposal" } as const;
@@ -168,7 +169,7 @@ export const commercialPage: ServicePageConfig = {
     ],
     guarantee: {
       title: "24-hour satisfaction guarantee",
-      body: "If something isn't right, tell us within 24 hours and we'll come back and make it right at no extra cost.",
+      body: `If something isn't right, tell us ${policies.satisfactionTerms}`,
     },
   },
 
@@ -228,65 +229,22 @@ export const commercialPage: ServicePageConfig = {
 
   faqs: {
     heading: "Frequently Asked Questions About Commercial Services",
-    items: [
-      {
-        q: "Do you provide pet waste removal for apartment complexes?",
-        a: "Yes. We clean up dog areas, pet relief spots and shared green spaces at apartment communities, so the common areas stay clean for residents and their pets.",
-      },
-      {
-        q: "Do you offer maintenance services for HOAs?",
-        a: "Yes. We keep HOA common areas and community turf clean and fresh, with pet waste removal, turf cleaning, lawn maintenance, cleanups and deodorizing available.",
-      },
-      {
-        q: "How much does commercial pet waste removal cost?",
-        a: "Commercial work is quoted per property, based on the size of the space, the number of service areas, the services you need, how often you need them and the level of pet activity. Request a proposal to get started.",
-      },
-      {
-        q: "Can we customize our commercial maintenance schedule?",
-        a: "Tell us the schedule your property needs when you request a proposal, and we'll confirm availability and pricing.",
-      },
-      {
-        q: "Can you provide recurring dog park cleaning?",
-        a: "We clean designated dog areas and pet relief spots at apartment communities, HOAs and pet-friendly businesses. Tell us how often you need service and we'll confirm a schedule in your proposal.",
-      },
-      {
-        q: "Can you combine lawn care and pet waste removal?",
-        a: "Yes. All five of our services are available for commercial properties, and you can combine as many as you need in one proposal.",
-      },
-      {
-        q: "Do you provide commercial artificial turf cleaning?",
-        a: "Yes. We clean community and commercial artificial turf with deep brushing, pet residue removal and odor treatments.",
-        links: [{ href: serviceHref("artificial-turf-cleaning"), label: "Artificial turf cleaning details" }],
-      },
-      {
-        q: "Do you offer deodorizing for shared pet areas?",
-        a: "Yes. We provide outdoor deodorizing treatments for shared pet areas and community turf, applied according to each product's label instructions.",
-        links: [{ href: serviceHref("disinfecting-deodorizing"), label: "Disinfecting & deodorizing details" }],
-      },
-      {
-        q: "Can you service multiple properties?",
-        a: "Tell us about each property in your request. Commercial work is quoted per property, and we'll confirm scope and scheduling for each one.",
-      },
-      {
-        q: "Do you maintain pet waste stations?",
-        a: "OWNER TO CONFIRM: station emptying, bag restocking, maintenance or installation.",
-        status: "needs-confirmation",
-      },
-      {
-        q: "Can you provide a commercial maintenance proposal?",
-        a: "Yes. Request a proposal online or call or text us with your property details, and we'll prepare a customized service recommendation and estimate.",
-      },
-      {
-        q: "Can you provide insurance or vendor documentation?",
-        a: "OWNER TO CONFIRM: insurance / certificate of insurance, W-9, vendor registration, invoicing terms.",
-        status: "needs-confirmation",
-      },
-      {
-        q: "What areas of El Paso do you service?",
-        a: "We serve El Paso, TX and surrounding areas throughout El Paso County, including West, East and Northeast El Paso, Horizon City, Socorro, Canutillo, San Elizario, Clint and Fabens.",
-        links: [{ href: "/locations", label: "See all service areas" }],
-      },
-    ],
+    // Written in lib/faqs.ts, shared with the main FAQ page.
+    items: pickFaqs(
+      "commercial-apartments",
+      "commercial-hoa",
+      "commercial-cost",
+      "commercial-recurring",
+      "commercial-dog-areas",
+      "commercial-combine",
+      "commercial-turf",
+      "commercial-deodorizing",
+      "commercial-multiple",
+      "commercial-stations",
+      "commercial-quote",
+      "commercial-insurance",
+      "service-areas",
+    ),
   },
 
   finalCta: {

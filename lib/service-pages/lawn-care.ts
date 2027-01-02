@@ -28,7 +28,8 @@ import {
   Wind,
   Wrench,
 } from "lucide-react";
-import { serviceHref, site, stats } from "@/lib/content";
+import { policies, serviceHref, site, stats } from "@/lib/content";
+import { pickFaqs } from "@/lib/faqs";
 import type { ServicePageConfig } from "./types";
 
 const QUOTE = { kind: "booking", label: "Get My Free Lawn Care Quote" } as const;
@@ -131,7 +132,7 @@ export const lawnCarePage: ServicePageConfig = {
     ],
     guarantee: {
       title: "24-hour satisfaction guarantee",
-      body: "Not happy with your lawn service? Let us know within 24 hours and we'll come back and make it right at no extra cost.",
+      body: `Not happy with your lawn service? Let us know ${policies.satisfactionTerms}`,
     },
   },
 
@@ -144,7 +145,7 @@ export const lawnCarePage: ServicePageConfig = {
       { icon: CalendarCheck, title: "Reliable scheduling", body: "Reviewers keep mentioning how timely we are, and automatic reminders tell you when we're coming." },
       { icon: Search, title: "Attention to detail", body: "Clean edges, trimmed corners and clear walkways, not just a quick pass with the mower." },
       { icon: MessageCircle, title: "Friendly communication", body: "Quick replies and clear updates from a friendly local team." },
-      { icon: BadgeCheck, title: "Satisfaction guarantee", body: "If something isn't right, tell us within 24 hours and we'll come back and make it right at no extra cost." },
+      { icon: BadgeCheck, title: "Satisfaction guarantee", body: `If something isn't right, tell us ${policies.satisfactionTerms}` },
       { icon: Repeat, title: "Convenient recurring service", body: "Set up a regular schedule and stop thinking about the lawn." },
       { icon: Shovel, title: "Lawn care + poop removal, one company", body: "Dog owners can combine lawn maintenance with pet waste removal instead of hiring two companies." },
     ],
@@ -188,59 +189,21 @@ export const lawnCarePage: ServicePageConfig = {
 
   faqs: {
     heading: "Frequently Asked Questions About Lawn Care",
-    items: [
-      {
-        q: "How much does lawn mowing cost in El Paso?",
-        a: "Lawn mowing is priced with a free custom quote. The price depends on your lawn's size, the current grass height and condition, how easy the yard is to access, whether you need the front yard, backyard or both, how often you'd like service and any extra cleanup. Texting us a few photos helps us estimate accurately.",
-      },
-      {
-        q: "How often should I have my lawn mowed?",
-        a: "Most lawns look best mowed every week or two while the grass is actively growing in the warm months, and less often when growth slows down in cooler weather. Request a quote and we'll recommend a schedule for your lawn.",
-      },
-      {
-        q: "Do you offer weekly and bi-weekly lawn maintenance?",
-        a: "Let us know whether you'd like weekly, bi-weekly or monthly service when you request your quote, and we'll confirm the schedule and pricing for your yard.",
-      },
-      {
-        q: "Do you provide one-time lawn mowing?",
-        a: "Yes. Request a one-time mow, edge and trim when you fill out your quote request, whether the lawn is overgrown or you're getting ready for a special occasion.",
-      },
-      {
-        q: "Is edging and trimming included?",
-        a: "Yes. Every lawn mowing visit includes edging along sidewalks, driveways and beds, plus trimming around obstacles and hard-to-reach areas.",
-      },
-      {
-        q: "Can you mow overgrown grass?",
-        a: "Yes. We regularly cut overgrown lawns back down to a clean, even finish, like the side yard in our before-and-after photos. Very tall or neglected grass can take more time, so it's factored into your quote.",
-      },
-      {
-        q: "Do you provide front and backyard lawn care?",
-        a: "Yes. Tell us whether you need the front yard, the backyard or both when you request your quote, and we'll price it accordingly.",
-      },
-      {
-        q: "Can I combine lawn mowing with dog poop removal?",
-        a: "Yes. You can select both services in the same quote request, and one local crew takes care of your whole yard.",
-        links: [{ href: serviceHref("poop-scooping"), label: "Dog poop removal plans" }],
-      },
-      {
-        q: "Do I need to be home during service?",
-        a: "Usually not, as long as we can get into the yard. You'll get automatic reminders before visits.",
-      },
-      {
-        q: "Do you clean up grass clippings after mowing?",
-        a: "Yes. Before we leave, we blow clippings off your walkways and driveway so the property looks neat and nothing gets tracked inside.",
-      },
-      {
-        q: "Do you offer shrub trimming and yard cleanups?",
-        a: "Yes. Bush and shrub trimming, leaf, debris and weed removal and light branch removal are part of our separate yard cleanup service. You can add it to the same quote request.",
-        links: [{ href: serviceHref("yard-cleanup"), label: "Yard cleanup services" }],
-      },
-      {
-        q: "What areas of El Paso do you service?",
-        a: "We serve El Paso, TX and surrounding areas throughout El Paso County, including West, East and Northeast El Paso, Horizon City, Socorro, Canutillo, San Elizario, Clint and Fabens. Request a quote and we'll confirm we can reach you.",
-        links: [{ href: "/locations", label: "See all service areas" }],
-      },
-    ],
+    // Written in lib/faqs.ts, shared with the main FAQ page.
+    items: pickFaqs(
+      "lawn-included",
+      "lawn-cost",
+      "lawn-frequency",
+      "lawn-recurring",
+      "lawn-one-time",
+      "lawn-overgrown",
+      "lawn-front-back",
+      "lawn-with-scooping",
+      "be-home",
+      "lawn-add-cleanup",
+      "lawn-vs-turf",
+      "service-areas",
+    ),
   },
 
   related: {

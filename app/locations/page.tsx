@@ -3,7 +3,7 @@ import { AreaServicesSection, ServiceAreasSection } from "@/components/locations
 import { ServiceLanding } from "@/components/service-page/ServiceLanding";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { site } from "@/lib/content";
-import { publishedFaqs, serviceMetadata } from "@/lib/service-pages";
+import { serviceMetadata } from "@/lib/service-pages";
 import { locationsHub } from "@/lib/service-pages/locations-hub";
 
 /** /locations: rendered by the master template (config in lib/service-pages/locations-hub.ts). */
@@ -31,11 +31,6 @@ const jsonLd = {
         { "@type": "ListItem", position: 1, name: "Home", item: site.url },
         { "@type": "ListItem", position: 2, name: locationsHub.name, item: url },
       ],
-    },
-    {
-      "@type": "FAQPage",
-      "@id": `${url}#faq`,
-      mainEntity: publishedFaqs(locationsHub).map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
     },
   ],
 };

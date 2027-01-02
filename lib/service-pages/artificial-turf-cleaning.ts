@@ -29,7 +29,8 @@ import {
   Wind,
   Wrench,
 } from "lucide-react";
-import { serviceHref, site, stats } from "@/lib/content";
+import { policies, serviceHref, site, stats } from "@/lib/content";
+import { pickFaqs } from "@/lib/faqs";
 import type { ServicePageConfig } from "./types";
 
 const QUOTE = { kind: "booking", label: "Get My Free Turf Cleaning Quote" } as const;
@@ -153,7 +154,7 @@ export const artificialTurfCleaningPage: ServicePageConfig = {
     ],
     guarantee: {
       title: "24-hour satisfaction guarantee",
-      body: "Not happy with your turf cleaning? Let us know within 24 hours and we'll come back and make it right at no extra cost.",
+      body: `Not happy with your turf cleaning? Let us know ${policies.satisfactionTerms}`,
     },
   },
 
@@ -166,7 +167,7 @@ export const artificialTurfCleaningPage: ServicePageConfig = {
       { icon: Wrench, title: "Professional turf equipment", body: "Commercial cleaning equipment for deep brushing that a garden hose and rake can't match." },
       { icon: Search, title: "Attention to detail", body: "Edges, seams and favorite potty spots get extra attention, followed by a final look-over." },
       { icon: CalendarCheck, title: "Flexible scheduling & clear communication", body: "Quick replies and a service time that works for you, with automatic reminders before visits." },
-      { icon: BadgeCheck, title: "Satisfaction guarantee", body: "If something isn't right, tell us within 24 hours and we'll come back and make it right at no extra cost." },
+      { icon: BadgeCheck, title: "Satisfaction guarantee", body: `If something isn't right, tell us ${policies.satisfactionTerms}` },
       { icon: Shovel, title: "Turf cleaning + poop removal, one company", body: "Combine turf cleaning with recurring dog poop removal and one reliable crew handles your whole yard." },
     ],
   },
@@ -209,56 +210,23 @@ export const artificialTurfCleaningPage: ServicePageConfig = {
 
   faqs: {
     heading: "Frequently Asked Questions About Artificial Turf Cleaning",
-    items: [
-      {
-        q: "How much does artificial turf cleaning cost in El Paso?",
-        a: "Artificial turf cleaning is priced with a free custom quote. The price depends on your turf's square footage and condition, how many dogs use it, the level of pet residue and odor, any weed treatment needed and how often you'd like service. Texting us a few photos helps us estimate accurately.",
-      },
-      {
-        q: "How often should artificial grass be professionally cleaned?",
-        a: "It depends on how many pets use your turf and how much sun and traffic it gets. Turf with dogs on it daily usually needs cleaning more often than turf that's mostly decorative. Request a quote and we'll recommend a schedule for your yard.",
-      },
-      {
-        q: "Can you reduce dog urine smells in artificial turf?",
-        a: "Yes. We remove pet waste and residue, deep-brush the turf and apply a deodorizing treatment that targets pet odors at the source instead of masking them. How much the smell improves depends on how much residue has built up, and turf with heavy daily use may need regular cleaning to stay fresh.",
-      },
-      {
-        q: "Why does my artificial grass smell worse in the summer?",
-        a: "Heat makes odors from urine residue trapped in the turf more noticeable, and El Paso summers get very hot. Dry, dusty conditions also mean less rain to rinse the turf naturally. Regular cleaning keeps that buildup under control.",
-      },
-      {
-        q: "Can professional brushing lift flattened artificial grass fibers?",
-        a: "Deep brushing with commercial equipment lifts matted fibers so turf looks fuller. Results depend on the turf's age and condition, since very old or damaged fibers may not stand back up completely.",
-      },
-      {
-        q: "Do you offer recurring artificial turf maintenance?",
-        a: "Tell us how often you'd like your turf cleaned when you request a quote, and we'll confirm availability and pricing for a repeat schedule.",
-      },
-      {
-        q: "Can I combine turf cleaning with dog poop removal?",
-        a: "Yes. Many customers pair artificial turf cleaning with a recurring dog poop removal plan to keep the turf clean between deep cleanings. You can request both in the same quote.",
-        links: [{ href: serviceHref("poop-scooping"), label: "Dog poop removal plans" }],
-      },
-      {
-        q: "Do I need to remove pet waste before my appointment?",
-        a: "No. Removing pet waste and loose debris is the first step of every turf cleaning, so you don't need to pick up beforehand.",
-      },
-      {
-        q: "When can my pets return to the turf after treatment?",
-        a: "OWNER TO CONFIRM: wait time per the product label.",
-        status: "needs-confirmation",
-      },
-      {
-        q: "Do you clean artificial grass at commercial properties?",
-        a: "Yes. We clean artificial turf for apartment communities, HOAs and businesses. Commercial work is quoted per property.",
-        links: [{ href: "/commercial", label: "Commercial services" }],
-      },
-      {
-        q: "What areas of El Paso do you service?",
-        a: "We serve El Paso, TX and surrounding areas throughout El Paso County, including West, East and Northeast El Paso, Horizon City, Socorro, Canutillo, San Elizario, Clint and Fabens. Request a quote and we'll confirm we can reach you.",
-        links: [{ href: "/locations", label: "See all service areas" }],
-      },
-    ],
+    // Written in lib/faqs.ts, shared with the main FAQ page.
+    items: pickFaqs(
+      "turf-included",
+      "turf-cost",
+      "turf-frequency",
+      "turf-urine-odor",
+      "turf-summer-smell",
+      "turf-appearance",
+      "turf-vs-deodorizing",
+      "turf-recurring",
+      "turf-standalone",
+      "turf-with-scooping",
+      "turf-residue",
+      "turf-precautions",
+      "turf-commercial",
+      "service-areas",
+    ),
   },
 
   related: {

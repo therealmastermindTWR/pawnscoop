@@ -13,14 +13,22 @@ import { site } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 /** Homepage service areas: community links synced with the same paw-marker map /locations uses. */
-export function Locations({ areas }: { areas: (MapArea & { place: string })[] }) {
+export function Locations({
+  areas,
+  title = ["Serving El Paso", "& El Paso County."],
+  sub = `We serve ${site.serviceArea}. Tap your community for details.`,
+}: {
+  areas: (MapArea & { place: string })[];
+  title?: string[];
+  sub?: string;
+}) {
   const [active, setActive] = useState<string | null>(null);
 
   return (
     <Section theme="yellow" aria-labelledby="loc-title" className="py-20 md:py-28">
       <div className="container-x">
         <div className="mb-12 flex flex-col justify-between gap-6 md:mb-16 lg:flex-row lg:items-end">
-          <SectionHeading id="loc-title" eyebrow="Service areas" title={["Serving El Paso", "& El Paso County."]} sub={`We serve ${site.serviceArea}. Tap your community for details.`} />
+          <SectionHeading id="loc-title" eyebrow="Service areas" title={title} sub={sub} />
           <Link href="/locations" className="group flex items-center gap-2 font-display text-lg font-bold underline decoration-sun decoration-[3px] underline-offset-[6px] lg:pb-4">
             All service areas <ArrowUpRight className="size-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden />
           </Link>

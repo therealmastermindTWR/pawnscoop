@@ -6,13 +6,14 @@
 import { ArrowRight, ArrowUpRight, BadgeCheck, Camera, Check, CircleCheck, MapPin, Plus, Quote } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { BeforeAfterSlider, CompositeCard } from "@/components/home/BeforeAfter";
 import { Mascot } from "@/components/mascot/Mascot";
 import { GoogleIcon, PawIcon } from "@/components/ui/Icons";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Stars } from "@/components/ui/Stars";
-import { locations, reviewHighlights, transformations } from "@/lib/content";
+import { locations, reviewHighlights, site, transformations } from "@/lib/content";
 import type { GoogleReview } from "@/lib/google-reviews";
 import type { Faq, ServicePageConfig } from "@/lib/service-pages/types";
 import { cn } from "@/lib/utils";
@@ -575,26 +576,39 @@ export function RelatedSection({ data }: { data: ServicePageConfig["related"] })
 }
 
 /* ----------------------------------------------------------------- Final CTA */
-export function FinalCtaSection({ data, image }: { data: ServicePageConfig["finalCta"]; image?: ServicePageConfig["hero"]["image"] }) {
+export function FinalCtaSection({ data, image, children }: { data: ServicePageConfig["finalCta"]; image?: ServicePageConfig["hero"]["image"]; /** Extra actions under the main buttons. */ children?: ReactNode }) {
   if (!data) return null;
   return (
     <Section theme="yellow" aria-labelledby="final-cta-title" className="overflow-hidden py-20 md:py-28">
       <div className="container-x relative grid items-center gap-12 lg:grid-cols-[1.4fr_1fr]">
         <div className="flex flex-col items-start gap-7">
+          {data.slogan && <p className="slogan-shimmer font-display text-xl font-extrabold tracking-tight md:text-2xl">{site.tagline}</p>}
           <SectionHeading id="final-cta-title" title={data.heading} sub={data.body} titleClassName="text-[clamp(2.6rem,7vw,6rem)] leading-[0.9]" textMode="inline" />
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
             <CtaButton cta={data.cta} variant="sun" magnetic className="w-full sm:w-auto" />
             {data.secondaryCta && <CtaButton cta={data.secondaryCta} variant="outline" className="w-full sm:w-auto" />}
+            {data.tertiaryCta && (
+              <Link href={data.tertiaryCta.href} className="py-2 text-center font-display text-lg font-bold underline decoration-sun decoration-[3px] underline-offset-[6px] sm:px-2">
+                {data.tertiaryCta.label}
+              </Link>
+            )}
           </div>
+          {children}
           {data.note && (
-            <p className="flex items-center gap-2 text-sm font-semibold text-white/80">
-              <Check className="size-4 text-sun" aria-hidden /> {data.note}
+            <p className="flex max-w-2xl items-start gap-2 text-sm font-semibold text-white/80">
+              <Check className="mt-0.5 size-4 shrink-0 text-sun" aria-hidden /> {data.note}
             </p>
           )}
         </div>
         {image && (
           <div className="border-hard relative mx-auto aspect-square w-full max-w-sm overflow-hidden rounded-[2rem] shadow-hard-lg">
             <Image src={image.src} alt="" fill sizes="(min-width: 1024px) 24rem, 80vw" className="object-cover" />
+          </div>
+        )}
+        {!image && data.mascot && (
+          <div className="relative mx-auto w-full max-w-[16rem] lg:max-w-sm">
+            <div aria-hidden className="animate-blob absolute inset-[6%] bg-[radial-gradient(circle,rgb(255_204_36/0.35),rgb(255_204_36/0.08)_70%)]" />
+            <Mascot pose={data.mascot} sizes="(min-width: 1024px) 24rem, 16rem" className="relative h-auto w-full" aria-hidden />
           </div>
         )}
       </div>

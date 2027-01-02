@@ -283,6 +283,5 @@ html.has-custom-cursor :is(input, textarea, select, [contenteditable]) { cursor:
   #main { transition: none; }
 }
 
-/* Preloader is skipped on repeat visits (class set by inline script before paint) */
-html.skip-preloader [data-preloader] { display: none !important; }
+/* Dismissed announcement bar (class set by inline script before paint) */
 html.hide-announce [data-announcement] { display: none !important; }

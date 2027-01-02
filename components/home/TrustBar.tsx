@@ -10,7 +10,7 @@ export function TrustBar() {
   const items = [
     { icon: Star, title: `${stats.rating.toFixed(1)} on Google`, body: <><CountUp value={stats.reviewCount} /> five-star reviews</>, href: site.googleProfileUrl },
     { icon: MapPin, title: "Locally owned", body: "El Paso crew since 2024" },
-    { icon: BadgeCheck, title: "100% satisfaction", body: "We'll make it right within 24 hours" },
+    { icon: BadgeCheck, title: "100% satisfaction", body: "Tell us within 24 hours, we'll fix it" },
     { icon: Camera, title: "Gate security", body: "Photo after every scoop visit" },
   ];
   return (

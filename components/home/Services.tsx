@@ -68,15 +68,23 @@ function ServiceCard({ f, large, className }: { f: HomeServiceCard; large: boole
 }
 
 /** Homepage services: five matching cards, the two flagships (pet waste, turf) first. */
-export function Services() {
+export function Services({
+  title = ["Outdoor cleaning", "services in El Paso."],
+  eyebrow = "Our services",
+  sub = "Five services from one local, pet-friendly crew. Book just one, or combine several in a single quote request.",
+}: {
+  title?: string[];
+  eyebrow?: string;
+  sub?: string;
+}) {
   return (
     <Section theme="white" id="services" aria-labelledby="services-title" className="py-20 md:py-28">
       <div className="container-x">
         <SectionHeading
           id="services-title"
-          eyebrow="Our services"
-          title={["Outdoor cleaning", "services in El Paso."]}
-          sub="Five services from one local, pet-friendly crew. Book just one, or combine several in a single quote request."
+          eyebrow={eyebrow}
+          title={title}
+          sub={sub}
           className="mb-12 md:mb-16"
         />
         <motion.ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-6" variants={staggerParent} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.1 }}>

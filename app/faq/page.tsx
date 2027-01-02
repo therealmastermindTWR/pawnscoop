@@ -1,74 +1,98 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { FinalCta } from "@/components/home/FinalCta";
-import { PageHero } from "@/components/pages/PageHero";
-import { Accordion } from "@/components/ui/Accordion";
+import { FaqBrowser } from "@/components/faq/FaqBrowser";
+import { FaqProvider } from "@/components/faq/FaqProvider";
+import { FaqSearch } from "@/components/faq/FaqSearch";
+import { FlyBy } from "@/components/home/FlyBy";
+import { FinalCtaSection } from "@/components/service-page/sections";
+import { ServiceHero } from "@/components/service-page/ServiceHero";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { Section } from "@/components/ui/Section";
-import { faqs, serviceHref, services } from "@/lib/content";
+import { promo, site, stats } from "@/lib/content";
+import { faqSections } from "@/lib/faqs";
+import { serviceMetadata } from "@/lib/service-pages";
+import type { ServicePageConfig } from "@/lib/service-pages/types";
 
-export const metadata: Metadata = {
-  title: "FAQs: Poop Scooping, Turf & Yard Care in El Paso",
-  description:
-    "Answers about poop scooping plans and pricing, artificial turf cleaning, lawn care, yard cleanups, deodorizing, scheduling and service areas in El Paso, TX.",
-  alternates: { canonical: "/faq" },
+/** /faq: service-page hero and closing CTA around the searchable FAQ library (questions live in lib/faqs.ts). */
+const config: ServicePageConfig = {
+  slug: "faq",
+  path: "/faq",
+  breadcrumbParents: [],
+  name: "FAQ",
+  seo: {
+    title: "Pet Waste Removal & Turf Cleaning FAQs | El Paso | Paw N Scoop",
+    absoluteTitle: true,
+    description: "Get answers about pet waste removal, artificial turf cleaning, lawn care, yard cleanups, pricing and scheduling in El Paso, TX.",
+    ogImage: {
+      src: "/images/og/faq-el-paso.jpg",
+      width: 1200,
+      height: 630,
+      alt: "Paw N Scoop FAQs: answers about pet waste removal, turf cleaning and yard care in El Paso, TX",
+    },
+  },
+  hero: {
+    eyebrow: "All the scoop, none of the poop",
+    slogan: true,
+    animateHeadline: true,
+    compact: true,
+    h1: "Frequently Asked Questions About Our El Paso Yard Care Services",
+    description: "Straight answers about pet waste removal, artificial turf cleaning, lawn care, yard cleanups, deodorizing, pricing and scheduling.",
+    primaryCta: { kind: "booking", label: "Get My Free Quote" },
+    secondaryCta: { kind: "phone", label: `Call ${site.phone}` },
+    mascot: { pose: "sniffing", title: "Paw N Scoop's royal schnauzer mascot, ready to answer questions" },
+  },
+  finalCta: {
+    heading: "Still Have Questions? Let's Talk About Your Yard.",
+    body: "Tell us what your yard needs and we'll help you choose the right service.",
+    cta: { kind: "booking", label: "Get My Free Quote" },
+    secondaryCta: { kind: "phone", label: `Call or Text: ${site.phone}` },
+    tertiaryCta: { kind: "link", href: "/contact", label: "Contact Paw N Scoop" },
+    slogan: true,
+    note: promo.eligibility,
+    mascot: "waving",
+  },
+  schema: { serviceType: "FAQ" },
 };
 
-const sections = [
-  { id: "general", title: "General", items: faqs },
-  ...services.map((s) => ({ id: s.slug, title: s.name, items: s.faqs, href: serviceHref(s.slug) })),
-];
+export const metadata: Metadata = serviceMetadata(config);
+
+const url = `${site.url}/faq`;
+// The site's only FAQPage markup. It's built from the same entries the page shows, so the two always match.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "@id": `${url}#webpage`,
+      url,
+      name: config.seo.title,
+      description: config.seo.description,
+      inLanguage: "en-US",
+      about: { "@id": `${site.url}/#business` },
+      breadcrumb: { "@id": `${url}#breadcrumb` },
+      mainEntity: faqSections.flatMap((s) => s.items).map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${url}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: site.url },
+        { "@type": "ListItem", position: 2, name: "FAQ", item: url },
+      ],
+    },
+  ],
+};
 
 export default function FaqPage() {
   return (
     <>
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: sections.flatMap((s) => s.items).map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-        }}
-      />
-      <PageHero
-        eyebrow="Frequently asked"
-        title={["All the scoop,", "none of the poop."]}
-        sub="Can't find what you're looking for? Call, text or email us. A real human (who loves dogs) will get back to you."
-        pose="sniffing"
-        breadcrumb="FAQ"
-      />
-      <Section theme="white" aria-label="Questions by topic" className="py-20 md:py-28">
-        <div className="container-x grid gap-10 lg:grid-cols-[16rem_1fr] lg:gap-16">
-          <nav aria-label="FAQ topics" className="lg:sticky lg:top-28 lg:self-start">
-            <ul className="flex flex-wrap gap-2 lg:flex-col">
-              {sections.map((s) => (
-                <li key={s.id}>
-                  <a href={`#faq-${s.id}`} className="border-hard inline-block rounded-full bg-white px-4 py-2 font-display font-bold text-ink transition-colors hover:bg-sun">
-                    {s.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <div className="flex flex-col gap-16">
-            {sections.map((s) => (
-              <section key={s.id} id={`faq-${s.id}`} aria-labelledby={`faq-h-${s.id}`} className="scroll-mt-28">
-                <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3">
-                  <h2 id={`faq-h-${s.id}`} className="text-4xl font-extrabold md:text-5xl">
-                    {s.title}
-                  </h2>
-                  {"href" in s && s.href && (
-                    <Link href={s.href} className="font-display font-bold underline decoration-tangerine decoration-[3px] underline-offset-[6px]">
-                      About this service →
-                    </Link>
-                  )}
-                </div>
-                <Accordion items={s.items} defaultOpen={null} />
-              </section>
-            ))}
-          </div>
-        </div>
-      </Section>
-      <FinalCta title="Still curious? Get a quote." />
+      <JsonLd data={jsonLd} />
+      <FaqProvider sections={faqSections}>
+        <ServiceHero config={config} rating={{ value: stats.rating, count: stats.reviewCount, url: site.googleProfileUrl }}>
+          <FaqSearch />
+        </ServiceHero>
+        <FaqBrowser />
+      </FaqProvider>
+      <FlyBy />
+      <FinalCtaSection data={config.finalCta} />
     </>
   );
 }

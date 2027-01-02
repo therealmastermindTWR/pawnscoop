@@ -23,7 +23,8 @@ import {
   Shovel,
   Sprout,
 } from "lucide-react";
-import { promo, serviceHref, site, stats } from "@/lib/content";
+import { policies, promo, scoopPlans, serviceHref, site, stats } from "@/lib/content";
+import { pickFaqs } from "@/lib/faqs";
 import type { ServicePageConfig } from "./types";
 
 export const poopScoopingPage: ServicePageConfig = {
@@ -93,29 +94,29 @@ export const poopScoopingPage: ServicePageConfig = {
         description: "Scheduled visits that keep your yard clean. New recurring plans get the first scoop free.",
         plans: [
           {
-            name: "Weekly Deluxe",
-            price: "$25/week",
+            name: scoopPlans.weekly.name,
+            price: scoopPlans.weekly.price,
             cadence: "Every week",
             summary: "Our signature weekly visit for busy pet homes.",
             promoEligible: true,
             highlight: "Most popular",
-            priceSpec: { type: "unit", price: 25, unit: "week" },
+            priceSpec: { type: "unit", price: scoopPlans.weekly.amount, unit: "week" },
           },
           {
-            name: "Bi-Weekly Elite",
-            price: "$42/visit",
+            name: scoopPlans.biweekly.name,
+            price: scoopPlans.biweekly.price,
             cadence: "Every two weeks",
             summary: "Dependable visits every two weeks.",
             promoEligible: true,
-            priceSpec: { type: "unit", price: 42, unit: "visit" },
+            priceSpec: { type: "unit", price: scoopPlans.biweekly.amount, unit: "visit" },
           },
           {
-            name: "Monthly Prestige",
-            price: "$75/visit",
+            name: scoopPlans.monthly.name,
+            price: scoopPlans.monthly.price,
             cadence: "Once a month",
             summary: "A professional monthly cleanup for lighter needs.",
             promoEligible: true,
-            priceSpec: { type: "unit", price: 75, unit: "visit" },
+            priceSpec: { type: "unit", price: scoopPlans.monthly.amount, unit: "visit" },
           },
         ],
       },
@@ -125,11 +126,11 @@ export const poopScoopingPage: ServicePageConfig = {
         description: "A single visit for overwhelmed yards. Not part of the free first scoop offer.",
         plans: [
           {
-            name: "Platinum Rescue",
-            price: "Starting at $55",
+            name: scoopPlans.oneTime.name,
+            price: scoopPlans.oneTime.price,
             cadence: "One visit",
             summary: "One-time cleanup for overwhelmed yards, events and move-ins/move-outs.",
-            priceSpec: { type: "from", minPrice: 55 },
+            priceSpec: { type: "from", minPrice: scoopPlans.oneTime.amount },
           },
         ],
       },
@@ -149,7 +150,7 @@ export const poopScoopingPage: ServicePageConfig = {
     ],
     guarantee: {
       title: "24-hour satisfaction guarantee",
-      body: "Not happy with a visit? Let us know within 24 hours and we'll come back and make it right at no extra cost.",
+      body: `Not happy with a visit? Let us know ${policies.satisfactionTerms}`,
     },
   },
 
@@ -161,7 +162,7 @@ export const poopScoopingPage: ServicePageConfig = {
       { icon: CalendarCheck, title: "Dependable visits", body: "Reviewers keep mentioning how timely we are, and bi-weekly customers say we show up like clockwork. Automatic reminders tell you when we're coming." },
       { icon: MessageCircle, title: "Clear communication", body: "Quick replies, visit confirmations and a gate photo after every visit, so you're never left wondering whether we came by." },
       { icon: ShieldCheck, title: "Gate security", body: "Our Gate Security Guarantee: every gate double-checked before we leave, with photo proof." },
-      { icon: BadgeCheck, title: "Satisfaction guarantee", body: "If a visit isn't right, tell us within 24 hours and we'll come back and make it right at no extra cost." },
+      { icon: BadgeCheck, title: "Satisfaction guarantee", body: `If a visit isn't right, tell us ${policies.satisfactionTerms}` },
       { icon: Sprout, title: "One company for the whole yard", body: "The same local crew also handles artificial turf cleaning, lawn care, yard cleanups and deodorizing, so you can add services without hiring someone new." },
     ],
   },
@@ -202,58 +203,22 @@ export const poopScoopingPage: ServicePageConfig = {
 
   faqs: {
     heading: "Frequently Asked Questions About Dog Poop Removal",
-    items: [
-      {
-        q: "How much does dog poop removal cost in El Paso?",
-        a: "Recurring dog poop removal starts at $25 per week with our Weekly Deluxe plan. Bi-Weekly Elite is $42 per visit and Monthly Prestige is $75 per visit. A one-time Platinum Rescue cleanup starts at $55. Request a free quote to get started.",
-      },
-      {
-        q: "How often should I schedule a pooper scooper service?",
-        a: "Weekly service is the most popular for busy pet homes and households with more than one dog. Bi-weekly works well for many households, and monthly is a good fit for homes with lighter needs. Not sure? Request a quote and we'll help you pick.",
-      },
-      {
-        q: "Is my first dog poop cleanup free?",
-        a: "Yes, when you sign up for a new weekly, bi-weekly or monthly poop-scooping plan, your first scoop is on us. The offer doesn't apply to one-time Platinum Rescue cleanups or our other services.",
-      },
-      {
-        q: "Do you offer one-time dog poop removal?",
-        a: "Yes. Our Platinum Rescue is a one-time cleanup starting at $55, great for overwhelmed yards, events and move-ins or move-outs.",
-      },
-      {
-        q: "Can you clean yards with multiple dogs?",
-        a: "Yes. Weekly service is a great fit for homes with more than one dog. Tell us how many dogs you have when you request your quote.",
-      },
-      {
-        q: "Do I need to be home during service?",
-        a: "Usually not, as long as we can get into the yard. You'll get automatic reminders before visits and a photo of your closed gate when we're done.",
-      },
-      {
-        q: "Can my dog remain outside during service?",
-        a: "Let us know about your pets when you request your quote, including anything we should know about their temperament, and we'll plan the visit around them.",
-      },
-      {
-        q: "What happens to the dog waste after cleanup?",
-        a: "OWNER TO CONFIRM: how and where the waste is disposed of.",
-        status: "needs-confirmation",
-      },
-      {
-        q: "Will you secure my gate after each visit?",
-        a: "Always. Our Gate Security Guarantee means we double-check every gate before we leave and send you a photo confirmation after each visit.",
-      },
-      {
-        q: "Do you offer artificial turf cleaning and pet odor removal?",
-        a: "Yes. Artificial turf cleaning and disinfecting & deodorizing are separate services you can add to the same quote, from the same local crew.",
-        links: [
-          { href: serviceHref("artificial-turf-cleaning"), label: "Artificial turf cleaning" },
-          { href: serviceHref("disinfecting-deodorizing"), label: "Disinfecting & deodorizing" },
-        ],
-      },
-      {
-        q: "What areas of El Paso do you service?",
-        a: "We serve El Paso, TX and surrounding areas throughout El Paso County, including West, East and Northeast El Paso, Horizon City, Socorro, Canutillo, San Elizario, Clint and Fabens. Request a quote and we'll confirm we can reach you.",
-        links: [{ href: "/locations", label: "See all service areas" }],
-      },
-    ],
+    // Written in lib/faqs.ts, shared with the main FAQ page.
+    items: pickFaqs(
+      "scoop-cost",
+      "scoop-frequency",
+      "scoop-plans",
+      "free-scoop",
+      "scoop-one-time",
+      "scoop-multiple-dogs",
+      "scoop-surfaces",
+      "be-home",
+      "pets-during-service",
+      "scoop-disposal",
+      "gate-security",
+      "scoop-combine",
+      "service-areas",
+    ),
   },
 
   related: {

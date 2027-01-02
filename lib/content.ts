@@ -29,6 +29,7 @@ export const site = {
   url: "https://www.pawnscoop.com",
   phone: "(915) 666-7272",
   phoneHref: "tel:+19156667272",
+  smsHref: "sms:+19156667272",
   email: "pawnscoopep@gmail.com",
   address: {
     street: "8229 Broadway Drive",
@@ -70,11 +71,6 @@ const GOOGLE_REVIEW_COUNT = 41; // checked on the Google Business Profile, Jan 1
 export const stats = {
   rating: GOOGLE_RATING,
   reviewCount: GOOGLE_REVIEW_COUNT,
-  counters: [
-    { label: "Five-star Google reviews", value: GOOGLE_REVIEW_COUNT, suffix: "" },
-    { label: "Days a week we're open", value: 7, suffix: "" },
-    { label: "Satisfaction guaranteed", value: 100, suffix: "%" },
-  ],
 };
 
 /**
@@ -105,6 +101,30 @@ export const promo = {
   eligibility:
     "Free first scoop applies to new weekly, bi-weekly and monthly poop-scooping plans. One-time cleanups, turf cleaning, lawn care, yard cleanups and deodorizing are quoted separately.", // CONFIRM: "new" customers only?
 };
+
+/** Poop-scooping plan names and prices, as on the Jobber request form: the ONE place to change them. */
+export const scoopPlans = {
+  weekly: { name: "Weekly Deluxe", amount: 25, price: "$25/week", cadence: "Every week" },
+  biweekly: { name: "Bi-Weekly Elite", amount: 42, price: "$42/visit", cadence: "Every two weeks" },
+  monthly: { name: "Monthly Prestige", amount: 75, price: "$75/visit", cadence: "Once a month" },
+  oneTime: { name: "Platinum Rescue", amount: 55, price: "Starting at $55", cadence: "One-time cleanup" },
+};
+
+/** The satisfaction policy's terms, in the one wording every page uses ("Tell us ...", "Let us know ..."). */
+const SATISFACTION_TERMS = "within 24 hours and we'll come back and make it right at no extra cost.";
+
+/** Published guarantees, worded once and reused on every page. */
+export const policies = {
+  satisfactionTerms: SATISFACTION_TERMS,
+  satisfaction: `Let us know ${SATISFACTION_TERMS}`,
+  gate: "We double-check every gate before we leave and send you a photo confirmation after each visit.",
+};
+
+/** Starter text for "send us pictures" buttons. It only opens the customer's messaging app; they review and send it themselves. */
+export const photoEstimateText = "Hi Paw N Scoop! I'm interested in receiving a free estimate. I can send pictures of the area that needs service.";
+
+/** SMS link with a prefilled message. "?&body=" works on both iPhone and Android. */
+export const smsLink = (body: string) => `${site.smsHref}?&body=${encodeURIComponent(body)}`;
 
 export const hero = {
   headlineLines: ["El Paso's Crew for Pet Waste Removal,", "Artificial Turf Cleaning & Yard Care"],
@@ -164,7 +184,6 @@ export type Service = {
   includes: string[];
   benefits: { title: string; body: string }[];
   process: { title: string; body: string }[];
-  faqs: { q: string; a: string }[];
   /** Prices exactly as listed on the Jobber request form. */
   pricing?: { name: string; price: string; detail: string }[];
   /** Matches `transformations[].category` to show before & after photos on the page. */
@@ -203,7 +222,7 @@ export const services: Service[] = [
       { title: "Get your weekends back", body: "No more poop patrol. We handle the dirtiest yard chore so you don't have to." },
       { title: "A yard you can actually use", body: "Kids can play, pets can run and guests can walk across the yard without watching their step." },
       { title: "Peace of mind at the gate", body: "Our Gate Security Guarantee: we double-check every gate and send a photo after each visit." },
-      { title: "Satisfaction guaranteed", body: "Not happy with a visit? Tell us within 24 hours and we'll come back and make it right at no extra cost." },
+      { title: "Satisfaction guaranteed", body: `Not happy with a visit? Tell us ${policies.satisfactionTerms}` },
     ],
     process: [
       { title: "Pick your plan", body: "Book an appointment online and choose weekly, bi-weekly, monthly or a one-time cleanup." },
@@ -212,16 +231,10 @@ export const services: Service[] = [
       { title: "Photo confirmation", body: "You get a photo of your closed gate, and your yard is ready to enjoy." },
     ],
     pricing: [
-      { name: "Weekly Deluxe", price: "$25/week", detail: "Our signature weekly visit for busy pet homes." },
-      { name: "Bi-Weekly Elite", price: "$42/visit", detail: "Dependable visits every two weeks." },
-      { name: "Monthly Prestige", price: "$75/visit", detail: "A professional monthly cleanup for lighter needs." },
-      { name: "Platinum Rescue", price: "From $55", detail: "One-time cleanup for overwhelmed yards, events and move-ins/move-outs." },
-    ],
-    faqs: [
-      { q: "How often should I schedule poop scooping?", a: "Weekly service is the most popular for busy pet homes. Bi-weekly works well for many households, and monthly is a good fit for homes with lighter needs. Not sure? Request a quote and we'll help you pick." },
-      { q: "Do you offer one-time dog poop cleanups?", a: "Yes. Our Platinum Rescue is a one-time cleanup starting at $55, great for overwhelmed yards, events and move-ins or move-outs." },
-      { q: "Is my first scoop really free?", a: "Yes, when you sign up for a weekly, bi-weekly or monthly poop-scooping plan, your first scoop is on us." },
-      { q: "Will you close my gate when you leave?", a: "Always. Our Gate Security Guarantee means we double-check every gate before we leave and send you a photo confirmation after each visit." },
+      { name: scoopPlans.weekly.name, price: scoopPlans.weekly.price, detail: "Our signature weekly visit for busy pet homes." },
+      { name: scoopPlans.biweekly.name, price: scoopPlans.biweekly.price, detail: "Dependable visits every two weeks." },
+      { name: scoopPlans.monthly.name, price: scoopPlans.monthly.price, detail: "A professional monthly cleanup for lighter needs." },
+      { name: scoopPlans.oneTime.name, price: scoopPlans.oneTime.price, detail: "One-time cleanup for overwhelmed yards, events and move-ins/move-outs." },
     ],
     galleryCategory: "Pet Waste Removal",
     mascot: "scooper",
@@ -265,12 +278,6 @@ export const services: Service[] = [
       { title: "Sanitize & deodorize", body: "We apply a professional sanitizing and deodorizing treatment with turf-safe products." },
       { title: "Weed treatment & refresh", body: "Weeds are treated if needed and your turf gets a final refresh." },
     ],
-    faqs: [
-      { q: "How often should artificial turf be cleaned?", a: "It depends on how many pets use your turf and how much sun and traffic it gets. Request a quote and we'll recommend a schedule for your yard." },
-      { q: "Are your turf cleaning products safe for pets?", a: "Yes. We use turf-safe products that are pet and family safe." },
-      { q: "Can you get rid of pet urine smell in artificial grass?", a: "Our sanitizing and deodorizing treatment is designed to eliminate pet odors at the source, not just cover them up." },
-      { q: "Do you also pick up dog poop on artificial turf?", a: "Yes. Pet waste residue removal is part of every turf cleaning, and you can add a recurring poop-scooping plan to keep it clean between deep cleans." },
-    ],
     galleryCategory: "Artificial Turf Cleaning",
     mascot: "sniffing",
   },
@@ -311,11 +318,6 @@ export const services: Service[] = [
       { title: "We confirm your quote", body: "We confirm pricing and schedule a time that works for you." },
       { title: "Mow, edge & trim", body: "We mow, edge along hard surfaces and trim for a clean, even finish." },
       { title: "Clean finish", body: "Clippings are blown off walkways and driveways before we leave." },
-    ],
-    faqs: [
-      { q: "Can I combine lawn care with poop scooping?", a: "Yes. You can select both services in the same quote request, and one local crew takes care of your whole yard." },
-      { q: "Do you offer recurring lawn care?", a: "Let us know whether you'd like a one-time service or a recurring schedule when you request your quote, and we'll confirm what's available for your yard." }, // CONFIRM: recurring lawn care availability
-      { q: "Do you trim shrubs and bushes too?", a: "Bush and shrub trimming is part of our yard cleanup service. Just add it to your request." },
     ],
     galleryCategory: "Lawn Care",
     mascot: "waving",
@@ -358,11 +360,6 @@ export const services: Service[] = [
       { title: "Clear & trim", body: "We clean up leaves and debris, remove weeds and trim bushes and shrubs." },
       { title: "Final blow-off", body: "Walkways and driveways are blown clean so the whole property looks finished." },
     ],
-    faqs: [
-      { q: "When should I book a yard cleanup?", a: "Anytime your yard needs a reset: before a party or event, before listing or after buying a home, or when the seasons change." },
-      { q: "Do you remove weeds?", a: "Yes, weed removal is included when needed." },
-      { q: "My yard also has a lot of dog poop. Can you handle both?", a: "Absolutely. Add our one-time Platinum Rescue pet waste cleanup or a recurring poop-scooping plan to your request." },
-    ],
     galleryCategory: "Yard Cleanups",
     mascot: "celebrating",
   },
@@ -403,11 +400,6 @@ export const services: Service[] = [
       { title: "Treat", body: "A sanitizing and deodorizing treatment is applied using pet and family safe products." },
       { title: "Keep it fresh", body: "Pair with recurring scooping or turf cleaning to stop odors from coming back." },
     ],
-    faqs: [
-      { q: "How is deodorizing different from artificial turf cleaning?", a: "Turf cleaning is a full deep clean: brushing, residue removal and treatment. Disinfecting & deodorizing is a targeted odor treatment you can add on its own or alongside other services." },
-      { q: "Is the treatment safe for my pets and kids?", a: "Yes, we use pet and family safe products." }, // CONFIRM: same products as turf cleaning; list surfaces treated (gravel, grass, patios?)
-      { q: "Can I add deodorizing to my poop-scooping plan?", a: "Yes. Select both services in your quote request and we'll put together a plan." },
-    ],
     galleryCategory: "Outdoor Deodorizing",
     mascot: "sniffing",
   },
@@ -428,7 +420,7 @@ export const homeServiceCards: HomeServiceCard[] = [
   {
     slug: "poop-scooping",
     body: "Professional pet waste removal on a schedule that fits your yard, so you never have to do the pooper scooper job again.",
-    points: ["Weekly, bi-weekly and monthly plans from $25/week", "One-time cleanups for yards that got out of hand", "Gates double-checked, with a photo after each visit"],
+    points: [`Weekly, bi-weekly and monthly plans from ${scoopPlans.weekly.price}`, "One-time cleanups for yards that got out of hand", "Gates double-checked, with a photo after each visit"],
     note: "First scoop free with a new weekly, bi-weekly or monthly poop-scooping plan.",
     promo: true,
     cta: "See poop scooping plans",
@@ -489,12 +481,7 @@ export const commercial = {
     { title: "Tell us about the property", body: "Request a free quote and share the property type, the areas that need attention and the services you want." },
     { title: "We confirm scope & quote", body: "Commercial work is quoted per property. We confirm the plan, pricing and schedule with you." },
     { title: "We get to work", body: "Our crew handles poop scooping, turf cleaning, lawn care, cleanups or deodorizing on the schedule we agree on." },
-    { title: "Satisfaction guaranteed", body: "If something isn't right, tell us within 24 hours and we'll come back and make it right at no extra cost." },
-  ],
-  faqs: [
-    { q: "Which services are available for commercial properties?", a: "All five: dog poop scooping, artificial turf cleaning, lawn care, yard cleanups, and disinfecting & deodorizing. Pick one or combine several." },
-    { q: "How is commercial service priced?", a: "Commercial work is quoted per property, based on the size of the space and the services you need. Request a free quote to get started." },
-    { q: "Can you service our property on a recurring schedule?", a: "Tell us what schedule your property needs when you request a quote, and we'll confirm availability and pricing." }, // CONFIRM: recurring commercial schedules
+    { title: "Satisfaction guaranteed", body: `If something isn't right, tell us ${policies.satisfactionTerms}` },
   ],
 };
 
@@ -522,7 +509,7 @@ export const features = [
   { icon: "calendar", title: "Flexible Scheduling", body: "Convenient one-time and recurring service options." },
   { icon: "paw", title: "Complete Yard Care", body: "Five outdoor cleaning and maintenance services from one local company." },
   { icon: "file", title: "Easy Online Quotes", body: "Request a free quote for your property online in minutes." },
-  { icon: "badge", title: "Satisfaction Guarantee", body: "Not happy? Tell us within 24 hours and we'll make it right at no extra cost." },
+  { icon: "badge", title: "Satisfaction Guarantee", body: `Not happy? Tell us ${policies.satisfactionTerms}` },
   { icon: "camera", title: "Gate Security", body: "Every gate double-checked, with a photo confirmation after each visit." },
 ];
 
@@ -631,27 +618,14 @@ export const locations: Location[] = [
   { slug: "fabens", city: "Fabens", region: "TX", pin: { x: 90, y: 82 } },
 ];
 
-/* ---------------------------------------------------------------------------
- * FAQ (general; each service also has its own FAQs above)
- * ------------------------------------------------------------------------- */
+export type ReferralTier = { count: number; reward: string };
 
-export type Faq = { q: string; a: string; category: "Pricing" | "Service" | "Safety" | "Account" };
-
-export const faqs: Faq[] = [
-  { category: "Service", q: "What services does Paw N Scoop offer?", a: "We offer five outdoor services in El Paso County: dog poop scooping, artificial turf cleaning, lawn care, yard cleanups, and disinfecting & deodorizing. You can request one or several in the same quote, for homes and for commercial properties like apartments, HOAs and businesses." },
-  { category: "Pricing", q: "How much does dog poop scooping cost?", a: "Our recurring plans are Weekly Deluxe ($25/week), Bi-Weekly Elite ($42/visit) and Monthly Prestige ($75/visit). One-time Platinum Rescue cleanups start at $55. Turf cleaning, lawn care, yard cleanups and deodorizing are quoted for your property." },
-  { category: "Pricing", q: "Is the first scoop really free?", a: "Yes! When you sign up for a weekly, bi-weekly or monthly poop-scooping plan, your first scoop is on us. Other services are quoted separately." },
-  { category: "Service", q: "How often can you come?", a: "Poop scooping is available weekly, bi-weekly or monthly, plus one-time cleanups. For other services, tell us in your request whether you'd like one-time or recurring service." },
-  { category: "Safety", q: "Will you leave my gate open?", a: "Never on purpose. Our Gate Security Guarantee means we double-check every gate before we leave and send you a photo confirmation after each visit." },
-  { category: "Service", q: "What if I'm not happy with a visit?", a: "Our 100% Satisfaction Guarantee has you covered. Let us know within 24 hours and we'll come back and make it right at no extra cost." },
-  { category: "Safety", q: "What should I do with my dogs during a visit?", a: "Let us know about your pets when you request your quote, including anything we should know about their temperament, and we'll plan the visit around them." },
-  { category: "Service", q: "Do I need to be home during the visit?", a: "Usually not, as long as we can get into the yard. You'll get automatic reminders before visits and a photo of your closed gate when we're done." },
-  { category: "Service", q: "Which areas do you serve?", a: "We serve El Paso, TX and surrounding areas throughout El Paso County, including East, West and Northeast El Paso, Horizon City, Socorro, Canutillo, San Elizario, Clint and Fabens. Request a quote and we'll confirm we can reach you." },
-  { category: "Account", q: "Do you have a referral program?", a: "Yes! Refer 1 friend and get $25 off, with bigger rewards at 3, 5, 7, 10 and 25 referrals, all the way up to free scoops for life. See our Refer a Friend page for the full details and rules." },
-  { category: "Account", q: "How do I book and pay?", a: "Request a quote online in a couple of minutes. Once you're set up, our secure customer portal lets you manage appointments, pay invoices and get automatic reminders." },
-];
-
-/** Referral program (provided by the owner). */
+/**
+ * Referral program (provided by the owner): the ONE place for its rewards, rules and messages.
+ * Open questions for the owner (never stated on the site until answered): do rewards stack, how the two lifetime
+ * discounts combine, which services/plans count, must the referrer be an active customer, how the free month is valued,
+ * what happens after 25, and how gift cards are delivered.
+ */
 export const referral = {
   headline: "Refer friends. Earn rewards.",
   intro:
@@ -663,7 +637,10 @@ export const referral = {
     { count: 7, reward: "$50 off" },
     { count: 10, reward: "An additional 5% off for life" },
     { count: 25, reward: "Free scoops for life!" },
-  ],
+  ] as ReferralTier[],
+  /** What each referral between two milestones earns. */
+  betweenReward: "$25 Visa gift card",
+  qualifyDays: 60,
   between: "For every referral in between the reward levels above, you get a $25 Visa gift card.",
   rules: [
     "Your referred friend must stay a paying customer for at least 60 days for you to receive credit.",
@@ -672,10 +649,15 @@ export const referral = {
     "Your friend must mention your name when they sign up, or you can let us know about the referral in advance.",
   ],
   steps: [
-    { title: "Share", body: "Tell friends, family and neighbors about Paw N Scoop, or send them our website." },
-    { title: "They sign up", body: "Your friend requests a quote and mentions your name, or you let us know about them ahead of time." },
-    { title: "You earn rewards", body: "Once they've been a paying customer for 60 days, the referral counts toward your rewards." },
+    { title: "Share Paw N Scoop", body: "Recommend us to friends, family, neighbors or coworkers, and send them our website." },
+    { title: "Your friend signs up", body: "They request a quote, become a customer and mention your name when they sign up. You can also tell us about them ahead of time." },
+    { title: "Unlock your rewards", body: "Once they've been a paying customer for at least 60 days, the referral counts toward your next milestone." },
   ],
+  /** Starter message for sharing. Customers can edit it, and they send it themselves. */
+  shareMessage: `Hey! I wanted to recommend Paw N Scoop, a local El Paso outdoor cleaning company offering dog poop removal, artificial turf cleaning, lawn care, and yard cleanups. You can request a free quote here: ${site.url}/. If you sign up, please mention my name so they know I referred you!`,
+  shareSubject: "You should try Paw N Scoop",
+  /** Starter message for telling Paw N Scoop about a referral. */
+  notifyMessage: "Hi Paw N Scoop! I would like to let you know about a referral.",
 };
 
 /** Our promise (About page). Guarantees as stated on pawnscoop.com. */
@@ -688,12 +670,12 @@ export const promises = [
   {
     icon: "badge",
     title: "100% Satisfaction Guarantee",
-    body: "Not happy with a visit? Let us know within 24 hours and we'll come back and make it right at no extra cost.",
+    body: `Not happy with a visit? ${policies.satisfaction}`,
   },
   {
     icon: "shield",
     title: "Gate Security Guarantee",
-    body: "We double-check every gate before we leave and send you a photo confirmation after each visit.",
+    body: policies.gate,
   },
 ];
 
@@ -703,16 +685,40 @@ export const finalCta = {
 };
 
 export const about = {
-  intro:
-    "Paw N Scoop is a locally owned El Paso company built around one simple job: keeping your yard clean, fresh and ready for the people and pups who use it.",
-  body: [
-    "What started with scooping dog poop has grown into complete outdoor cleaning and yard care: pet waste removal, artificial turf cleaning, lawn care, yard cleanups and disinfecting & deodorizing, all from one friendly crew.",
-    "We show up on time, communicate clearly and treat every yard like our own. It's why El Paso pet parents give us five stars and stick with us for years.",
-  ],
+  /** Only facts the owner has confirmed: started with poop scooping, locally owned, "EST. 2024" (logo). No founder names or backstory until provided. */
+  story: {
+    title: ["Built in El Paso.", "Dedicated to better yards."],
+    body: [
+      "Paw N Scoop started with a job most people would rather skip: scooping dog poop. It's not glamorous, but every dog owner knows how much better a yard feels once it's done.",
+      "Since then we've grown from pet waste removal into complete outdoor cleaning and yard care. Today our local crew also cleans artificial turf, mows lawns, clears weeds and debris, and treats outdoor pet odors.",
+      "We know El Paso yards: gravel, dirt, grass and turf, all under the desert sun. Whether it's a family backyard or a shared dog area, we show up when we say we will and treat the property with respect.",
+    ],
+  },
+  mission:
+    "Our mission is to help El Paso homeowners and businesses maintain cleaner, fresher, and more enjoyable outdoor spaces through dependable pet waste removal, professional artificial turf cleaning, and comprehensive yard care.",
   values: [
-    { title: "Show up on time", body: "Reliability is the whole job. Timely visits and automatic reminders, every time." },
-    { title: "Communicate clearly", body: "Quick replies, visit confirmations and gate photos, so you're never left wondering." },
-    { title: "Leave it better", body: "Every gate double-checked, every corner covered, and a 100% satisfaction guarantee." },
-    { title: "Treat pets like family", body: "Pet-safe products and a crew that genuinely loves dogs." },
+    { icon: "clock", title: "Reliability", body: "Consistent service and clear scheduling. If we're on your calendar, we're on our way." },
+    { icon: "handshake", title: "Professionalism", body: "Your property gets our respect, from the front gate to the back fence." },
+    { icon: "message", title: "Communication", body: "Quick replies and straight answers, before and after every visit." },
+    { icon: "search", title: "Attention to detail", body: "Corners, edges and the spot behind the shed. Thorough is the only way we clean." },
+    { icon: "paw", title: "Pet-conscious service", body: "We follow the right cleaning and safety steps for yards where pets live and play." },
+    { icon: "pin", title: "Local commitment", body: "El Paso is home. We're proud to care for the yards in our own community." },
+  ],
+  /** "Why choose us" tiles. Practical facts only; values and guarantees have their own sections. */
+  reasons: [
+    { icon: "users", title: "One crew, five services", body: "Pet waste, turf, lawn care, cleanups and deodorizing from one locally owned company." },
+    { icon: "sprout", title: "Turf specialists too", body: "Artificial grass gets deep brushing, pet residue removal and odor treatment." },
+    { icon: "calendar", title: "One-time or recurring", body: "Book a single visit or set up ongoing care." },
+    { icon: "building", title: "Homes and businesses", body: "From backyards to apartment communities and HOAs." },
+    { icon: "file", title: "Quotes online", body: "Request a free quote any time, day or night." },
+    { icon: "bell", title: "Automatic reminders", body: "You'll get a reminder before your appointment, so you always know when we're coming." },
   ],
 };
+
+/** Animated counters on the About page. Each one is a fact the site already states elsewhere. */
+export const aboutCounters = [
+  { label: "Five-star Google reviews", value: stats.reviewCount },
+  { label: "Services from one local crew", value: services.length },
+  { label: "El Paso County communities served", value: locations.length },
+  { label: "Days a week we're open", value: 7 },
+];

@@ -25,8 +25,14 @@ export const servicePages: Partial<Record<ServiceSlug, ServicePageConfig>> = {
 export const pagePath = (c: ServicePageConfig) => c.path ?? serviceHref(c.slug as ServiceSlug);
 const crumbParents = (c: ServicePageConfig) => c.breadcrumbParents ?? [{ name: "Services", href: "/services" }];
 
-/** FAQs that are approved for the page (and its FAQPage schema). */
-export const publishedFaqs = (c: ServicePageConfig): Faq[] => (c.faqs?.items ?? []).filter((f) => f.status !== "needs-confirmation");
+/** FAQs that are approved for the page. Shared answers can link to any service, so links to the page itself are dropped. */
+export const publishedFaqs = (c: ServicePageConfig): Faq[] =>
+  (c.faqs?.items ?? [])
+    .filter((f) => f.status !== "needs-confirmation")
+    .map((f) => {
+      const links = f.links?.filter((l) => l.href !== pagePath(c));
+      return { ...f, links: links?.length ? links : undefined };
+    });
 
 export function serviceMetadata(c: ServicePageConfig): Metadata {
   const path = pagePath(c);
@@ -68,13 +74,12 @@ const offer = (p: Plan) => {
 };
 
 /**
- * Service + BreadcrumbList (+ FAQPage when FAQs are published). The Service points at the
+ * Service + BreadcrumbList. FAQPage markup lives only on /faq, since the same answers are shared across pages. The Service points at the
  * site-wide LocalBusiness (`/#business`, defined in app/layout.tsx) instead of redefining it.
  * No aggregateRating: self-serving review markup isn't eligible and the count changes over time.
  */
 export function serviceJsonLd(c: ServicePageConfig): Record<string, unknown>[] {
   const url = `${site.url}${pagePath(c)}`;
-  const faqs = publishedFaqs(c);
   const plans = c.pricing?.groups.flatMap((g) => g.plans) ?? [];
   return [
     {
@@ -106,14 +111,5 @@ export function serviceJsonLd(c: ServicePageConfig): Record<string, unknown>[] {
         { "@type": "ListItem", position: crumbParents(c).length + 2, name: c.name, item: url },
       ],
     },
-    ...(faqs.length
-      ? [
-          {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-          },
-        ]
-      : []),
   ];
 }

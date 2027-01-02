@@ -62,11 +62,6 @@ const jsonLd = {
       about: { "@id": `${site.url}/#business` },
       primaryImageOfPage: `${site.url}${homeSeo.ogImage.url}`,
     },
-    {
-      "@type": "FAQPage",
-      "@id": `${site.url}/#faq`,
-      mainEntity: homeFaqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-    },
   ],
 };
 

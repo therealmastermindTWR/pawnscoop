@@ -13,6 +13,7 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ServiceIcon } from "@/components/ui/ServiceIcon";
 import { locations, promo, site, transformations, type Service } from "@/lib/content";
+import { faqsIn } from "@/lib/faqs";
 import { PageHero } from "./PageHero";
 
 const benefitColors = ["bg-white", "bg-sun-100", "bg-white", "bg-tangerine-100"];
@@ -142,7 +143,7 @@ export function ServicePageTemplate({ service }: { service: Service }) {
               All FAQs <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" aria-hidden />
             </Link>
           </div>
-          <Accordion items={service.faqs} />
+          <Accordion items={faqsIn(service.slug)} />
         </div>
       </Section>
 
