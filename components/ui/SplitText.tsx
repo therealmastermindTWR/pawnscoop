@@ -29,6 +29,7 @@ type Props = {
 
 /**
  * Split-text reveal: words (or letters) slide up from behind a mask.
+ * With reduced motion the words appear at once; the starting state is the same either way, because it's server-rendered.
  * Screen readers get the plain sentence; the animated spans are aria-hidden.
  */
 export function SplitText({
@@ -64,9 +65,9 @@ export function SplitText({
                   <span className="-mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom whitespace-nowrap">
                     <motion.span
                       className="inline-block will-change-transform"
-                      initial={reduce ? { opacity: 0 } : { y: "115%", rotate: 4 }}
-                      animate={active ? (reduce ? { opacity: 1 } : { y: "0%", rotate: 0 }) : undefined}
-                      transition={{ duration: reduce ? 0.4 : 0.9, ease: [0.16, 1, 0.3, 1], delay: delay + i * step }}
+                      initial={{ y: "115%", rotate: 4 }}
+                      animate={active ? { y: "0%", rotate: 0 } : undefined}
+                      transition={reduce ? { duration: 0 } : { duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: delay + i * step }}
                     >
                       {word}
                     </motion.span>
@@ -96,9 +97,9 @@ export function SplitText({
                     <motion.span
                       key={pi}
                       className="inline-block will-change-transform"
-                      initial={reduce ? { opacity: 0 } : { y: "115%", rotate: mode === "chars" ? 10 : 4 }}
-                      animate={active ? (reduce ? { opacity: 1 } : { y: "0%", rotate: 0 }) : undefined}
-                      transition={{ duration: reduce ? 0.4 : 0.9, ease: [0.16, 1, 0.3, 1], delay: delay + i * step }}
+                      initial={{ y: "115%", rotate: mode === "chars" ? 10 : 4 }}
+                      animate={active ? { y: "0%", rotate: 0 } : undefined}
+                      transition={reduce ? { duration: 0 } : { duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: delay + i * step }}
                     >
                       {piece}
                     </motion.span>

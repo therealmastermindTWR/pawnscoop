@@ -237,6 +237,68 @@ html.has-custom-cursor :is(input, textarea, select, [contenteditable]) { cursor:
 @keyframes mascot-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3%); } }
 @keyframes mascot-confetti { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-8px) rotate(25deg); } }
 
+/* Referral hero high five (components/referral/HighFive.tsx). One 6s loop, transforms and opacity only.
+   --d mirrors the motion for the dog on the right. Without animation the layers form the original artwork. */
+.hf { container-type: inline-size; --d: 1; }
+.hf-right { --d: -1; }
+.hf-dog { animation: hf-dog 6s infinite; will-change: transform; }
+.hf-arm { animation: hf-arm 6s infinite; will-change: transform; }
+.hf-breathe { animation: hf-breathe 3s ease-in-out infinite; }
+.hf-right .hf-breathe { animation-delay: -0.15s; }
+.hf-ear { animation: hf-ear 6s ease-in-out infinite; }
+.hf-ear-far { --e: -1; }
+.hf-lids { opacity: 0; animation: hf-blink 6s linear infinite; }
+.hf-right .hf-lids { animation-name: hf-blink-2; }
+.hf-gift { transform-origin: 50% 97%; animation: hf-gift 6s infinite; will-change: transform; }
+.hf-rays { transform-origin: 50% 130%; animation: hf-rays 6s infinite; }
+.hf-spark { opacity: 0; animation: hf-spark 6s infinite; }
+
+/* lean back at rest, in toward each other for the high five */
+@keyframes hf-dog {
+  0%, 8%, 64%, 100% { transform: translateX(calc(-2.6% * var(--d))) rotate(calc(-3.5deg * var(--d))); animation-timing-function: ease-in-out; }
+  14% { transform: translateX(calc(-2.9% * var(--d))) rotate(calc(-4.6deg * var(--d))); animation-timing-function: cubic-bezier(0.7, 0, 0.7, 1); }
+  27%, 44% { transform: translateX(0%) rotate(0deg); animation-timing-function: cubic-bezier(0.2, 0.5, 0.5, 1); }
+  30% { transform: translateX(calc(-0.35% * var(--d))) rotate(calc(-0.5deg * var(--d))); animation-timing-function: ease-in-out; }
+}
+/* turn at the shoulder; scaleX works along the arm, shortening it as it swings past the viewer */
+@keyframes hf-arm {
+  0%, 8%, 64%, 100% { transform: rotate(calc(105deg * var(--d))) rotate(calc(-54deg * var(--d))) scaleX(1.1) rotate(calc(54deg * var(--d))); animation-timing-function: ease-in-out; }
+  14% { transform: rotate(calc(112deg * var(--d))) rotate(calc(-54deg * var(--d))) scaleX(1.04) rotate(calc(54deg * var(--d))); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.7); }
+  20.5% { transform: rotate(calc(58deg * var(--d))) rotate(calc(-54deg * var(--d))) scaleX(0.66) rotate(calc(54deg * var(--d))); animation-timing-function: linear; }
+  23.5% { transform: rotate(calc(18deg * var(--d))) rotate(calc(-54deg * var(--d))) scaleX(0.8) rotate(calc(54deg * var(--d))); animation-timing-function: cubic-bezier(0.2, 0.5, 0.5, 1); }
+  27%, 33%, 44% { transform: rotate(0deg) rotate(calc(-54deg * var(--d))) scaleX(1) rotate(calc(54deg * var(--d))); animation-timing-function: ease-in-out; }
+  30% { transform: rotate(calc(3deg * var(--d))) rotate(calc(-54deg * var(--d))) scaleX(0.98) rotate(calc(54deg * var(--d))); animation-timing-function: ease-in-out; }
+  44.01% { transform: rotate(0deg) rotate(calc(-54deg * var(--d))) scaleX(1) rotate(calc(54deg * var(--d))); animation-timing-function: ease-in; }
+  47.5% { transform: rotate(calc(18deg * var(--d))) rotate(calc(-54deg * var(--d))) scaleX(0.8) rotate(calc(54deg * var(--d))); animation-timing-function: linear; }
+  52% { transform: rotate(calc(58deg * var(--d))) rotate(calc(-54deg * var(--d))) scaleX(0.66) rotate(calc(54deg * var(--d))); animation-timing-function: cubic-bezier(0.1, 0.4, 0.5, 1); }
+  60% { transform: rotate(calc(108deg * var(--d))) rotate(calc(-54deg * var(--d))) scaleX(1.06) rotate(calc(54deg * var(--d))); animation-timing-function: ease-in-out; }
+}
+@keyframes hf-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.003, 1.009); } }
+@keyframes hf-ear {
+  0%, 12%, 46%, 80%, 100% { transform: rotate(0deg); }
+  22% { transform: rotate(calc(-2.5deg * var(--e, 1))); }
+  29% { transform: rotate(calc(3deg * var(--e, 1))); }
+  35% { transform: rotate(calc(-1.5deg * var(--e, 1))); }
+  72% { transform: rotate(calc(2deg * var(--e, 1))); }
+}
+@keyframes hf-blink { 0%, 4%, 7%, 75%, 78%, 100% { opacity: 0; } 5%, 6%, 76%, 77% { opacity: 1; } }
+@keyframes hf-blink-2 { 0%, 9%, 12%, 82%, 85%, 100% { opacity: 0; } 10%, 11%, 83%, 84% { opacity: 1; } }
+@keyframes hf-gift {
+  0%, 29%, 49%, 100% { transform: translateY(0) scale(1); animation-timing-function: ease-out; }
+  31% { transform: translateY(0) scale(1.03, 0.95); animation-timing-function: ease-out; }
+  36% { transform: translateY(-9%) scale(0.98, 1.03); animation-timing-function: ease-in; }
+  40.5% { transform: translateY(0) scale(1.03, 0.96); animation-timing-function: ease-out; }
+  43.5% { transform: translateY(-3%) scale(1); animation-timing-function: ease-in; }
+  46.5% { transform: translateY(0) scale(1.01, 0.985); animation-timing-function: ease-out; }
+}
+@keyframes hf-rays { 0%, 26.5%, 46%, 100% { opacity: 0; transform: scale(0.4); } 29%, 40% { opacity: 1; transform: scale(1); } }
+@keyframes hf-spark {
+  0%, 26.5% { opacity: 0; transform: translate(-50%, -50%) scale(0); animation-timing-function: cubic-bezier(0.1, 0.7, 0.3, 1); }
+  28% { opacity: 1; }
+  38% { opacity: 1; }
+  46%, 100% { opacity: 0; transform: translate(-50%, -50%) translate(calc(var(--x) * var(--r) * 1cqw), calc(var(--y) * var(--r) * 1cqw + 2cqw)) rotate(140deg) scale(0.7); }
+}
+
 /* CSS-only entrance for above-the-fold content: paints immediately, no JavaScript needed
    (keeps LCP fast). Stagger with style={{ animationDelay }}. Reduced motion is handled globally. */
 .rise { animation: rise 0.8s var(--ease-out-expo) both; }

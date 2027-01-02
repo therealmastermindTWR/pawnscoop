@@ -9,6 +9,7 @@
  * in with `status: "needs-confirmation"` (FAQs) or into `openQuestions`. Those are never rendered.
  */
 import type { LucideIcon } from "lucide-react";
+import type { ReactNode } from "react";
 import type { MascotPose } from "@/components/mascot/Mascot";
 import type { ServiceSlug, TransformationCategory } from "@/lib/content";
 
@@ -91,6 +92,8 @@ export type ServicePageConfig = {
     imageLabel?: string;
     /** Shows the crowned schnauzer mascot beside the hero photo. */
     mascot?: { pose: MascotPose; title: string };
+    /** Custom illustration instead of the mascot. On phones it sits right under the buttons. */
+    art?: ReactNode;
   };
 
   overview?: {

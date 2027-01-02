@@ -32,17 +32,16 @@ export function TiltCard({ children, className, max = 10 }: { children: ReactNod
       <motion.div
         onPointerMove={onMove}
         onPointerLeave={reset}
-        style={reduce ? undefined : { rotateX, rotateY, transformStyle: "preserve-3d" }}
+        style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
         className={cn("group relative h-full", className)}
       >
         {children}
-        {!reduce && (
-          <motion.div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-            style={{ background: glare }}
-          />
-        )}
+        {/* Same markup with or without reduced motion, so server and browser agree; CSS hides the glare. */}
+        <motion.div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100 motion-reduce:hidden"
+          style={{ background: glare }}
+        />
       </motion.div>
     </div>
   );

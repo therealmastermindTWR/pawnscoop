@@ -25,8 +25,8 @@ export function ServiceHero({ config, rating, children }: Props) {
     <Section theme="black" aria-labelledby="page-title" className={cn("group/hero overflow-hidden", hero.compact ? "pt-9 pb-10 md:pt-14 md:pb-12" : "pt-10 pb-20 md:pt-14 md:pb-24")}>
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_45%_at_15%_0%,rgb(255_204_36/0.13),transparent_70%),radial-gradient(40%_40%_at_100%_100%,rgb(255_153_0/0.1),transparent_70%)]" />
 
-      <div className="container-x relative grid items-center gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-14">
-        <div className="flex flex-col items-start gap-5">
+      <div className={cn("container-x relative grid items-center gap-12 lg:gap-14", hero.art ? "max-lg:flex max-lg:flex-col max-lg:items-start max-lg:gap-5 lg:grid-cols-[1.1fr_1fr]" : "lg:grid-cols-[1.5fr_1fr]")}>
+        <div className={cn("flex flex-col items-start gap-5", !!hero.art && "max-lg:contents")}>
           <nav aria-label="Breadcrumb" className="rise" style={d(0)}>
             <ol className="flex flex-wrap items-center gap-2 text-sm font-semibold text-white/80">
               <li>
@@ -127,7 +127,7 @@ export function ServiceHero({ config, rating, children }: Props) {
           )}
 
           {hero.promo && (
-            <div className="rise flex max-w-xl items-start gap-3 rounded-2xl border border-sun/40 bg-sun/[0.07] px-4 py-3" style={d(340)}>
+            <div className="rise order-2 flex max-w-xl items-start gap-3 rounded-2xl border border-sun/40 bg-sun/[0.07] px-4 py-3" style={d(340)}>
               <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-full bg-sun text-ink">
                 <Gift className="size-5" aria-hidden />
               </span>
@@ -138,6 +138,12 @@ export function ServiceHero({ config, rating, children }: Props) {
             </div>
           )}
         </div>
+
+        {hero.art && (
+          <div className="rise order-1 w-full max-w-lg max-lg:mx-auto lg:max-w-none" style={d(120)}>
+            {hero.art}
+          </div>
+        )}
 
         {!hero.image && hero.mascot && (
           // Mobile: tucked beside the breadcrumb so the CTAs and service grid stay close. Desktop: right column.

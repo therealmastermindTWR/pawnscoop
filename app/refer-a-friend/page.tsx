@@ -5,6 +5,7 @@ import { FlyBy } from "@/components/home/FlyBy";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { Marquee } from "@/components/home/Marquee";
 import { FriendSection, NotifySection, RewardsJourney, RulesSection, ShareSection } from "@/components/referral/sections";
+import { HighFive } from "@/components/referral/HighFive";
 import { CopyLinkButton } from "@/components/referral/ShareTools";
 import { FinalCtaSection } from "@/components/service-page/sections";
 import { ServiceHero } from "@/components/service-page/ServiceHero";
@@ -48,7 +49,7 @@ const config: ServicePageConfig = {
       title: "Work your way up to free scoops for life",
       terms: `That's the reward at ${top.count} qualifying referrals. A referral qualifies once your friend has been a paying customer for at least ${referral.qualifyDays} days.`,
     },
-    mascot: { pose: "celebrating", title: "Paw N Scoop's royal schnauzer mascot celebrating" },
+    art: <HighFive title="Paw N Scoop's crowned schnauzer giving a brown schnauzer friend a high five over a gold gift box" />,
   },
   finalCta: {
     heading: "Know Someone Who Could Use a Cleaner Yard?",
